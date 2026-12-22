@@ -1,178 +1,1738 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlySmart｜今天飛哪裡？</title>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlySmart v11｜今天飛哪裡？</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#143645;font:15px/1.6 system-ui,sans-serif}main,header{width:min(1100px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0}strong{font:italic 900 24px Arial;color:#006a64}button,select{font:inherit;cursor:pointer;border:1px solid #d8e2e2;border-radius:12px;padding:9px 15px;color:inherit;background:white}button:hover,select:hover{border-color:teal}button.active,.go{background:#00665e;color:white}section{background:#113e49;color:white;border-radius:24px;padding:30px 4%;position:relative;overflow:hidden}section svg{position:absolute;right:0;top:0;width:46%;opacity:.84}h1{font-size:clamp(30px,4vw,46px);margin:0;letter-spacing:1px}section p{margin:3px 0 22px;color:#c4eae4}section>*{position:relative}nav{justify-content:start}select{color:#143645}h2{margin:0;font-size:22px}.bar{margin:28px 0 15px}small,footer{color:#54717a}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article,dialog{background:white;border-radius:20px;overflow:hidden;box-shadow:0 5px 20px #1436450c;position:relative}article{cursor:pointer;transition:.2s}article:hover{transform:translateY(-4px)}article svg{display:block;width:100%}b.rank{position:absolute;top:13px;left:14px;background:#fff;border-radius:30px;padding:4px 13px}article div.pad{padding:18px 20px}em{color:#007266;font:800 26px system-ui}article p{margin:10px 0}article button{padding:5px 12px}footer{margin:22px 0 42px;font-size:14px}dialog{border:0;width:min(480px,94vw);color:inherit;padding:24px;overflow:auto}dialog::backdrop{background:#0a2637aa}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px solid #eee}td:last-child{text-align:right}#tag{color:#94520d;background:#fff0d3;padding:5px 10px;border-radius:8px;font-size:13px}#tabs button{font-size:14px;padding:8px 12px}summary{cursor:pointer} @media(max-width:760px){#grid{grid-template-columns:1fr}section svg{opacity:.25}select{padding:8px;font-size:14px}header{gap:6px}strong{font-size:20px}header button{font-size:13px;padding:6px}#tabs{gap:4px}#tabs button{padding:7px}section{padding:22px 16px}}
-body{background:#fffaeb;color:#332553}strong{color:#5941b3}section{background:radial-gradient(#ffffff33 1px,transparent 2px) 0 0/18px 18px,#5140a2;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:24px 5%;border:3px solid #332553}section p{color:white;margin:8px 0 16px}section svg{position:static;opacity:1;width:100%;max-height:365px;display:block}section h1{color:#ffdf68;line-height:1.25}input,select,button{border-radius:14px;color:#332553;border:2px solid #392860;font-weight:600;font-family:inherit}section input,section select{padding:10px;width:100%;font-size:15px;min-width:0;background:white;height:47px}label{font-size:13px;min-width:0}form{display:grid;grid-template-columns:1fr 1fr;gap:10px}#spin{width:100%;background:#ffda53;box-shadow:0 5px #30204e;font-size:20px;margin:18px 0 8px}#spin:active{transform:translateY(4px)}#spin:disabled{opacity:.65}#hint{color:#fff;font-size:13px}button.active{background:#5540ae}article,dialog{border:2px solid #382953;box-shadow:0 5px #392860}em{color:#6347b5}.play #knob{animation:turn .95s ease-in-out}.play .ball{animation:bounce .25s alternate 4}.play #out{animation:fall .52s .65s both}#out{opacity:0}@keyframes fall{from{opacity:1;transform:translateY(-22px)}to{opacity:1;transform:translateY(4px)}}@keyframes bounce{to{transform:translate(4px,-11px)}}@keyframes turn{to{transform:rotate(360deg)}}#machine{cursor:pointer}dialog h2{padding-right:54px}dialog{max-height:88vh}#detail svg{display:block;width:100%}#win{background:#ffdf68;border-radius:10px;padding:8px;text-align:center;margin-bottom:12px;font-weight:bold} @media(max-width:760px){section{grid-template-columns:1fr;padding:16px}#machine{grid-row:1;height:204px}section h1{text-align:center;font-size:28px}section p{text-align:center;font-size:13px}section input,section select{font-size:13px;padding:4px}form{gap:5px}#spin{margin-top:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-fieldset{border:none;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:7px;font-weight:bold}#moods{gap:6px}#moods button{background:#403186;color:white;border:1px solid #a59de2;font-size:14px;padding:6px 11px;border-radius:25px}#moods button[aria-pressed=true]{color:#332553;background:#ffde6c;border-color:#ffde6c}#machine{max-height:405px}#win img{width:48px;height:48px;border-radius:100%;vertical-align:middle;margin-right:9px}#why{background:#f3eeff;border-radius:12px;padding:12px;margin:10px 0}section input{font-weight:500}@media(max-width:760px){#moods button{font-size:13px;padding:6px 9px}section input{font-size:14px}} #machine{width:100%;max-height:425px}#machine.play #knob,#machine.play #out,#machine.play .ball{animation:none} @media(max-width:760px){#machine{height:clamp(214px,64vw,300px)}} #stage{min-width:0;text-align:center}#machine{max-height:335px}#tray{display:flex;justify-content:space-evenly;align-items:center;background:#36236d;border:2px solid #7966cb;border-radius:55px;padding:7px 0;position:relative;isolation:isolate}
-#tray button{border:0;background:transparent;width:25%;max-width:98px;padding:0;position:relative;color:white;font-size:13px;line-height:1.4}
-#tray button:before{content:"";position:absolute;inset:6% 6% auto;aspect-ratio:1;border-radius:50%;background:#281956;border:2px dashed #7569b5;z-index:-1}
-#tray svg{width:100%;height:auto;overflow:visible;display:block}#tray .lid,#tray .base{transition:transform .36s cubic-bezier(.2,.8,.3,1)}#tray .opened .lid{transform:translate(-7px,-14px) rotate(-16deg);transform-origin:20px 50px}#tray .opened .base{transform:translateY(5px)}#tray button:enabled:hover svg{filter:drop-shadow(0 0 5px #ffdf68)}#tray button:disabled{opacity:1}#tray .star{opacity:0;transition:opacity .3s}#tray .opened .star{opacity:1}#tray .opened text:not(.star){opacity:0}#tray button span{display:block;padding-bottom:2px}#tray button:focus-visible{outline:3px solid gold}
-@media(max-width:760px){#stage{grid-row:1}#machine{height:clamp(170px,54vw,246px)}#tray button{max-width:76px}#tray{margin-bottom:14px}section{display:flex;flex-direction:column-reverse}#stage,section>div{width:100%}}
-#detail{position:fixed;inset:0;margin:auto;max-height:78vh;max-height:min(78dvh,calc(100dvh - 2 * max(24px,env(safe-area-inset-top),env(safe-area-inset-bottom))));overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto}#win:focus{outline:none}html:has(dialog[open]){overflow:hidden}@media(max-width:640px){#detail{padding:15px;max-height:72vh;max-height:72dvh}#win{font-size:15px}#win img{width:40px;height:40px}#detail button{padding:6px 10px}} .criteria{margin:0 0 14px}.criteria h2{font-size:15px}.criteria .row button{font-size:13px;background:none;color:white;border:0;text-decoration:underline;padding:2px}.criteria #tabs{gap:6px;margin-top:6px}.criteria #tabs button{font-size:clamp(12px,3.4vw,14px);padding:7px clamp(5px,1.6vw,12px);border:1px solid #b9afe5;color:white;background:#403186}.criteria #tabs button.active{background:#ffde6c;color:#332553;border-color:#ffde6c}.world{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.world select{color:#332553;background:white;display:block;font-size:16px;padding:6px}#scope{font-size:13px;color:#ffe898;margin:8px 0 12px}#stage{align-self:center;width:100%}</style>
-<header><strong>✈ FlySmart</strong><nav><span id="tag">五年模擬 · 非即時</span><button onclick="dataBox.showModal()">票價資料</button></nav></header>
-<main><section><div><h1>下一站，轉出來！</h1><p>從世界各地出發，轉出下一個目的地</p>
-<div class="criteria"><div class="row"><h2 id="count">選擇入選方式</h2><button type="button" onclick="resetAll()">重設條件</button></div><nav id="tabs" aria-labelledby="count"></nav></div>
-<div class="world"><label>出發國家／地區<select id="origin"></select></label><label>出發城市<select id="city"></select></label><label style="grid-column:1/-1">想去哪裡？<select id="region"><option value="">全球・不限地區</option></select></label></div><div id="scope"></div><form onsubmit="return false"><label>最早出發<input type=date id="start"></label><label>最晚回程<input type=date id="end"></label><label>每人來回預算（元）<input type="number" min="1" step="1" inputmode="numeric" placeholder="不限，例如 8000" id="budget"></label><label>旅遊天數（含去回程）<input type="number" min="2" step="1" inputmode="numeric" placeholder="不限，例如 7" id="days"></label></form><fieldset><legend>現在的你，適合飛哪個國家？</legend><nav id="moods"></nav></fieldset>
-<button id="spin" onclick="draw()">轉動旅行扭蛋機 ↻</button><div id="hint" aria-live="polite"></div></div>
-<div id="stage"><svg id="machine" onclick="draw()" viewBox="-163 0 510 365" aria-label="旅行扭蛋機與皮卡丘"><defs><g id="egg" stroke="#332553" stroke-width="3"><circle r="23" fill="currentColor"/><path d="M-23 0A23 23 0 0 0 23 0Z" fill="#fff7df"/><path d="M-13 -8l5 -5" stroke="white" stroke-width="5" stroke-linecap="round"/></g></defs>
-<ellipse cx="181" cy="347" rx="148" ry="12" fill="#332553" opacity=".5"/>
-<g stroke="#332553" stroke-width="5" stroke-linejoin="round"><rect x="68" y="32" width="224" height="205" rx="80" fill="#aaeff0"/><path d="M88 126Q83 72 132 60" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
-<rect x="99" y="15" width="162" height="36" rx="18" fill="#ff8278"/><path d="M128 28H221" stroke="#ffbeb0" stroke-linecap="round"/>
-<g id="eggs"></g><path d="M76 210H284L305 340H55Z" fill="#ff8278"/><rect x="53" y="204" width="254" height="26" rx="13" fill="#ffda53"/><rect x="44" y="327" width="270" height="20" rx="10" fill="#ffda53"/>
-<circle cx="180" cy="269" r="34" fill="#fff3e4"/><rect id="knob" x="152" y="260" width="56" height="18" rx="9" fill="#8061ef" />
-<rect x="224" y="257" width="58" height="62" rx="19" fill="#392860"/><g id="out"><use href="#egg" x="253" y="291" color="#ffdc44"/></g>
-</g>
-<defs><clipPath id="portrait"><circle cx="-50" cy="248" r="91"/></clipPath>
-<filter id="removeGrey" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -5 0 4.28" result="key"/><feComposite in="SourceGraphic" in2="key" operator="in"/></filter></defs>
-<ellipse id="shade" cx="-40" cy="342" rx="70" ry="8" fill="#312269"/>
-<g id="still"><circle cx="-50" cy="248" r="95" fill="#ffdb60" stroke="#39264f" stroke-width="4"/><circle cx="-50" cy="248" r="91" fill="white"/><image href="pika.jpeg" x="-141" y="157" width="182" height="182" clip-path="url(#portrait)"/></g>
-<g id="runner" display="none"><image id="stride" x="-156" y="162" width="214" height="150"/></g><g fill="#ffdf68" font-size="37"><text x="17" y="96">✦</text><text x="302" y="146">✧</text><text x="309" y="228">✦</text></g><text x="180" y="222" text-anchor="middle" font-weight="900" fill="#332553">F L Y　S M A R T</text></svg><div id="tray"></div></div></section>
-<div id="grid"></div>
-<footer id="note"></footer></main>
-<dialog id="detail"></dialog><dialog id="dataBox"><button style="float:right" onclick="dataBox.close()">關閉</button><h2>票價資料</h2><p>下載範例後，用自己的報價取代示範列。每個檔案限單一出發城市，匯入前請先選對出發地。切換出發地會恢復模擬資料。每人來回含稅新台幣，含一件托運行李。每列代表一筆觀察，欄位內請勿使用逗號。</p><button onclick="download()">下載 CSV 範例</button><p>歷史比較需包含最新出發年之前五個年度的同月份、同城市、同天數行程。保留表頭，日期用 YYYY-MM-DD。最近查詢日需包含所有要比較的行程。航班欄請填去回班號及票種。</p><input type=file accept=".csv" id="file"><p id="msg"></p><small>只在本頁處理，不上傳。重新整理後恢復示範資料。</small><p><button onclick="location.reload()">恢復示範資料</button></p></dialog>
-<script>
-const $=id=>document.getElementById(id),money=n=>'NT$'+Math.round(n).toLocaleString('en-US'),date=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10),head='查詢日,國家,城市,去程,回程,航班票種,票價'
-let demo=[],mode=0,rows,latest,shown
-const moods=['隨緣，去哪都好','想看海放空','想一路吃到飽','想逛街買好買滿','想來點文化之旅','想去樂園玩一天']
-const ideas=[
-{},
-{峴港:'去美溪海灘散步，留一個下午聽海。',洛杉磯:'去聖塔莫尼卡海邊看夕陽。',新加坡:'搭車到聖淘沙，躺在沙灘上放空。'},
-{大阪:'從道頓堀的章魚燒吃到大阪燒。',曼谷:'從街邊船麵吃到芒果糯米飯。',吉隆坡:'去阿羅街找一盤沙嗲配烤雞翅。',首爾:'逛廣藏市場，試試綠豆煎餅。',峴港:'從廣南麵一路吃到海鮮大餐。'},
-{東京:'從原宿逛到澀谷，找一雙喜歡的球鞋。',首爾:'去聖水洞逛選物店和快閃店。',曼谷:'在暹羅商圈逛街，再找間咖啡廳休息。',新加坡:'從烏節路的百貨開始逛。'},
-{馬尼拉:'沿著王城區的石牆走一段老城散步路線。',東京:'從淺草寺逛到仲見世商店街。',曼谷:'搭船過昭披耶河，探訪鄭王廟。',首爾:'從景福宮漫步到北村韓屋村。'},
-{大阪:'留一整天給日本環球影城。',東京:'去東京迪士尼海洋玩一天。',洛杉磯:'到好萊塢環球影城體驗電影場景。',新加坡:'到聖淘沙的新加坡環球影城玩一天。'}]
-let cache;let mood=0
-function choose(i){mood=i;render()}
-const cities=[["TW", "桃園", "亞洲", 25, 121.2], ["JP", "東京", "亞洲", 35.65, 139.73], ["KR", "首爾", "亞洲", 37.55, 126.97], ["CN", "北京", "亞洲", 31.23, 121.47], ["HK", "香港", "亞洲", 22.28, 114.15], ["MO", "澳門", "亞洲", 22.18, 113.53], ["TH", "曼谷", "亞洲", 13.75, 100.52], ["VN", "峴港", "亞洲", 16, 108], ["PH", "馬尼拉", "亞洲", 14.58, 120.97], ["MY", "吉隆坡", "亞洲", 3.17, 101.7], ["SG", "新加坡", "亞洲", 1.28, 103.85], ["ID", "雅加達", "亞洲", -6, 107], ["KH", "金邊", "亞洲", 11.55, 104.92], ["LA", "永珍", "亞洲", 17.97, 102.6], ["MM", "仰光", "亞洲", 16.78, 96.17], ["BN", "斯里巴卡旺", "亞洲", 4.93, 114.92], ["TL", "帝力", "亞洲", -8.55, 125.58], ["MN", "烏蘭巴托", "亞洲", 47.92, 106.88], ["IN", "新德里", "亞洲", 29, 77], ["NP", "加德滿都", "亞洲", 27.72, 85.32], ["BT", "帕羅", "亞洲", 27.47, 89.65], ["BD", "達卡", "亞洲", 23.72, 90.42], ["LK", "可倫坡", "亞洲", 6.93, 79.85], ["MV", "馬列", "亞洲", 4.17, 73.5], ["PK", "伊斯蘭馬巴德", "亞洲", 24.87, 67.05], ["KZ", "阿拉木圖", "亞洲", 43, 77], ["KG", "比斯凱克", "亞洲", 42.9, 74.6], ["UZ", "塔什干", "亞洲", 39.67, 66.8], ["TJ", "杜尚別", "亞洲", 38.58, 68.8], ["TM", "阿什哈巴德", "亞洲", 37.95, 58.38], ["AE", "杜拜", "亞洲", 25.3, 55.3], ["QA", "杜哈", "亞洲", 25.28, 51.53], ["BH", "麥納瑪", "亞洲", 26.38, 50.58], ["KW", "科威特市", "亞洲", 29.33, 47.98], ["OM", "馬斯喀特", "亞洲", 23.6, 58.58], ["SA", "利雅德", "亞洲", 24.63, 46.72], ["JO", "安曼", "亞洲", 31.95, 35.93], ["LB", "貝魯特", "亞洲", 33.88, 35.5], ["IL", "特拉維夫", "亞洲", 31.77, 35.22], ["TR", "伊斯坦堡", "亞洲", 41.02, 28.97], ["GE", "提比里斯", "亞洲", 41.72, 44.82], ["AM", "葉里溫", "亞洲", 40.18, 44.5], ["AZ", "巴庫", "亞洲", 40.38, 49.85], ["IQ", "巴格達", "亞洲", 33.35, 44.42], ["IR", "德黑蘭", "亞洲", 35.67, 51.43], ["AF", "喀布爾", "亞洲", 34.52, 69.2], ["SY", "大馬士革", "亞洲", 33.5, 36.3], ["YE", "沙那", "亞洲", 12.75, 45.2], ["KP", "平壤", "亞洲", 39.02, 125.75], ["PS", "拉馬拉", "亞洲", 31.5, 34.47], ["GB", "倫敦", "歐洲", 51.5, -0.12], ["FR", "巴黎", "歐洲", 48.87, 2.33], ["DE", "柏林", "歐洲", 52.5, 13.37], ["IT", "羅馬", "歐洲", 41.9, 12.48], ["ES", "馬德里", "歐洲", 40.4, -3.68], ["PT", "里斯本", "歐洲", 38.72, -9.13], ["NL", "阿姆斯特丹", "歐洲", 52.37, 4.9], ["BE", "布魯塞爾", "歐洲", 50.83, 4.33], ["CH", "蘇黎世", "歐洲", 47, 8], ["AT", "維也納", "歐洲", 48.22, 16.33], ["CZ", "布拉格", "歐洲", 50.08, 14.43], ["HU", "布達佩斯", "歐洲", 47.5, 19.08], ["PL", "華沙", "歐洲", 52.25, 21.0], ["DK", "哥本哈根", "歐洲", 55.67, 12.58], ["NO", "奧斯陸", "歐洲", 59.92, 10.75], ["SE", "斯德哥爾摩", "歐洲", 59.33, 18.05], ["FI", "赫爾辛基", "歐洲", 60.17, 24.97], ["IS", "雷克雅維克", "歐洲", 64.15, -21.85], ["IE", "都柏林", "歐洲", 53.33, -6.25], ["GR", "雅典", "歐洲", 37.97, 23.72], ["HR", "札格雷布", "歐洲", 45.8, 15.97], ["SI", "盧比安納", "歐洲", 46.05, 14.52], ["SK", "布拉提斯拉瓦", "歐洲", 48.15, 17.12], ["RO", "布加勒斯特", "歐洲", 44.43, 26.1], ["BG", "索菲亞", "歐洲", 42.68, 23.32], ["RS", "貝爾格勒", "歐洲", 44.83, 20.5], ["ME", "波德戈里察", "歐洲", 42.43, 19.27], ["BA", "塞拉耶佛", "歐洲", 43.87, 18.42], ["AL", "地拉那", "歐洲", 41.33, 19.83], ["MK", "史高比耶", "歐洲", 41.98, 21.43], ["MT", "瓦勒他", "歐洲", 35.9, 14.52], ["CY", "拉納卡", "歐洲", 35.17, 33.37], ["LV", "里加", "歐洲", 56.95, 24.1], ["LT", "維爾紐斯", "歐洲", 54.68, 25.32], ["EE", "塔林", "歐洲", 59.42, 24.75], ["LU", "盧森堡", "歐洲", 49.6, 6.15], ["MD", "基希涅夫", "歐洲", 47.0, 28.83], ["UA", "基輔", "歐洲", 44.95, 34.1], ["BY", "明斯克", "歐洲", 53.9, 27.57], ["RU", "莫斯科", "歐洲", 56, 38], ["AD", "安道爾城", "歐洲", 42.5, 1.52], ["LI", "瓦杜茲", "歐洲", 47.15, 9.52], ["SM", "聖馬利諾", "歐洲", 43.92, 12.47], ["MC", "摩納哥", "歐洲", 43.7, 7.38], ["VA", "梵蒂岡", "歐洲", 41.9, 12.45], ["FO", "托爾斯港", "歐洲", 62.02, -6.77], ["GI", "直布羅陀", "歐洲", 36.13, -5.35], ["US", "紐約", "北美洲", 41, -74], ["CA", "多倫多", "北美洲", 43, -79], ["MX", "墨西哥城", "北美洲", 19.4, -99.15], ["GL", "努克", "北美洲", 64.18, -51.73], ["GT", "瓜地馬拉市", "北美洲", 14.63, -90.52], ["CR", "聖荷西", "北美洲", 9.93, -84.08], ["PA", "巴拿馬城", "北美洲", 8.97, -79.53], ["CU", "哈瓦那", "北美洲", 23.13, -82.37], ["DO", "聖多明哥", "北美洲", 18.47, -69.9], ["JM", "京斯頓", "北美洲", 17.97, -76.78], ["BS", "拿索", "北美洲", 25.08, -77.35], ["BZ", "貝里斯市", "北美洲", 17.5, -88.2], ["HN", "德古西加巴", "北美洲", 14.1, -87.22], ["NI", "馬拿瓜", "北美洲", 12.15, -86.28], ["SV", "聖薩爾瓦多", "北美洲", 13.7, -89.2], ["HT", "太子港", "北美洲", 18.53, -72.33], ["BB", "布里奇敦", "北美洲", 13.1, -59.62], ["TT", "西班牙港", "北美洲", 10.65, -61.52], ["GD", "聖喬治", "北美洲", 12.05, -61.75], ["AG", "聖約翰", "北美洲", 17.05, -61.8], ["DM", "羅索", "北美洲", 15.3, -61.4], ["KN", "巴士底", "北美洲", 17.3, -62.72], ["LC", "卡斯翠", "北美洲", 14.02, -61.0], ["VC", "金斯敦", "北美洲", 13.15, -61.23], ["PR", "聖胡安", "北美洲", 18.47, -66.1], ["AW", "奧拉涅斯塔德", "北美洲", 12.5, -69.97], ["BM", "漢密爾頓", "北美洲", 32.28, -64.77], ["BR", "聖保羅", "南美洲", -23, -46], ["AR", "布宜諾斯艾利斯", "南美洲", -34.6, -58.45], ["CL", "聖地牙哥", "南美洲", -33.45, -70.67], ["PE", "利馬", "南美洲", -12.05, -77.05], ["CO", "波哥大", "南美洲", 4.6, -74.08], ["EC", "基多", "南美洲", -2.17, -79.83], ["BO", "拉巴斯", "南美洲", -16.5, -68.15], ["PY", "亞松森", "南美洲", -25.27, -57.67], ["UY", "蒙特維多", "南美洲", -34.9, -56.2], ["VE", "卡拉卡斯", "南美洲", 10.5, -66.93], ["GY", "喬治敦", "南美洲", 6.8, -58.17], ["SR", "巴拉馬利波", "南美洲", 5.83, -55.17], ["GF", "開雲", "南美洲", 4.93, -52.33], ["AU", "雪梨", "大洋洲", -34, 151], ["NZ", "奧克蘭", "大洋洲", -37, 175], ["FJ", "楠迪", "大洋洲", -18.13, 178.42], ["PW", "科羅", "大洋洲", 7.33, 134.48], ["GU", "關島", "大洋洲", 13.47, 144.75], ["MP", "塞班島", "大洋洲", 15.2, 145.75], ["PF", "大溪地", "大洋洲", -17.53, -149.57], ["NC", "努美阿", "大洋洲", -22.27, 166.45], ["WS", "阿皮亞", "大洋洲", -13.83, -171.73], ["TO", "努瓜婁發", "大洋洲", -21.13, -175.2], ["VU", "維拉港", "大洋洲", -17.67, 168.42], ["SB", "荷尼阿拉", "大洋洲", -9.53, 160.2], ["PG", "莫士比港", "大洋洲", -9.5, 147.17], ["FM", "帕利基爾", "大洋洲", 7.42, 151.78], ["MH", "馬久羅", "大洋洲", 7.15, 171.2], ["KI", "塔拉瓦", "大洋洲", 1.42, 173.0], ["TV", "富納富提", "大洋洲", -8.52, 179.22], ["NR", "亞倫", "大洋洲", -0.52, 166.92], ["CK", "拉洛東加", "大洋洲", -21.23, -159.77], ["AS", "帕果帕果", "大洋洲", -14.27, -170.7], ["NU", "阿洛菲", "大洋洲", -19.02, -169.92], ["EG", "開羅", "非洲", 30.05, 31.25], ["MA", "卡薩布蘭卡", "非洲", 33.65, -7.58], ["ZA", "約翰尼斯堡", "非洲", -26, 28], ["KE", "奈洛比", "非洲", -1.28, 36.82], ["TZ", "三蘭港", "非洲", -6.8, 39.28], ["ET", "阿迪斯阿貝巴", "非洲", 9.03, 38.7], ["UG", "恩德培", "非洲", 0.32, 32.42], ["RW", "吉佳利", "非洲", -1.95, 30.07], ["TN", "突尼斯", "非洲", 36.8, 10.18], ["DZ", "阿爾及爾", "非洲", 36.78, 3.05], ["MU", "路易港", "非洲", -20.17, 57.5], ["SC", "維多利亞", "非洲", -4.67, 55.47], ["MG", "安塔那那利佛", "非洲", -18.92, 47.52], ["NA", "溫荷克", "非洲", -22.57, 17.1], ["BW", "嘉柏隆里", "非洲", -24.65, 25.92], ["ZM", "路沙卡", "非洲", -15.42, 28.28], ["ZW", "哈拉雷", "非洲", -17.83, 31.05], ["MZ", "馬布托", "非洲", -25.97, 32.58], ["MW", "里朗威", "非洲", -15.78, 35.0], ["AO", "羅安達", "非洲", -8.8, 13.23], ["GH", "阿克拉", "非洲", 5.55, -0.22], ["NG", "拉哥斯", "非洲", 6.45, 3.4], ["SN", "達卡市", "非洲", 14.67, -17.43], ["CI", "阿比讓", "非洲", 5.32, -4.03], ["CM", "杜阿拉", "非洲", 4.05, 9.7], ["GA", "自由市", "非洲", 0.38, 9.45], ["CD", "金夏沙", "非洲", -4.3, 15.3], ["CG", "布拉薩市", "非洲", -4.27, 15.28], ["GQ", "馬拉博", "非洲", 3.75, 8.78], ["BJ", "科托努", "非洲", 6.48, 2.62], ["TG", "洛梅", "非洲", 6.13, 1.22], ["BF", "瓦加杜古", "非洲", 12.37, -1.52], ["ML", "巴馬科", "非洲", 12.65, -8.0], ["NE", "尼阿美", "非洲", 13.52, 2.12], ["TD", "恩賈梅納", "非洲", 12.12, 15.05], ["CF", "班基", "非洲", 4.37, 18.58], ["GN", "科納克里", "非洲", 9.52, -13.72], ["GW", "比索", "非洲", 11.85, -15.58], ["SL", "自由城", "非洲", 8.5, -13.25], ["LR", "蒙羅維亞", "非洲", 6.3, -10.78], ["GM", "班竹", "非洲", 13.47, -16.65], ["MR", "諾克少", "非洲", 18.1, -15.95], ["CV", "培亞", "非洲", 14.92, -23.52], ["ST", "聖多美", "非洲", 0.33, 6.73], ["BI", "布松布拉", "非洲", -3.38, 29.37], ["DJ", "吉布地", "非洲", 11.6, 43.15], ["ER", "阿斯馬拉", "非洲", 15.33, 38.88], ["SO", "摩加迪休", "非洲", 2.07, 45.37], ["SD", "喀土穆", "非洲", 15.6, 32.53], ["SS", "朱巴", "非洲", 4.85, 31.62], ["LY", "的黎波里", "非洲", 32.9, 13.18], ["LS", "馬賽魯", "非洲", -29.47, 27.5], ["SZ", "墨巴本", "非洲", -26.3, 31.1], ["KM", "莫洛尼", "非洲", -11.68, 43.27], ["RE", "聖丹尼", "非洲", -20.87, 55.47], ["TW", "台北", "亞洲", 25.0, 121.5], ["TW", "高雄", "亞洲", 23.0, 120.0], ["TW", "台中", "亞洲", 24.0, 120.0], ["JP", "大阪", "亞洲", 35.0, 135.0], ["JP", "福岡", "亞洲", 34.0, 130.0], ["JP", "札幌", "亞洲", 43.0, 141.0], ["JP", "沖繩", "亞洲", 26.0, 128.0], ["KR", "釜山", "亞洲", 35.0, 129.0], ["VN", "河內", "亞洲", 21.0, 106.0], ["VN", "胡志明市", "亞洲", 11.0, 107.0], ["TH", "普吉島", "亞洲", 8.0, 98.0], ["TH", "清邁", "亞洲", 19.0, 99.0], ["ID", "峇里島", "亞洲", -8.0, 115.0], ["CN", "上海", "亞洲", 31.0, 121.0], ["CN", "廣州", "亞洲", 23.0, 113.0], ["US", "洛杉磯", "北美洲", 34.0, -118.0], ["US", "芝加哥", "北美洲", 42.0, -88.0], ["US", "舊金山", "北美洲", 38.0, -122.0], ["US", "西雅圖", "北美洲", 48.0, -122.0], ["US", "檀香山", "北美洲", 21.0, -158.0], ["CA", "溫哥華", "北美洲", 49.0, -123.0], ["AU", "墨爾本", "大洋洲", -38.0, 145.0], ["DE", "法蘭克福", "歐洲", 50.0, 8.0], ["IT", "米蘭", "歐洲", 45.0, 9.0], ["ES", "巴塞隆納", "歐洲", 41.0, 2.0], ["ZA", "開普敦", "非洲", -34.0, 18.0], ["PE", "庫斯科", "南美洲", -13.0, -72.0]]
-const names=new Intl.DisplayNames(['zh-TW'],{type:'region'})
-const country=c=>({TW:'台灣',KR:'韓國',HK:'香港',MO:'澳門',CN:'中國',KP:'北韓'}[c]||names.of(c))
-const codes=[...new Set(cities.map(t=>t[0]))]
-for(let c of codes)$('origin').add(new Option(country(c)+' · '+c,c))
-for(let r of new Set(cities.map(t=>t[2])))$('region').add(new Option(r,r))
-function setCity(){let options=cities.map((t,i)=>[t,i]).filter(([t])=>t[0]===$('origin').value);$('city').replaceChildren(...options.map(([t,i])=>new Option(t[1],i)))}
-setCity()
-const from=()=>cities[+$('city').value]
-const route=()=>country(from()[0])+'・'+from()[1]
-function changeBase(){demo=makeDemo(0);rows=demo;latest='2026-12-20';$('tag').textContent='五年模擬 · 非即時';render()}
-$('origin').onchange=()=>{setCity();changeBase()};$('city').onchange=changeBase;$('region').onchange=()=>render()
-;['','峇里島 普吉島 馬列 沖繩 釜山 雪梨 開普敦 巴塞隆納 檀香山 里約熱內盧 台北 馬尼拉 羅馬 洛杉磯','台北 高雄 台中 香港 巴黎 羅馬 巴塞隆納 伊斯坦堡 墨西哥城 利馬 雪梨 開羅 摩洛哥 峇里島 新加坡','台北 香港 巴黎 倫敦 米蘭 紐約 杜拜 雪梨 洛杉磯 柏林','台北 巴黎 羅馬 布拉格 倫敦 開羅 雅典 庫斯科 利馬 墨西哥城 里斯本 維也納 柏林 伊斯坦堡 河內','巴黎 香港 洛杉磯 上海 首爾'].forEach((items,m)=>{for(let b of items.split(' '))if(m&&!ideas[m][b])ideas[m][b]=['','安排一趟海岸小旅行。','逛當地市場，找一道沒吃過的料理。','留半天逛街，探索當地品牌。','從老城區或博物館開始認識這座城市。','安排一天到周邊主題樂園玩。'][m]})
-function makeDemo(duration){let demo=[]
-const [o,,,lat,lon]=from(),rad=Math.PI/180
-cities.forEach(([c,b,r,x,y],i)=>{
-if(c===o)return
-let a=country(c),km=12742*Math.asin(Math.min(1,Math.hypot(Math.sin((x-lat)*rad/2),Math.sqrt(Math.cos(x*rad)*Math.cos(lat*rad))*Math.sin((y-lon)*rad/2)))),p=2100+km*(1.45+i%7*.055)
-for(let j=0;j<52;j++){
-let d=date('2027-01-01',7*j+i%7),n=duration?duration-1:3+(i+j)%3
-for(let k=0;k<=5;k++){
-let dep=(2027-k)+d.slice(4),q=k?date(dep,-35-j%4*10):'2026-12-20'
-demo.push([q,a,b,dep,date(dep,n),'示範 '+(101+i),Math.round(p*(1+.035*(j%7)+(k?.08+.06*(i%5)+.21*Math.sin(k*2+i+j):0))/10)*10])
-}}});return demo}
-demo=makeDemo(0)
-$('eggs').innerHTML=[[115,180],[160,185],[206,183],[250,181],[96,137],[139,142],[184,141],[229,137],[265,125],[124,100],[167,98],[211,92],[244,84],[147,68]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*49})"><g class="ball" style="animation-delay:${i%3*.04}s"><use href="#egg" color="${['#ff83ae','#ffda53','#7f70eb','#36c5a9'][i%4]}"/></g></g>`).join('')
-let busy=false
-const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
-const sprites={}
-const ready=Promise.all([[3,474,110],[4,468,90],[8,468,53],[7,468,68]].map(async ([n,x,y])=>{
- const img=new Image();img.src='stride'+n+'.jpeg';await img.decode()
- const c=document.createElement('canvas');c.width=260;c.height=182
- const ctx=c.getContext('2d');ctx.drawImage(img,x,y,260,182,0,0,260,182)
- const pixels=ctx.getImageData(0,0,260,182),d=pixels.data
- for(let j=0;j<d.length;j+=4)d[j+3]=Math.min(255,Math.max(0,(226-d[j+2])*6))
- ctx.putImageData(pixels,0,0);sprites[n]=c.toDataURL()
-})).catch(()=>{})
-let prev=0
-function pose(t){
- const set=(id,v)=>$(id).setAttribute('transform',v)
- const w=t*12*Math.PI, running=t>0&&t<1
- const step=(t*6)%1
- const current=step<.24?3:step<.52?4:step<.79?8:7
- const active=running&&!!sprites[current]
- if(active&&prev!==current){$('stride').setAttribute('href',sprites[current]);prev=current}
- $('still').style.display=active?'none':'inline'
- $('runner').style.display=active?'inline':'none'
- const lift=(1-Math.cos(w))/2
- set('runner',`translate(${4*Math.sin(w)} ${31-27*lift})`)
- set('shade',`translate(-40 342) scale(${1-.26*lift} 1) translate(40 -342)`)
- set('knob',`rotate(${1080*t*t*(3-2*t)} 180 269)`)
- document.querySelectorAll('.ball').forEach((b,i)=>b.setAttribute('transform','translate(0 '+(-Math.abs(Math.sin(w+i))*14*Math.sin(Math.PI*t))+')'))
-}
-let order=[]
-function tray(){
- $('tray').innerHTML=shown.map((_,i)=>`<button disabled onclick="reveal(this,${i})"><svg viewBox="0 0 100 100" style="visibility:hidden"><g stroke="#24183e" stroke-width="4"><g class="base"><path d="M7 50a43 43 0 0 0 86 0Z" fill="#fffaec"/><path d="M18 68Q47 94 84 67Q51 109 18 68" fill="#ebdcff" stroke="none"/></g><g class="lid"><path d="M7 50a43 43 0 0 1 86 0Z" fill="${['#ff7997','#58e1d4','#ffcf45'][i]}"/><path d="M22 35Q27 25 38 22" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/><rect x="5" y="46" width="90" height="9" rx="4" fill="white"/><circle cx="50" cy="50" r="15" fill="white"/></g></g><text x="50" y="57" font-size="21" font-weight="900" text-anchor="middle">?</text><text class="star" x="50" y="57" text-anchor="middle" font-size="34" fill="#ffbf25" stroke="#513057">★</text></svg><span>待出蛋</span></button>`).join('')||'試試其他條件'
-}
-async function draw(){
- if(!shown.length||busy||document.querySelector('dialog[open]'))return
- busy=true;tray();order=shown.map((_,i)=>i)
- for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- const controls=[...document.querySelectorAll('input,button')].filter(x=>!x.disabled)
- controls.forEach(x=>x.disabled=true)
- $('spin').textContent='皮卡丘跑跑中…'
- const quick=reduced(),port=$('out').getBoundingClientRect(),balls=[...$('tray').children]
- if(!quick&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'center',behavior:'smooth'})
- await ready;const run=new Promise(resolve=>{let start;function frame(now){start??=now;let t=quick?1:Math.min(1,(now-start)/2400);pose(t);if(t<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)})
- const drops=balls.map(async (btn,i)=>{
- const svg=btn.querySelector('svg'),r=svg.getBoundingClientRect(),x=port.left+port.width/2-r.left-r.width/2,y=port.top+port.height/2-r.top-r.height/2
- svg.style.visibility='visible'
- if(!quick)await svg.animate([{opacity:0,transform:`translate(${x}px,${y}px) scale(.3)`},{opacity:1,offset:.14,transform:`translate(${x*.82}px,${y*.95}px) scale(.55)`},{transform:'translateY(0) rotate(-330deg) scale(1.08,.92)',offset:.64},{transform:'translateY(-16px) rotate(-350deg)',offset:.81},{transform:'rotate(-360deg)'}],{duration:720,delay:1680-(balls.length-1-i)*315,fill:'backwards'}).finished
- btn.lastElementChild.textContent='點我打開'
- })
- await Promise.all([run,...drops]);controls.concat(balls).forEach(x=>x.disabled=false);busy=false
- $('spin').textContent='重新轉一輪 ↻';$('hint').textContent='點選扭蛋揭曉目的地，其他扭蛋會留著等你開！'
-}
-async function reveal(btn,i){
- if(busy)return
- busy=true
- const saved=shown
- if(!btn.classList.contains('opened')){
- btn.classList.add('opened')
- if(!reduced())await new Promise(r=>setTimeout(r,400))
- }
- if(saved!==shown){busy=false;return}
- btn.lastElementChild.textContent=shown[order[i]].x[1]
- busy=false;openCard(order[i],true)
-}
-pose(0)
-function init(r){rows=r;latest=r.reduce((m,t)=>t[0]>m?t[0]:m,'');resetAll()}
-function resetAll(){$('region').value='';mood=0;$('budget').value=$('days').value='';let now=rows.filter(t=>t[0]===latest);$('start').value=now.map(t=>t[3]).sort()[0];$('end').value=now.map(t=>t[4]).sort().pop();if(rows===demo)$('end').value='2027-12-31';mode=0;render()}
-function art(i){
-let [sky,sun,sea,land]=[['#99dfe1','#fff3ae','#219eaa','#105962'],['#ffce9e','#fff2be','#59959c','#234f60'],['#b2cbea','#ffe3ac','#657fa7','#283f68']][i]
-return `<svg viewBox="0 0 360 164" aria-hidden="true"><rect width="360" height="164" fill="${sky}"/><circle cx="263" cy="65" r="39" fill="${sun}"/><path fill="white" opacity=".7" d="M72 65q12-23 27-10q20-35 42 0q15-6 25 10Z"/><path fill="${sea}" d="M0 116L74 84L105 98L166 60L244 112L360 81V164H0Z"/><path fill="${land}" d="M0 128Q68 95 126 125T260 117L360 92V164H0Z"/><path fill="${sky}" d="M0 137Q150 122 360 143V164H0Z"/><path stroke="white" stroke-width="2" d="M197 144h48m-32 6h55m-63 6h21"/>${i===0?'<path fill="'+land+'" d="M65 137Q90 94 79 64Q90 33 131 58Q102 56 89 69Q120 65 117 94Q96 74 87 75Q94 104 78 137ZM82 68Q51 42 30 75Q60 64 75 73Q44 72 47 109Q64 82 82 75Z"/>':i===1?'<path fill="'+land+'" d="M25 132V87H8L57 68L106 87H89V132H78V90H36V132ZM43 69L57 44L71 69Z"/>':'<path fill="'+land+'" d="M30 122V89H51V105H70V74H98V120H116L131 64H124V55H133L136 20L139 55H148V64H141L157 130Z"/>'}</svg>`}
-function render(){
-$('tabs').innerHTML=['票價最低','折幅最大','最接近歷史低價'].map((x,i)=>`<button class="${i===mode?'active':''}" onclick="mode=${i};render()">${x}</button>`).join('')
-$('moods').innerHTML=moods.map((m,i)=>`<button aria-pressed="${mood===i}" onclick="choose(${i})">${m}</button>`).join('')
-let invalid=!$('budget').validity.valid||!$('days').validity.valid
-let days=+$('days').value
-if(rows===demo&&days&&!invalid&&days<=365&&(cache?.days!==days||cache.city!==from()))cache={days,city:from(),data:makeDemo(days)}
-let source=rows===demo&&days&&!invalid?(days>365?[]:cache.data):rows
-let start=$('start').value,end=$('end').value,groups=new Map,list=[],missing=0
-let key=t=>JSON.stringify([t[1],t[2],t[3].slice(5,7),Date.parse(t[4])-Date.parse(t[3])])
-for(let t of source)if(t[0]<latest){let k=key(t);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)}
-let zone=$('region').value,eligible=new Set(cities.filter(t=>t[2]===zone).map(t=>country(t[0])))
-$('scope').textContent=route()+' 出發 · '+(rows===demo?'模擬行程，未核實實際航班':'CSV 報價，切換出發地會回到模擬模式')
-for(let x of source){
-if(zone&&!eligible.has(x[1])||x[1]===country(from()[0]))continue
-if(invalid||mood&&!Object.hasOwn(ideas[mood],x[2])||x[0]!==latest||!start||!end||x[3]<start||x[4]>end||$('budget').value&&x[6]>+$('budget').value||+$('days').value&&(Date.parse(x[4])-Date.parse(x[3]))/86400000+1!==+$('days').value)continue
-let yrs=Array.from({length:5},(_,i)=>String(+x[3].slice(0,4)-5+i)),h=(groups.get(key(x))||[]).filter(t=>yrs.includes(t[3].slice(0,4))).sort((a,b)=>a[6]-b[6]),lack=yrs.filter(y=>!h.some(t=>t[3].startsWith(y))),p=x[6],avg=h.reduce((a,t)=>a+t[6],0)/h.length,low=h[0]?.[6]
-if(lack.length){missing++;if(mode)continue}
-list.push({x,h,p,avg,low,lack,yrs,v:[p,p/avg,p/low][mode]})}
-let unique=new Set;let all=list.sort((a,b)=>a.v-b.v||a.p-b.p).filter(a=>!unique.has(a.x[1])&&unique.add(a.x[1]))
-shown=all.slice(0,3)
-$('spin').disabled=!shown.length
-$('hint').textContent=invalid?'預算請填正整數，來回旅程至少 2 天。':!start||!end||start>=end?'請確認起訖日，回程日須晚於出發日。':shown.length?'符合 '+all.length+' 國 · 本輪掉落 '+shown.length+' 顆不同國家的扭蛋':'沒有符合的行程，試試放寬日期、預算或選「隨緣」。'
+  :root {
+    --bg: #fffaeb;
+    --ink: #332553;
+    --muted: #5b5276;
+    --purple: #5140a2;
+    --purple-dark: #3b2d7e;
+    --purple-soft: #f2edff;
+    --gold: #ffda53;
+    --gold-deep: #f4be2a;
+    --mint: #e2f7f0;
+    --mint-ink: #0c634d;
+    --amber: #fff0d3;
+    --amber-ink: #94520d;
+    --rose: #ffe8eb;
+    --rose-ink: #9f1f38;
+    --line: #392860;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  main, header { width: min(1140px, 94%); margin: auto; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 16px 0 12px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand strong { font: italic 900 26px Arial, sans-serif; color: var(--purple); letter-spacing: -.5px; }
+  .brand span { font-size: 12px; font-weight: 700; color: var(--muted); background: #efe8ff; padding: 2px 8px; border-radius: 99px; }
+  .hdr-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hdr-badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--amber);
+    color: var(--amber-ink);
+    border: 1.5px solid #e7c27c;
+  }
+  .hdr-badge.real { background: var(--mint); color: var(--mint-ink); border-color: #77cbb0; }
+  button, select, input {
+    font: inherit;
+    color: var(--ink);
+    border: 2px solid var(--line);
+    border-radius: 13px;
+  }
+  button {
+    cursor: pointer;
+    background: #fff;
+    padding: 8px 14px;
+    font-weight: 700;
+    transition: transform .08s, background .15s;
+  }
+  button:hover:not(:disabled) { background: #fbf8ff; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-sm { font-size: 13px; padding: 6px 12px; border-radius: 11px; }
 
-$('count').textContent='選擇入選方式'
-$('spin').textContent='轉動旅行扭蛋機 ↻'
-tray()
-$('note').textContent=latest+' 報價 · 符合 '+all.length+' 國｜五年資料不全的行程共 '+missing+' 筆，僅參與票價最低排行。每人來回新台幣。模擬價格以城市概略位置估算，不代表有直飛、可售航班或可入境，部分目的地需陸路接駁。依所選指標每國取一筆。'+['按票價由低至高。','按相對過往均價的折幅排序。','按最新價除以過往最低價排序，創新低優先。'][mode]}
-function openCard(i,won=false){let {x,h,avg,p,lack,yrs}=shown[i],g=[...h,x].sort((a,b)=>a[0].localeCompare(b[0])),max=g.reduce((a,t)=>Math.max(a,t[6]),0),min=g.reduce((a,t)=>Math.min(a,t[6]),max)
-$('detail').innerHTML=`${won?'<div id="win" tabindex="-1" autofocus><img src="pika.jpeg" alt="皮卡丘">旅行扭蛋 · 第 '+(i+1)+' 名</div>':""}<button style="float:right" onclick="detail.close()">關閉</button><small>${route()} 出發</small><h2>${x[1]} · ${x[2]}</h2><small>${x[3]} → ${x[4]} ｜ ${x[5]} · ${1+(Date.parse(x[4])-Date.parse(x[3]))/86400000} 天</small>${mood?`<div id="why"><b>${moods[mood]}</b><br>${ideas[mood][x[2]]}</div>`:""}<p>${$('tag').textContent} · 最新 ${money(p)}</p>${!lack.length?`<small>${yrs[0]}–${yrs[4]} 年均價 ${money(avg)} ｜ ${h.length} 次觀察</small><svg viewBox="-5 -5 370 100"><polyline fill="none" stroke="#008574" stroke-width="3" points="${g.map((t,j)=>[360*j/h.length,85-80*(t[6]-min)/(max-min||1)].join(',')).join(' ')}"/></svg><div class="row"><small>${g[0][0]}</small><small>各次報價 → ${latest}</small></div><h3>五年最低前三名</h3><table><tr><th>出發日／查詢日</th><th>提前天數</th><th>來回票價</th></tr>${h.slice(0,3).map(t=>'<tr><td>'+t[3]+'<br><small>'+t[0]+'</small>'+'</td><td>'+(Date.parse(t[3])-Date.parse(t[0]))/86400000+'</td><td>'+money(t[6])+'</td></tr>').join('')}</table><p>最新比過往最低價${p>=min&&p>=h[0][6]?'多':'少'} ${money(Math.abs(p-h[0][6]))}</p>`:'缺少 '+lack.join('、')+' 年資料，暫不比較。<br>'}<small>比較過去五個出發年度同城市、同月份、同天數的觀察值，不限航班。折線依查詢順序等距排列。</small>`
-const dlg=$('detail')
-dlg.showModal()
-$('win')?.focus({preventScroll:true})
-dlg.scrollTop=0
-requestAnimationFrame(()=>{dlg.scrollTop=0})}
-function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+head+'\n'+demo.slice(0,936).map(x=>x.join(',')).join('\n')]));a.download='FlySmart.csv';a.click()}
-$('file').onchange=async e=>{try{let [first,...lines]=(await e.target.files[0].text()).trim().split(/\r?\n/),seen=new Set;if(first!==head||!lines.length)throw Error()
-let r=lines.map(l=>{let t=l.split(','),key=t.slice(0,6).join('|');if(t.length!==7||seen.has(key)||![0,3,4].every(i=>/^\d{4}-\d\d-\d\d$/.test(t[i])&&date(t[i],0)===t[i])||t[0]>t[3]||t[3]>=t[4]||![1,2,5].every(i=>/^[^<>|&]{1,70}$/.test(t[i]))||!/^\d{1,7}$/.test(t[6])||+t[6]<1)throw Error();seen.add(key);t[6]=+t[6];return t})
-$('tag').textContent='CSV 匯入 · 非即時';init(r);$('msg').textContent='匯入成功';$('dataBox').close()}catch{$('msg').textContent='請檢查表頭、日期、正整數票價或重複報價。'}e.target.value=''}
-document.querySelectorAll('form input').forEach(s=>s.oninput=render);init(demo)
-</script></html>
+  /* Hero */
+  .hero {
+    background: radial-gradient(#ffffff29 1px, transparent 2px) 0 0 / 18px 18px, var(--purple);
+    color: #fff;
+    border-radius: 26px;
+    border: 3px solid var(--line);
+    box-shadow: 0 7px 0 var(--line);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .hero h1 { margin: 0; font-size: clamp(28px, 3.6vw, 42px); color: var(--gold); letter-spacing: .5px; line-height: 1.18; }
+  .hero .sub { margin: 4px 0 14px; font-size: 14px; color: #ece7ff; }
+
+  /* Dataset switcher bar */
+  .src-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 6px;
+    background: var(--purple-dark);
+    border-radius: 16px;
+    border: 1.5px solid #7f70cb;
+  }
+  .src-bar button {
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: #e9e3ff;
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 11px;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .src-bar button:hover:not(:disabled) { background: #4c3b97; }
+  .src-bar button.active {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  /* Step card inside hero left */
+  .panel {
+    background: rgba(255,255,255,.08);
+    border: 1.5px solid rgba(255,255,255,.22);
+    border-radius: 18px;
+    padding: 13px 14px;
+    margin-bottom: 11px;
+  }
+  .panel-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .panel-hd b { font-size: 13.5px; color: #ffe791; letter-spacing: .2px; }
+  .link-btn {
+    border: 0;
+    background: none;
+    color: #f4f0ff;
+    font-size: 12.5px;
+    text-decoration: underline;
+    padding: 0 2px;
+    font-weight: 600;
+  }
+  .link-btn:hover:not(:disabled) { background: none; color: var(--gold); }
+
+  /* Pick mode toggle (filter vs quiz) */
+  .seg {
+    display: inline-flex;
+    background: var(--purple-dark);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+    border: 1px solid #8a7dd4;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: #e3dcff;
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+  }
+  .seg button.active { background: var(--gold); color: var(--ink); }
+
+  /* Mood chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--purple-dark);
+    color: #fff;
+    border: 1.5px solid #9f95de;
+    border-radius: 99px;
+    font-size: 12.8px;
+    padding: 5px 11px;
+    font-weight: 600;
+  }
+  .chip:hover:not(:disabled) { background: #5845ad; }
+  .chip[aria-pressed="true"] {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    font-weight: 800;
+  }
+  .chip.sm { font-size: 12px; padding: 4px 9px; }
+
+  /* Forms */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .full { grid-column: 1 / -1; }
+  label.fld { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #ece7ff; font-weight: 600; min-width: 0; }
+  label.fld input, label.fld select {
+    width: 100%;
+    height: 40px;
+    padding: 6px 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; }
+  .quick-row span { font-size: 12px; color: #dcd4ff; margin-right: 2px; }
+
+  /* Rank mode tabs */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tabs button {
+    background: var(--purple-dark);
+    color: #fff;
+    border: 1.5px solid #9f95de;
+    font-size: 12.8px;
+    padding: 7px 6px;
+    border-radius: 12px;
+    line-height: 1.25;
+  }
+  .tabs button small { display: block; font-size: 10.5px; font-weight: 600; opacity: .82; margin-top: 1px; }
+  .tabs button.active {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .tabs button.muted-tab { opacity: .65; }
+
+  /* Quiz panel */
+  .quiz-box { display: grid; gap: 10px; }
+  .quiz-apply {
+    width: 100%;
+    background: var(--gold);
+    color: var(--ink);
+    border: 2px solid var(--line);
+    box-shadow: 0 3px 0 var(--line);
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  /* Toggle line */
+  .opt-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.8px;
+    color: #f0ebff;
+    margin: 4px 0 8px;
+  }
+  .opt-line label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
+  .opt-line input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+
+  /* CTA */
+  #spin {
+    width: 100%;
+    background: var(--gold);
+    color: var(--ink);
+    border: 3px solid var(--line);
+    box-shadow: 0 5px 0 var(--line);
+    font-size: 19px;
+    font-weight: 900;
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-top: 2px;
+  }
+  #spin:hover:not(:disabled) { background: #ffe478; }
+  #spin:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--line); }
+  #hint {
+    margin-top: 9px;
+    font-size: 13px;
+    color: #fff;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #hint .fix-btn {
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--line);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .scope-note {
+    font-size: 12px;
+    color: #ffe99e;
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+
+  /* Gachapon stage */
+  #stage {
+    position: sticky;
+    top: 16px;
+    text-align: center;
+    align-self: center;
+  }
+  #machine { width: 100%; max-height: 360px; cursor: pointer; display: block; margin: auto; }
+  #tray {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background: #36236d;
+    border: 2px solid #8a7dd4;
+    border-radius: 50px;
+    padding: 8px 6px;
+    margin-top: 6px;
+    position: relative;
+    isolation: isolate;
+    min-height: 92px;
+    color: #efeaff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  #tray button {
+    border: 0;
+    background: transparent;
+    width: 28%;
+    max-width: 98px;
+    padding: 0;
+    position: relative;
+    color: #fff;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  #tray button:hover:not(:disabled) { background: transparent; }
+  #tray button:before {
+    content: "";
+    position: absolute;
+    inset: 6% 6% auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #281956;
+    border: 2px dashed #7f72c9;
+    z-index: -1;
+  }
+  #tray svg { width: 100%; height: auto; overflow: visible; display: block; }
+  #tray .lid, #tray .base { transition: transform .36s cubic-bezier(.2,.8,.3,1); }
+  #tray .opened .lid { transform: translate(-7px,-14px) rotate(-16deg); transform-origin: 20px 50px; }
+  #tray .opened .base { transform: translateY(5px); }
+  #tray button:enabled:hover svg { filter: drop-shadow(0 0 6px #ffdf68); }
+  #tray button:disabled { opacity: 1; }
+  #tray .star { opacity: 0; transition: opacity .3s; }
+  #tray .opened .star { opacity: 1; }
+  #tray .opened text:not(.star) { opacity: 0; }
+  #tray button span { display: block; padding-bottom: 2px; }
+  .stage-tip { font-size: 12.5px; color: #e7e0ff; margin: 8px 0 0; }
+
+  /* Grid section */
+  .grid-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 0 12px;
+    flex-wrap: wrap;
+  }
+  .grid-bar .sum { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .grid-bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #grid[hidden] { display: none; }
+  article.card {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 5px 0 var(--line);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform .16s;
+  }
+  article.card:hover { transform: translateY(-4px); }
+  article.card svg { display: block; width: 100%; }
+  b.rank {
+    position: absolute;
+    top: 11px;
+    left: 12px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 99px;
+    padding: 3px 11px;
+    font-size: 13px;
+  }
+  article.card .pad { padding: 14px 16px 16px; }
+  article.card h3 { margin: 8px 0 2px; font-size: 18px; }
+  .price { font: 800 24px system-ui, sans-serif; color: var(--purple); margin: 4px 0; }
+  .meta { font-size: 12.6px; color: var(--muted); margin: 2px 0; }
+
+  /* Badges */
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+  .badge.deal, .badge.direct { background: var(--mint); color: var(--mint-ink); }
+  .badge.warn, .badge.stop1 { background: var(--amber); color: var(--amber-ink); }
+  .badge.stop2, .badge.nobag { background: var(--rose); color: var(--rose-ink); }
+
+  /* Footer */
+  footer {
+    margin: 24px 0 42px;
+    padding: 14px 16px;
+    background: #f5effe;
+    border: 1.5px solid #d7ccee;
+    border-radius: 16px;
+    font-size: 12.8px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Dialogs */
+  dialog {
+    background: #fff;
+    color: var(--ink);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 8px 0 var(--line);
+    width: min(540px, 94vw);
+    max-height: 85dvh;
+    padding: 22px;
+    overflow-y: auto;
+  }
+  dialog::backdrop { background: rgba(24, 15, 50, .62); }
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog h2 { margin: 4px 0 6px; padding-right: 68px; font-size: 22px; }
+  .close-btn { float: right; font-size: 13px; padding: 5px 12px; }
+  #win {
+    background: var(--gold);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  #win img { width: 44px; height: 44px; border-radius: 50%; vertical-align: middle; margin-right: 8px; border: 2px solid #fff; }
+  .box-soft { background: var(--purple-soft); border-radius: 14px; padding: 11px 13px; margin: 10px 0; font-size: 13.5px; }
+  .box-soft.compare { background: #fff9e6; border: 1.5px solid #e6c667; }
+  .box-soft b.hd { display: block; color: var(--purple-dark); margin-bottom: 4px; font-size: 13px; }
+  .month-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .month-chip {
+    background: #fff;
+    border: 1.5px solid #8a7dd4;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .month-chip.cheap { background: var(--mint); border-color: #159472; color: var(--mint-ink); font-weight: 800; }
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    text-decoration: none;
+    background: var(--purple);
+    color: #fff;
+    border: 2px solid var(--line);
+    box-shadow: 0 3px 0 var(--line);
+    border-radius: 13px;
+    padding: 10px 14px;
+    font-weight: 800;
+    margin: 10px 0 8px;
+  }
+  .cta-link:hover { background: #624fc0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+  th, td { padding: 8px 4px; border-bottom: 1px solid #eee7fb; text-align: left; }
+  td:last-child, th:last-child { text-align: right; }
+  .data-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .data-actions button.primary { background: var(--gold); }
+  #msg { font-size: 13px; font-weight: 700; min-height: 20px; }
+  #msg.ok { color: var(--mint-ink); }
+  #msg.err { color: var(--rose-ink); }
+  .schema-note { font-size: 12px; color: var(--muted); background: #f8f5ff; border-radius: 12px; padding: 10px 12px; line-height: 1.55; margin: 10px 0; }
+  .schema-note code { background: #eae2fa; padding: 1px 4px; border-radius: 4px; font-size: 11.5px; word-break: break-all; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 18px 16px; }
+    #stage { position: static; order: -1; }
+    #machine { max-height: 250px; }
+    .hero h1, .hero .sub { text-align: center; }
+    #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    #grid { grid-template-columns: 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <strong>✈ FlySmart</strong>
+    <span>v11 整合版</span>
+  </div>
+  <nav class="hdr-nav">
+    <span id="tag" class="hdr-badge">團隊 12 城示範 · 五年模擬</span>
+    <button type="button" class="btn-sm" onclick="openDataModal()">📂 票價資料 / 匯入 CSV</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>下一站，轉出來！</h1>
+      <p class="sub">選好條件、確認直飛或轉機，讓皮卡丘幫你轉出最適合的目的地</p>
+
+      <!-- Dataset switcher right in hero -->
+      <div class="src-bar" role="group" aria-label="資料來源切換">
+        <button type="button" id="src-team12" class="active" onclick="switchDataset('team12')">🌏 團隊 12 城示範</button>
+        <button type="button" id="src-dgroup" onclick="switchDataset('dgroup')">📊 D 組 2027 實測 (30筆)</button>
+        <button type="button" id="src-global" onclick="switchDataset('global')">🗺 全球模擬 (170+城)</button>
+        <button type="button" id="src-csv" onclick="openDataModal()">⬆️ 匯入 CSV</button>
+      </div>
+
+      <!-- Step 1: Pick mode -->
+      <div class="panel">
+        <div class="panel-hd">
+          <b>① 你現在想怎麼挑？</b>
+          <div class="seg" role="tablist" aria-label="挑選模式">
+            <button type="button" id="pick-filter" class="active" onclick="setPickMode('filter')">自訂條件</button>
+            <button type="button" id="pick-quiz" onclick="setPickMode('quiz')">3 題測驗</button>
+          </div>
+        </div>
+
+        <div id="pane-filter">
+          <div class="chips" id="moods" role="group" aria-label="現在的你適合飛哪裡"></div>
+        </div>
+
+        <div id="pane-quiz" class="quiz-box" hidden>
+          <label class="fld">1. 現在最想做的事？
+            <select id="qMood"></select>
+          </label>
+          <div class="grid-2">
+            <label class="fld">2. 想玩幾天？
+              <select id="qDays">
+                <option value="">不限天數</option>
+                <option value="5">短程 5 天（東北亞／東南亞）</option>
+                <option value="8">長程 8 天（歐洲／美加／澳）</option>
+              </select>
+            </label>
+            <label class="fld">3. 每人來回預算上限
+              <select id="qBudget">
+                <option value="">不限預算</option>
+                <option value="10000">NT$10,000 以內</option>
+                <option value="20000">NT$20,000 以內</option>
+                <option value="30000">NT$30,000 以內</option>
+                <option value="45000">NT$45,000 以內</option>
+              </select>
+            </label>
+          </div>
+          <label class="fld">加碼：你接受轉機嗎？
+            <select id="qStops">
+              <option value="any">都可以（最便宜優先）</option>
+              <option value="0">只看直飛</option>
+              <option value="1">最多轉機 1 次</option>
+            </select>
+          </label>
+          <button type="button" class="quiz-apply" onclick="applyQuiz()">套用測驗條件並準備轉扭蛋 ✨</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Flight criteria -->
+      <div class="panel">
+        <div class="panel-hd">
+          <b>② 飛行區間與轉機偏好</b>
+          <button type="button" class="link-btn" onclick="resetFilters()">重設條件</button>
+        </div>
+
+        <div class="grid-2">
+          <label class="fld">出發國家／地區<select id="origin"></select></label>
+          <label class="fld">出發城市<select id="city"></select></label>
+          <label class="fld full">想去哪個區域？<select id="region"></select></label>
+          <label class="fld">最早出發<input type="date" id="start"></label>
+          <label class="fld">最晚回程<input type="date" id="end"></label>
+          <label class="fld">每人來回預算上限 (NT$)<input type="number" min="1" step="1" inputmode="numeric" placeholder="不限，例如 25000" id="budget"></label>
+          <label class="fld">旅遊天數（含去回程）<input type="number" min="2" max="365" step="1" inputmode="numeric" placeholder="不限（短5／長8）" id="days"></label>
+          <label class="fld">轉機次數限制
+            <select id="stopsFilter">
+              <option value="any">不限轉機</option>
+              <option value="0">只看直飛</option>
+              <option value="1">最多轉機 1 次</option>
+            </select>
+          </label>
+          <label class="fld">航司與托運行李基準
+            <select id="fareFilter">
+              <option value="any">全部票種</option>
+              <option value="bag">只看含 1 件托運</option>
+              <option value="fsc">只看傳統航空</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="quick-row">
+          <span>天數快選：</span>
+          <button type="button" class="chip sm" id="day-all" onclick="setDays('')">不限</button>
+          <button type="button" class="chip sm" id="day-5" onclick="setDays('5')">短程 5 天</button>
+          <button type="button" class="chip sm" id="day-8" onclick="setDays('8')">長程 8 天</button>
+        </div>
+        <div class="scope-note" id="scope"></div>
+      </div>
+
+      <!-- Step 3: Sort & draw -->
+      <div class="panel">
+        <div class="panel-hd">
+          <b>③ 入選排序方式</b>
+        </div>
+        <div class="tabs" id="tabs"></div>
+      </div>
+
+      <div class="opt-line">
+        <label><input type="checkbox" id="trueRandom" checked onchange="render()"> 真正隨機抽扭蛋（從所有符合國家隨機抽 3 國）</label>
+      </div>
+
+      <button type="button" id="spin" onclick="draw()">轉動旅行扭蛋機 ↻</button>
+      <div id="hint" aria-live="polite"></div>
+    </div>
+
+    <!-- Gachapon + Pikachu -->
+    <div id="stage">
+      <svg id="machine" onclick="draw()" viewBox="-163 0 510 365" aria-label="旅行扭蛋機與皮卡丘">
+        <defs>
+          <g id="egg" stroke="#332553" stroke-width="3">
+            <circle r="23" fill="currentColor"/>
+            <path d="M-23 0A23 23 0 0 0 23 0Z" fill="#fff7df"/>
+            <path d="M-13 -8l5 -5" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <clipPath id="portrait"><circle cx="-50" cy="248" r="91"/></clipPath>
+        </defs>
+        <ellipse cx="181" cy="347" rx="148" ry="12" fill="#332553" opacity=".5"/>
+        <g stroke="#332553" stroke-width="5" stroke-linejoin="round">
+          <rect x="68" y="32" width="224" height="205" rx="80" fill="#aaeff0"/>
+          <path d="M88 126Q83 72 132 60" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+          <rect x="99" y="15" width="162" height="36" rx="18" fill="#ff8278"/>
+          <path d="M128 28H221" stroke="#ffbeb0" stroke-linecap="round"/>
+          <g id="eggs"></g>
+          <path d="M76 210H284L305 340H55Z" fill="#ff8278"/>
+          <rect x="53" y="204" width="254" height="26" rx="13" fill="#ffda53"/>
+          <rect x="44" y="327" width="270" height="20" rx="10" fill="#ffda53"/>
+          <circle cx="180" cy="269" r="34" fill="#fff3e4"/>
+          <rect id="knob" x="152" y="260" width="56" height="18" rx="9" fill="#8061ef"/>
+          <rect x="224" y="257" width="58" height="62" rx="19" fill="#392860"/>
+          <g id="out"><use href="#egg" x="253" y="291" color="#ffdc44"/></g>
+        </g>
+        <ellipse id="shade" cx="-40" cy="342" rx="70" ry="8" fill="#312269"/>
+        <g id="still">
+          <circle cx="-50" cy="248" r="95" fill="#ffdb60" stroke="#39264f" stroke-width="4"/>
+          <circle cx="-50" cy="248" r="91" fill="white"/>
+          <image href="pika.jpeg" x="-141" y="157" width="182" height="182" clip-path="url(#portrait)"/>
+        </g>
+        <g id="runner" display="none"><image id="stride" x="-156" y="162" width="214" height="150"/></g>
+        <g fill="#ffdf68" font-size="37"><text x="17" y="96">✦</text><text x="302" y="146">✧</text><text x="309" y="228">✦</text></g>
+        <text x="180" y="222" text-anchor="middle" font-weight="900" fill="#332553">F L Y　S M A R T</text>
+      </svg>
+      <div id="tray"></div>
+      <p class="stage-tip" id="stageTip">按左邊黃色按鈕或直接點扭蛋機即可開抽！</p>
+    </div>
+  </section>
+
+  <!-- Ranking grid -->
+  <div class="grid-bar">
+    <span class="sum" id="gridSummary"></span>
+    <div class="actions">
+      <button type="button" class="btn-sm" id="toggleGrid" onclick="toggleGridView()">👀 展開排行卡片（簡報／比較用）</button>
+    </div>
+  </div>
+  <div id="grid" hidden></div>
+
+  <footer id="note"></footer>
+</main>
+
+<!-- Result Detail Dialog -->
+<dialog id="detail"></dialog>
+
+<!-- Data Import / Export Dialog -->
+<dialog id="dataBox">
+  <button type="button" class="close-btn" onclick="dataBox.close()">關閉</button>
+  <h2>票價資料管理與匯入</h2>
+  <p style="font-size:13.5px;margin:4px 0 10px">支援 <b>v11 新版 12 欄 CSV</b>（含轉機、航司類型、托運行李、飛行時數）及 <b>v10 舊版 7 欄 CSV</b>（自動相容）。所有資料僅在瀏覽器本機處理，不上傳任何伺服器。</p>
+
+  <div class="data-actions">
+    <button type="button" class="primary" onclick="switchDataset('dgroup');dataBox.close()">載入 D 組 2027 實測 (30筆)</button>
+    <button type="button" onclick="downloadTemplate('v11')">下載 v11 空白模板 (12欄)</button>
+    <button type="button" onclick="exportCurrentCSV()">匯出目前資料 CSV</button>
+  </div>
+
+  <div class="schema-note">
+    <b>v11 標準表頭（12 欄，欄位內請勿包含逗號）：</b><br>
+    <code>查詢日,國家,城市,去程,回程,航班票種,票價,轉機次數,航司類型,含托運,去程時數,資料來源</code><br><br>
+    • <code>轉機次數</code>：<code>0</code>（直飛）、<code>1</code>、<code>2</code>（留空則自動標示待確認）<br>
+    • <code>航司類型</code>：<code>傳航</code> / <code>廉航</code> / <code>混搭</code><br>
+    • <code>含托運</code>：<code>是</code> / <code>否</code> / <code>待確認</code><br>
+    • <code>去程時數</code>：數字小時，例如 <code>12.5</code>（可留空）<br>
+    • <code>日期</code>：<code>YYYY-MM-DD</code>；<code>票價</code>：每人來回含稅新台幣正整數<br>
+    • <b>五年折幅比較</b>需包含「出發年前 5 年度、同城市、同月份、同天數」觀察值；若暫缺，網站仍可正常使用「票價最低」模式。
+  </div>
+
+  <label class="fld" style="color:var(--ink)">選擇 CSV 檔案匯入：
+    <input type="file" accept=".csv" id="file" style="padding:6px;height:auto">
+  </label>
+  <p id="msg"></p>
+  <small style="color:var(--muted)">若重新整理頁面會恢復預設示範資料；切換出發國家／城市前會先詢問確認，避免誤清空匯入資料。</small>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => 'NT$' + Math.round(n).toLocaleString('en-US');
+const addDays = (d, n) => new Date(Date.parse(d) + 86400000 * n).toISOString().slice(0, 10);
+const tripDays = r => Math.round((Date.parse(r[4]) - Date.parse(r[3])) / 86400000) + 1;
+const HEAD_V11 = '查詢日,國家,城市,去程,回程,航班票種,票價,轉機次數,航司類型,含托運,去程時數,資料來源';
+const HEAD_V10 = '查詢日,國家,城市,去程,回程,航班票種,票價';
+
+// Team 12 target cities across 4 groups (A 東北亞 / B 東南亞 / C 歐洲 / D 北美及大洋洲)
+const TEAM_GROUPS = {
+  '東北亞（A組）': ['東京', '大阪', '首爾'],
+  '東南亞（B組）': ['曼谷', '新加坡', '吉隆坡'],
+  '歐洲（C組）': ['巴黎', '法蘭克福', '倫敦'],
+  '北美及大洋洲（D組）': ['洛杉磯', '溫哥華', '雪梨']
+};
+const TEAM_CITY_META = {
+  // [code, city, group, lat, lon, defaultStay, baseDirect, baseStop1, directHrs, stop1Hrs]
+  '東京':   ['JP', '東京',   '東北亞（A組）', 35.65, 139.73, 5, 12800, 9600,  3.2, 6.5],
+  '大阪':   ['JP', '大阪',   '東北亞（A組）', 35.00, 135.00, 5, 11800, 8900,  2.8, 6.0],
+  '首爾':   ['KR', '首爾',   '東北亞（A組）', 37.55, 126.97, 5, 9200,  7100,  2.6, 5.8],
+  '曼谷':   ['TH', '曼谷',   '東南亞（B組）', 13.75, 100.52, 5, 9800,  7400,  3.8, 7.2],
+  '新加坡': ['SG', '新加坡', '東南亞（B組）', 1.28,  103.85, 5, 11200, 8200,  4.6, 8.0],
+  '吉隆坡': ['MY', '吉隆坡', '東南亞（B組）', 3.17,  101.70, 5, 9600,  6900,  4.8, 8.2],
+  '巴黎':   ['FR', '巴黎',   '歐洲（C組）',   48.87, 2.33,   8, 39500, 29800, 13.5, 17.8],
+  '法蘭克福':['DE', '法蘭克福','歐洲（C組）',  50.00, 8.00,   8, 37800, 27500, 13.0, 17.2],
+  '倫敦':   ['GB', '倫敦',   '歐洲（C組）',   51.50, -0.12,  8, 41200, 30500, 13.8, 18.5],
+  '洛杉磯': ['US', '洛杉磯', '北美及大洋洲（D組）', 34.00, -118.00, 8, 31500, 24500, 11.8, 16.5],
+  '溫哥華': ['CA', '溫哥華', '北美及大洋洲（D組）', 49.00, -123.00, 8, 32500, 24800, 10.6, 15.8],
+  '雪梨':   ['AU', '雪梨',   '北美及大洋洲（D組）', -34.00, 151.00, 8, 29500, 17500, 9.2, 15.5]
+};
+
+// Airport IATA lookup for Google Flights deep links
+const IATA = {
+  '桃園': 'TPE', '台北': 'TPE', '高雄': 'KHH', '台中': 'RMQ',
+  '東京': 'NRT', '大阪': 'KIX', '首爾': 'ICN', '曼谷': 'BKK',
+  '新加坡': 'SIN', '吉隆坡': 'KUL', '巴黎': 'CDG', '法蘭克福': 'FRA',
+  '倫敦': 'LHR', '洛杉磯': 'LAX', '溫哥華': 'YVR', '雪梨': 'SYD',
+  '福岡': 'FUK', '札幌': 'CTS', '沖繩': 'OKA', '釜山': 'PUS',
+  '香港': 'HKG', '澳門': 'MFM', '北京': 'PEK', '上海': 'PVG',
+  '廣州': 'CAN', '河內': 'HAN', '胡志明市': 'SGN', '峴港': 'DAD',
+  '普吉島': 'HKT', '清邁': 'CNX', '峇里島': 'DPS', '馬尼拉': 'MNL',
+  '紐約': 'JFK', '舊金山': 'SFO', '西雅圖': 'SEA', '芝加哥': 'ORD',
+  '多倫多': 'YYZ', '檀香山': 'HNL', '墨爾本': 'MEL', '奧克蘭': 'AKL',
+  '羅馬': 'FCO', '米蘭': 'MXP', '馬德里': 'MAD', '巴塞隆納': 'BCN',
+  '阿姆斯特丹': 'AMS', '維也納': 'VIE', '布拉格': 'PRG', '蘇黎世': 'ZRH',
+  '柏林': 'BER', '里斯本': 'LIS', '雅典': 'ATH', '杜拜': 'DXB'
+};
+
+// Full v10 world city table preserved for global exploration mode
+const CITIES = [
+  ["TW","桃園","亞洲",25,121.2],["JP","東京","亞洲",35.65,139.73],["KR","首爾","亞洲",37.55,126.97],
+  ["CN","北京","亞洲",39.9,116.4],["HK","香港","亞洲",22.28,114.15],["MO","澳門","亞洲",22.18,113.53],
+  ["TH","曼谷","亞洲",13.75,100.52],["VN","峴港","亞洲",16,108],["PH","馬尼拉","亞洲",14.58,120.97],
+  ["MY","吉隆坡","亞洲",3.17,101.7],["SG","新加坡","亞洲",1.28,103.85],["ID","雅加達","亞洲",-6,107],
+  ["KH","金邊","亞洲",11.55,104.92],["LA","永珍","亞洲",17.97,102.6],["MM","仰光","亞洲",16.78,96.17],
+  ["IN","新德里","亞洲",29,77],["NP","加德滿都","亞洲",27.72,85.32],["LK","可倫坡","亞洲",6.93,79.85],
+  ["MV","馬列","亞洲",4.17,73.5],["AE","杜拜","亞洲",25.3,55.3],["QA","杜哈","亞洲",25.28,51.53],
+  ["TR","伊斯坦堡","亞洲",41.02,28.97],["GB","倫敦","歐洲",51.5,-0.12],["FR","巴黎","歐洲",48.87,2.33],
+  ["DE","柏林","歐洲",52.5,13.37],["IT","羅馬","歐洲",41.9,12.48],["ES","馬德里","歐洲",40.4,-3.68],
+  ["PT","里斯本","歐洲",38.72,-9.13],["NL","阿姆斯特丹","歐洲",52.37,4.9],["BE","布魯塞爾","歐洲",50.83,4.33],
+  ["CH","蘇黎世","歐洲",47,8],["AT","維也納","歐洲",48.22,16.33],["CZ","布拉格","歐洲",50.08,14.43],
+  ["HU","布達佩斯","歐洲",47.5,19.08],["PL","華沙","歐洲",52.25,21.0],["DK","哥本哈根","歐洲",55.67,12.58],
+  ["NO","奧斯陸","歐洲",59.92,10.75],["SE","斯德哥爾摩","歐洲",59.33,18.05],["FI","赫爾辛基","歐洲",60.17,24.97],
+  ["IS","雷克雅維克","歐洲",64.15,-21.85],["IE","都柏林","歐洲",53.33,-6.25],["GR","雅典","歐洲",37.97,23.72],
+  ["US","紐約","北美洲",41,-74],["CA","多倫多","北美洲",43,-79],["MX","墨西哥城","北美洲",19.4,-99.15],
+  ["BR","聖保羅","南美洲",-23,-46],["AR","布宜諾斯艾利斯","南美洲",-34.6,-58.45],["PE","利馬","南美洲",-12.05,-77.05],
+  ["AU","雪梨","大洋洲",-34,151],["NZ","奧克蘭","大洋洲",-37,175],["FJ","楠迪","大洋洲",-18.13,178.42],
+  ["GU","關島","大洋洲",13.47,144.75],["PF","大溪地","大洋洲",-17.53,-149.57],["EG","開羅","非洲",30.05,31.25],
+  ["ZA","約翰尼斯堡","非洲",-26,28],["ZA","開普敦","非洲",-34.0,18.0],["MA","卡薩布蘭卡","非洲",33.65,-7.58],
+  ["TW","台北","亞洲",25.0,121.5],["TW","高雄","亞洲",23.0,120.0],["TW","台中","亞洲",24.0,120.0],
+  ["JP","大阪","亞洲",35.0,135.0],["JP","福岡","亞洲",34.0,130.0],["JP","札幌","亞洲",43.0,141.0],
+  ["JP","沖繩","亞洲",26.0,128.0],["KR","釜山","亞洲",35.0,129.0],["VN","河內","亞洲",21.0,106.0],
+  ["VN","胡志明市","亞洲",11.0,107.0],["TH","普吉島","亞洲",8.0,98.0],["TH","清邁","亞洲",19.0,99.0],
+  ["ID","峇里島","亞洲",-8.0,115.0],["CN","上海","亞洲",31.0,121.0],["CN","廣州","亞洲",23.0,113.0],
+  ["US","洛杉磯","北美洲",34.0,-118.0],["US","芝加哥","北美洲",42.0,-88.0],["US","舊金山","北美洲",38.0,-122.0],
+  ["US","西雅圖","北美洲",48.0,-122.0],["US","檀香山","北美洲",21.0,-158.0],["CA","溫哥華","北美洲",49.0,-123.0],
+  ["AU","墨爾本","大洋洲",-38.0,145.0],["DE","法蘭克福","歐洲",50.0,8.0],["IT","米蘭","歐洲",45.0,9.0],
+  ["ES","巴塞隆納","歐洲",41.0,2.0],["PE","庫斯科","南美洲",-13.0,-72.0]
+];
+
+const displayNames = new Intl.DisplayNames(['zh-TW'], { type: 'region' });
+const countryName = c => ({ TW: '台灣', KR: '韓國', HK: '香港', MO: '澳門', CN: '中國' }[c] || displayNames.of(c));
+
+// Real Group D 2027 tested rows (30 complete rows: 15 connecting FSC + 15 nonstop FSC, all w/ 1 checked bag)
+// [0:queryDate, 1:country, 2:city, 3:dep, 4:ret, 5:flightLabel, 6:price, 7:stops, 8:airlineType, 9:hasBag, 10:hrs, 11:source]
+const D_PRESET = [
+  ["2026-12-21","美國","洛杉磯","2027-02-04","2027-02-11","UA872/UA1264/UA4796 聯合航空 經濟艙",28651,"2","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","美國","洛杉磯","2027-03-10","2027-03-17","UA872/UA2441/UA2302 聯合航空 經濟艙",21167,"2","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","美國","洛杉磯","2027-05-12","2027-05-19","KE2026/KE11 大韓航空 經濟艙",25468,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","美國","洛杉磯","2027-07-14","2027-07-21","CX495/CX882 國泰航空 經濟艙",35568,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","美國","洛杉磯","2027-10-13","2027-10-20","KE2026/KE11 大韓航空 經濟艙",25468,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","加拿大","溫哥華","2027-02-04","2027-02-11","BR130/AC24 長榮/加航 經濟艙",28177,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","加拿大","溫哥華","2027-03-10","2027-03-17","UA872/UA2259 聯合航空 經濟艙",24495,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","加拿大","溫哥華","2027-05-12","2027-05-19","KE2028/KE75 大韓航空 經濟艙",22612,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","加拿大","溫哥華","2027-07-14","2027-07-21","KE2028/KE75 大韓航空 經濟艙",33670,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-21","加拿大","溫哥華","2027-10-13","2027-10-20","BR198/AC4 長榮/加航 經濟艙",24923,"1","傳航","是","","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-02-04","2027-02-11","MU5006/MU743 東方航空 經濟艙",24793,"1","傳航","是","33.7","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-03-10","2027-03-17","HX263/HX17 香港航空 經濟艙",17479,"1","傳航","是","15.6","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-05-12","2027-05-19","MF888/MF801 廈門航空 經濟艙",16284,"1","傳航","是","20.2","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-07-14","2027-07-21","HX255/HX17 香港航空 經濟艙",24370,"1","傳航","是","16.8","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-10-13","2027-10-20","CX473/CX161 國泰航空 經濟艙",26080,"1","傳航","是","12.0","Google Flights 實測"],
+  ["2026-12-22","美國","洛杉磯","2027-02-04","2027-02-11","JX2 星宇航空 直飛經濟艙",29760,"0","傳航","是","11.4","Google Flights 實測"],
+  ["2026-12-22","美國","洛杉磯","2027-03-10","2027-03-17","JX2 星宇航空 直飛經濟艙",27498,"0","傳航","是","11.4","Google Flights 實測"],
+  ["2026-12-22","美國","洛杉磯","2027-05-12","2027-05-19","JX2 星宇航空 直飛經濟艙",27498,"0","傳航","是","12.0","Google Flights 實測"],
+  ["2026-12-22","美國","洛杉磯","2027-07-14","2027-07-21","JX2 星宇航空 直飛經濟艙",42876,"0","傳航","是","12.6","Google Flights 實測"],
+  ["2026-12-22","美國","洛杉磯","2027-10-13","2027-10-20","JX2 星宇航空 直飛經濟艙",31548,"0","傳航","是","12.0","Google Flights 實測"],
+  ["2026-12-22","加拿大","溫哥華","2027-02-04","2027-02-11","CI32 中華航空 直飛經濟艙",35940,"0","傳航","是","10.4","Google Flights 實測"],
+  ["2026-12-22","加拿大","溫哥華","2027-03-10","2027-03-17","BR10 長榮航空 直飛經濟艙",32239,"0","傳航","是","10.8","Google Flights 實測"],
+  ["2026-12-22","加拿大","溫哥華","2027-05-12","2027-05-19","BR10 長榮航空 直飛經濟艙",32239,"0","傳航","是","10.8","Google Flights 實測"],
+  ["2026-12-22","加拿大","溫哥華","2027-07-14","2027-07-21","CI32 中華航空 直飛經濟艙",46020,"0","傳航","是","11.2","Google Flights 實測"],
+  ["2026-12-22","加拿大","溫哥華","2027-10-13","2027-10-20","CI32 中華航空 直飛經濟艙",34980,"0","傳航","是","10.7","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-02-04","2027-02-11","CI51 中華航空 直飛經濟艙",58089,"0","傳航","是","9.4","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-03-10","2027-03-17","CI51 中華航空 直飛經濟艙",28778,"0","傳航","是","9.4","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-05-12","2027-05-19","JX183 星宇航空 直飛經濟艙",27532,"0","傳航","是","9.3","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-07-14","2027-07-21","CI51 中華航空 直飛經濟艙",34330,"0","傳航","是","9.3","Google Flights 實測"],
+  ["2026-12-22","澳洲","雪梨","2027-10-13","2027-10-20","JX183 星宇航空 直飛經濟艙",30731,"0","傳航","是","9.6","Google Flights 實測"]
+];
+
+const MOODS = [
+  '隨緣，去哪都好',
+  '🌊 想看海放空',
+  '🍜 想一路吃到飽',
+  '🛍 想逛街買好買滿',
+  '🏛 想來點文化之旅',
+  '🎢 想去樂園玩一天',
+  '🌲 想看自然風景'
+];
+
+const IDEAS = [
+  {},
+  {
+    峴港: '去美溪海灘散步，留一個下午聽海。',
+    洛杉磯: '去聖塔莫尼卡海邊看夕陽。',
+    新加坡: '搭車到聖淘沙，躺在沙灘上放空。',
+    溫哥華: '在英吉利灣散步看夕陽，沿著海岸線慢跑放鬆。',
+    雪梨: '搭渡輪吹海風，去邦代海灘與港灣沿岸發呆。'
+  },
+  {
+    大阪: '從道頓堀的章魚燒吃到大阪燒。',
+    曼谷: '從街邊船麵吃到芒果糯米飯。',
+    吉隆坡: '去阿羅街找一盤沙嗲配烤雞翅。',
+    首爾: '逛廣藏市場，試試綠豆煎餅。',
+    峴港: '從廣南麵一路吃到海鮮大餐。',
+    東京: '從築地外市場吃到夜晚拉麵街。',
+    雪梨: '走進魚市場與早午餐街，體驗澳式海鮮與咖啡文化。'
+  },
+  {
+    東京: '從原宿逛到澀谷，找一雙喜歡的球鞋。',
+    首爾: '去聖水洞逛選物店和快閃店。',
+    曼谷: '在暹羅商圈逛街，再找間咖啡廳休息。',
+    新加坡: '從烏節路的百貨開始逛。',
+    雪梨: '逛維多利亞女王大廈與市中心選物小店。',
+    倫敦: '沿著牛津街與攝政街挖掘經典品牌。',
+    巴黎: '走訪瑪黑區選物店與百貨。'
+  },
+  {
+    馬尼拉: '沿著王城區的石牆走一段老城散步路線。',
+    東京: '從淺草寺逛到仲見世商店街。',
+    曼谷: '搭船過昭披耶河，探訪鄭王廟。',
+    首爾: '從景福宮漫步到北村韓屋村。',
+    溫哥華: '走訪格蘭維爾島與市區美術館，感受港城生活感。',
+    巴黎: '安排羅浮宮與塞納河左岸老城漫步。',
+    倫敦: '大英博物館搭配泰晤士河畔步行。',
+    法蘭克福: '從羅馬廣場走過老城區與博物館河岸。'
+  },
+  {
+    大阪: '留一整天給日本環球影城。',
+    東京: '去東京迪士尼海洋玩一天。',
+    洛杉磯: '到好萊塢環球影城體驗電影場景。',
+    新加坡: '到聖淘沙的新加坡環球影城玩一天。'
+  },
+  {
+    溫哥華: '去史丹利公園騎單車看海岸森林，感受慢步調。',
+    雪梨: '走海岸步道看港灣與海景，順道探訪藍山自然風光。',
+    奧克蘭: '搭渡輪跳島，欣賞火山地形與遼闊港灣。',
+    札幌: '夏季賞花、冬季看雪，享受北國開闊風景。',
+    雷克雅維克: '探索冰川、瀑布與火山地景。',
+    庫斯科: '前往安地斯山脈感受壯麗高原與古城遺跡。',
+    開普敦: '登上桌山俯瞰大西洋與印度洋交會。',
+    蘇黎世: '從湖畔散步出發，規劃阿爾卑斯山區一日遊。',
+    楠迪: '享受南太平洋島嶼的陽光海灣與礁湖。',
+    大溪地: '沉浸在清澈瀉湖與火山峰巒交織的島嶼風光。',
+    法蘭克福: '沿著萊茵河谷或黑森林安排一日自然散策。'
+  }
+];
+// Extra mood descriptions for world cities
+[
+  '',
+  '峇里島 普吉島 馬列 沖繩 釜山 開普敦 巴塞隆納 檀香山 台北 馬尼拉 羅馬',
+  '台北 高雄 台中 香港 巴黎 羅馬 巴塞隆納 伊斯坦堡 墨西哥城 利馬 開羅 峇里島 新加坡',
+  '台北 香港 米蘭 紐約 杜拜 洛杉磯 柏林',
+  '台北 羅馬 布拉格 開羅 雅典 庫斯科 利馬 墨西哥城 里斯本 維也納 柏林 伊斯坦堡 河內',
+  '巴黎 香港 洛杉磯 上海 首爾',
+  '溫哥華 雪梨 奧克蘭 札幌 雷克雅維克 庫斯科 開普敦 蘇黎世 楠迪 大溪地'
+].forEach((items, m) => {
+  if (!m) return;
+  items.split(' ').forEach(city => {
+    if (!IDEAS[m][city]) {
+      IDEAS[m][city] = ['', '安排一趟海岸小旅行。', '逛當地市場，找一道沒吃過的料理。', '留半天逛街，探索當地品牌。', '從老城區或博物館開始認識這座城市。', '安排一天到周邊主題樂園玩。', '親近山海或國家公園，給自己一段療癒假期。'][m];
+    }
+  });
+});
+
+// State
+let datasetType = 'team12'; // 'team12' | 'dgroup' | 'global' | 'csv'
+let rows = [];
+let latest = '';
+let maxDepYear = 0;
+let mode = 0; // 0: lowest, 1: max discount, 2: near 5y low
+let mood = 0;
+let shown = [];
+let allShown = [];
+let order = [];
+let gridOpen = false;
+let busy = false;
+let has5y = false;
+let lastOriginKey = 'TW|桃園';
+let globalCache = null;
+
+// Populate dropdowns
+function initOriginSelects() {
+  const codes = [...new Set(CITIES.map(t => t[0]))];
+  $('origin').innerHTML = codes.map(c => `<option value="${c}">${countryName(c)} · ${c}</option>`).join('');
+  $('origin').value = 'TW';
+  populateCities();
+  $('qMood').innerHTML = MOODS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+}
+function populateCities() {
+  const opts = CITIES.map((t, i) => [t, i]).filter(([t]) => t[0] === $('origin').value);
+  $('city').innerHTML = opts.map(([t, i]) => `<option value="${i}">${t[1]}</option>`).join('');
+}
+const currentOrigin = () => CITIES[+$('city').value] || CITIES[0];
+const originLabel = () => countryName(currentOrigin()[0]) + '・' + currentOrigin()[1];
+
+function populateRegions() {
+  const sel = $('region');
+  const prev = sel.value;
+  if (datasetType === 'team12' || datasetType === 'dgroup') {
+    const groups = datasetType === 'dgroup' ? ['北美及大洋洲（D組）'] : Object.keys(TEAM_GROUPS);
+    sel.innerHTML = `<option value="">全部區域（不限）</option>` + groups.map(g => `<option value="${g}">${g}</option>`).join('');
+  } else {
+    const conts = [...new Set(CITIES.map(t => t[2]))];
+    sel.innerHTML = `<option value="">全球・不限地區</option>` + conts.map(r => `<option value="${r}">${r}</option>`).join('');
+  }
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  else sel.value = '';
+}
+
+// Seasonal multiplier for realistic team-12 simulation
+function seasonalFactor(city, month) {
+  const south = city === '雪梨';
+  if (month === 2) return 1.24; // 春節
+  if (month === 7 || month === 8) return south ? 0.80 : 1.32; // 北半球暑假 / 南半球冬淡季
+  if (month === 3 || month === 5) return 0.94;
+  if (month === 10) return south ? 0.98 : 1.06;
+  return 1.0;
+}
+
+// Build Team 12-city demo dataset (5 representative months × 6 years × 2 options: direct FSC & stopover)
+function makeTeam12Demo() {
+  const [oCode, , , oLat, oLon] = currentOrigin();
+  const rad = Math.PI / 180;
+  const distFactor = (lat, lon) => {
+    if (oCode === 'TW') return 1;
+    const km = 12742 * Math.asin(Math.min(1, Math.hypot(Math.sin((lat - oLat) * rad / 2), Math.sqrt(Math.cos(lat * rad) * Math.cos(oLat * rad)) * Math.sin((lon - oLon) * rad / 2))));
+    return Math.max(0.45, Math.min(2.1, km / 5500));
+  };
+  const repDates = ['02-04', '03-10', '05-12', '07-14', '10-13'];
+  const out = [];
+  Object.entries(TEAM_CITY_META).forEach(([city, meta], ci) => {
+    const [cCode, , , lat, lon, stay, baseDir, baseStop, hDir, hStop] = meta;
+    if (cCode === oCode) return;
+    const a = countryName(cCode);
+    const scale = distFactor(lat, lon);
+    repDates.forEach((md, mi) => {
+      const m = +md.slice(0, 2);
+      const sf = seasonalFactor(city, m);
+      for (let k = 0; k <= 5; k++) {
+        const dep = `${2027 - k}-${md}`;
+        const ret = addDays(dep, stay - 1);
+        const q = k ? addDays(dep, -40 - mi * 5) : '2026-12-21';
+        const wave = k ? (1.06 + 0.14 * Math.sin(k * 1.9 + ci + mi)) : 1.0;
+        const pDir = Math.round(baseDir * scale * sf * wave / 10) * 10;
+        const pStop = Math.round(baseStop * scale * sf * wave / 10) * 10;
+        // Option 1: Direct FSC w/ 1 checked bag
+        out.push([q, a, city, dep, ret, `示範直飛 ${201 + ci} 經濟艙`, pDir, "0", "傳航", "是", String(hDir), "團隊示範模擬"]);
+        // Option 2: 1-stop (Sydney uses LCC w/ bag status demo)
+        const isLcc = (city === '雪梨' || city === '大阪' || city === '曼谷' || city === '吉隆坡');
+        out.push([q, a, city, dep, ret, `示範轉機 ${501 + ci} 經濟艙`, pStop, "1", isLcc ? "廉航" : "傳航", isLcc ? "待確認" : "是", String(hStop), "團隊示範模擬"]);
+      }
+    });
+  });
+  return out;
+}
+
+// Original global demo (170+ cities, simplified for speed)
+function makeGlobalDemo(customDays) {
+  const [oCode, , , oLat, oLon] = currentOrigin();
+  const rad = Math.PI / 180;
+  const out = [];
+  CITIES.forEach(([c, b, r, x, y], i) => {
+    if (c === oCode) return;
+    const a = countryName(c);
+    const km = 12742 * Math.asin(Math.min(1, Math.hypot(Math.sin((x - oLat) * rad / 2), Math.sqrt(Math.cos(x * rad) * Math.cos(oLat * rad)) * Math.sin((y - oLon) * rad / 2))));
+    const base = 2100 + km * (1.45 + (i % 7) * 0.055);
+    const stay = customDays || (km > 5000 ? 8 : 5);
+    const repDates = ['02-04', '03-10', '05-12', '07-14', '10-13', '12-09'];
+    repDates.forEach((md, j) => {
+      for (let k = 0; k <= 5; k++) {
+        const dep = `${2027 - k}-${md}`;
+        const q = k ? addDays(dep, -35 - j * 7) : '2026-12-21';
+        const price = Math.round(base * (1 + 0.04 * (j % 5) + (k ? 0.08 + 0.05 * (i % 5) + 0.18 * Math.sin(k * 2 + i + j) : 0)) / 10) * 10;
+        const stops = km > 4500 && j % 2 === 1 ? "1" : "0";
+        out.push([q, a, b, dep, addDays(dep, stay - 1), `示範 ${101 + i}`, price, stops, "傳航", "是", String(Math.round((km / 780 + 1.2 + (stops === "1" ? 3.5 : 0)) * 10) / 10), "全球模擬"]);
+      }
+    });
+  });
+  return out;
+}
+
+// Switch dataset safely
+function switchDataset(type, skipOriginReset = false) {
+  if (type !== 'csv') {
+    datasetType = type;
+    if (type === 'dgroup' && !skipOriginReset) {
+      $('origin').value = 'TW';
+      populateCities();
+    }
+    if (type === 'team12') rows = makeTeam12Demo();
+    else if (type === 'dgroup') rows = D_PRESET.map(r => [...r]);
+    else if (type === 'global') { globalCache = null; rows = makeGlobalDemo(0); }
+    lastOriginKey = $('origin').value + '|' + currentOrigin()[1];
+  }
+  updateSrcButtons();
+  populateRegions();
+  loadRowsMeta();
+  resetFilters();
+}
+
+function updateSrcButtons() {
+  ['team12', 'dgroup', 'global', 'csv'].forEach(k => {
+    $('src-' + k).classList.toggle('active', datasetType === k);
+  });
+  const tag = $('tag');
+  if (datasetType === 'dgroup') {
+    tag.textContent = 'D 組 2027 實測 · 非即時';
+    tag.className = 'hdr-badge real';
+  } else if (datasetType === 'csv') {
+    tag.textContent = '自訂匯入 CSV · 非即時';
+    tag.className = 'hdr-badge real';
+  } else if (datasetType === 'global') {
+    tag.textContent = '全球模擬 · 五年示範';
+    tag.className = 'hdr-badge';
+  } else {
+    tag.textContent = '團隊 12 城示範 · 五年模擬';
+    tag.className = 'hdr-badge';
+  }
+}
+
+// Split dataset into current-year quotes (allows multi-day team collection!) vs historical years
+function splitCurrentAndHist(src) {
+  const mYear = src.reduce((m, t) => Math.max(m, +t[3].slice(0, 4)), 0);
+  const latestByTrip = new Map();
+  const hist = [];
+  for (const t of src) {
+    const depY = +t[3].slice(0, 4);
+    if (depY === mYear) {
+      const k = `${t[1]}|${t[2]}|${t[3]}|${t[4]}|${t[5]}|${t[7]}`;
+      const prev = latestByTrip.get(k);
+      if (!prev || t[0] >= prev[0]) latestByTrip.set(k, t);
+    } else {
+      hist.push(t);
+    }
+  }
+  return { mYear, current: [...latestByTrip.values()], hist };
+}
+
+function loadRowsMeta() {
+  latest = rows.reduce((m, t) => (t[0] > m ? t[0] : m), '');
+  const { mYear, hist } = splitCurrentAndHist(rows);
+  maxDepYear = mYear;
+  const histYears = new Set(hist.map(t => +t[3].slice(0, 4)));
+  has5y = [1, 2, 3, 4, 5].every(k => histYears.has(maxDepYear - k));
+  if (!has5y && mode !== 0) mode = 0;
+}
+
+function resetFilters() {
+  mood = 0;
+  $('region').value = '';
+  $('budget').value = '';
+  $('days').value = '';
+  $('stopsFilter').value = 'any';
+  $('fareFilter').value = 'any';
+  const now = splitCurrentAndHist(rows).current;
+  if (now.length) {
+    $('start').value = now.map(t => t[3]).sort()[0];
+    $('end').value = now.map(t => t[4]).sort().pop();
+  }
+  if (!has5y) mode = 0;
+  render();
+}
+
+function setDays(v) {
+  $('days').value = v;
+  render();
+}
+
+function setPickMode(m) {
+  $('pick-filter').classList.toggle('active', m === 'filter');
+  $('pick-quiz').classList.toggle('active', m === 'quiz');
+  $('pane-filter').hidden = m !== 'filter';
+  $('pane-quiz').hidden = m !== 'quiz';
+}
+
+function applyQuiz() {
+  mood = +$('qMood').value;
+  $('days').value = $('qDays').value;
+  $('budget').value = $('qBudget').value;
+  $('stopsFilter').value = $('qStops').value;
+  setPickMode('filter');
+  render();
+  $('spin').scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function regionOfCity(city) {
+  if (datasetType === 'team12' || datasetType === 'dgroup') {
+    return TEAM_CITY_META[city]?.[2] || '';
+  }
+  const hit = CITIES.find(t => t[1] === city);
+  return hit ? hit[2] : '';
+}
+
+function renderTabs() {
+  const defs = [
+    ['票價最低', '含/不含轉機皆可'],
+    ['折幅最大', has5y ? '較五年均價' : '需五年資料'],
+    ['最接近歷史低價', has5y ? '創新低優先' : '需五年資料']
+  ];
+  $('tabs').innerHTML = defs.map(([label, sub], i) => {
+    const locked = !has5y && i > 0;
+    return `<button type="button" class="${i === mode ? 'active' : ''} ${locked ? 'muted-tab' : ''}" onclick="setMode(${i})">${label}<small>${sub}</small></button>`;
+  }).join('');
+}
+
+function setMode(i) {
+  if (!has5y && i > 0) {
+    $('hint').innerHTML = '<span>⚠️ 目前資料缺少 2022–2026 五年歷史報價，因此僅能使用「票價最低」排行。</span>';
+    return;
+  }
+  mode = i;
+  render();
+}
+
+function render() {
+  renderTabs();
+  $('moods').innerHTML = MOODS.map((m, i) => `<button type="button" class="chip" aria-pressed="${mood === i}" onclick="mood=${i};render()">${m}</button>`).join('');
+  const dVal = $('days').value;
+  $('day-all').setAttribute('aria-pressed', String(dVal === ''));
+  $('day-5').setAttribute('aria-pressed', String(dVal === '5'));
+  $('day-8').setAttribute('aria-pressed', String(dVal === '8'));
+
+  const invalid = !$('budget').validity.valid || !$('days').validity.valid;
+  const reqDays = +dVal;
+  let source = rows;
+  if (datasetType === 'global' && reqDays && !invalid && reqDays <= 365) {
+    const ck = `${reqDays}|${originLabel()}`;
+    if (globalCache?.key !== ck) globalCache = { key: ck, data: makeGlobalDemo(reqDays) };
+    source = globalCache.data;
+  }
+
+  const start = $('start').value;
+  const end = $('end').value;
+  const budget = +$('budget').value;
+  const zone = $('region').value;
+  const stopsF = $('stopsFilter').value;
+  const fareF = $('fareFilter').value;
+  const origCountry = countryName(currentOrigin()[0]);
+
+  // Build historical lookup groups keyed by [country, city, depMonth, stayMs]
+  const { current: curRows, hist: histRows } = splitCurrentAndHist(source);
+  const histGroups = new Map();
+  const hKey = t => JSON.stringify([t[1], t[2], t[3].slice(5, 7), Date.parse(t[4]) - Date.parse(t[3])]);
+  for (const t of histRows) {
+    const k = hKey(t);
+    if (!histGroups.has(k)) histGroups.set(k, []);
+    histGroups.get(k).push(t);
+  }
+
+  // Diagnostic counts for smart zero-result hints
+  const latestAll = curRows.filter(x => x[1] !== origCountry);
+  const availDays = [...new Set(latestAll.map(tripDays))].sort((a, b) => a - b);
+
+  let matchedRows = [];
+  let missing5yCount = 0;
+  for (const x of latestAll) {
+    if (invalid) continue;
+    if (zone && regionOfCity(x[2]) !== zone) continue;
+    if (mood && !Object.hasOwn(IDEAS[mood], x[2])) continue;
+    if (!start || !end || x[3] < start || x[4] > end) continue;
+    if (budget && x[6] > budget) continue;
+    if (reqDays && tripDays(x) !== reqDays) continue;
+    if (stopsF === '0' && x[7] !== '0') continue;
+    if (stopsF === '1' && x[7] !== '0' && x[7] !== '1') continue;
+    if (fareF === 'bag' && x[9] !== '是') continue;
+    if (fareF === 'fsc' && x[8] !== '傳航') continue;
+
+    const yrs = Array.from({ length: 5 }, (_, i) => String(+x[3].slice(0, 4) - 5 + i));
+    const h = (histGroups.get(hKey(x)) || []).filter(t => yrs.includes(t[3].slice(0, 4))).sort((a, b) => a[6] - b[6]);
+    const lack = yrs.filter(y => !h.some(t => t[3].startsWith(y)));
+    const avg = h.length ? h.reduce((s, t) => s + t[6], 0) / h.length : 0;
+    const low = h[0]?.[6] || 0;
+    if (lack.length) {
+      missing5yCount++;
+      if (mode > 0) continue;
+    }
+    const metric = [x[6], avg ? x[6] / avg : Infinity, low ? x[6] / low : Infinity][mode];
+    matchedRows.push({ x, h, p: x[6], avg, low, lack, yrs, v: metric });
+  }
+
+  // Sort all matched flights, pick best 1 per country
+  matchedRows.sort((a, b) => a.v - b.v || a.p - b.p);
+  const seenCountry = new Set();
+  const bestByCountry = matchedRows.filter(item => {
+    if (seenCountry.has(item.x[1])) return false;
+    seenCountry.add(item.x[1]);
+    return true;
+  });
+
+  allShown = bestByCountry;
+  // Pick 3 countries for gachapon: true random or top-3
+  if ($('trueRandom').checked && bestByCountry.length > 3) {
+    const pool = [...bestByCountry];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    shown = pool.slice(0, 3);
+  } else {
+    shown = bestByCountry.slice(0, 3);
+  }
+
+  // Scope bar text
+  const scopeDesc = {
+    team12: `${originLabel()} 出發 · 12 城示範（含直飛／轉機雙報價；短程 5 天、長程 8 天）`,
+    dgroup: `${originLabel()} 出發 · D 組 2027 實測 30 筆（LAX／YVR／SYD 長程 8 天；全數為傳航含托運直飛＋轉機對照）`,
+    global: `${originLabel()} 出發 · 全球 170+ 城模擬行程（非即時真實票價）`,
+    csv: `${originLabel()} 出發 · 已匯入外部 CSV 共 ${latestAll.length} 筆最新報價（可支援 12 欄或舊 7 欄）`
+  }[datasetType];
+  $('scope').textContent = scopeDesc;
+
+  // Spin & smart hints
+  $('spin').disabled = !shown.length;
+  $('spin').textContent = '轉動旅行扭蛋機 ↻';
+  if (invalid) {
+    $('hint').innerHTML = '<span>預算請填正整數，旅遊天數需介於 2–365 天。</span>';
+  } else if (!start || !end || start >= end) {
+    $('hint').innerHTML = '<span>請確認起訖日期，回程日必須晚於出發日。</span>';
+  } else if (!shown.length) {
+    let reason = '沒有符合目前條件的航班';
+    if (reqDays && !availDays.includes(reqDays)) {
+      reason = `目前資料只有 <b>${availDays.join('、')} 天</b>行程，沒有 ${reqDays} 天`;
+    } else if (stopsF === '0' && latestAll.every(x => x[7] !== '0')) {
+      reason = '目前資料中<b>沒有直飛航班</b>（例如 D 組目前皆為轉機），請放寬轉機條件';
+    } else if (fareF === 'bag' && latestAll.every(x => x[9] !== '是')) {
+      reason = '目前資料尚無標註「含 1 件托運」的航班';
+    }
+    $('hint').innerHTML = `<span>${reason}。</span><button type="button" class="fix-btn" onclick="resetFilters()">一鍵放寬條件</button>`;
+  } else {
+    const modeWord = $('trueRandom').checked && bestByCountry.length > 3 ? '隨機抽出' : '依排行取';
+    $('hint').innerHTML = `<span>符合 <b>${bestByCountry.length} 國</b>（共 ${matchedRows.length} 筆航班）· 本輪將${modeWord} <b>${shown.length} 顆</b>不同國家扭蛋</span>`;
+  }
+
+  tray();
+  renderGrid(bestByCountry);
+
+  const srcNote = (datasetType === 'team12' || datasetType === 'global')
+    ? '目前為模擬示範價格（用於展示介面與五年折幅算法），不代表即時可售航班。切換至「D 組 2027 實測」或匯入組員 CSV 即可檢視真實報價。'
+    : '目前為實測／匯入 CSV 報價（非即時）；請注意廉航是否含托運及轉機時間差異。';
+  $('note').innerHTML = `<b>資料摘要：</b>最新查詢日 <b>${latest}</b> ｜ 符合 <b>${bestByCountry.length} 國</b> ｜ 缺五年歷史資料行程 <b>${missing5yCount} 筆</b>（僅參與「票價最低」）。<br>${srcNote} 每人來回新台幣；點選卡片可查看「直飛 vs 轉機價差比較」「最低價月份 Top 4」及「Google Flights 即時查價連結」。`;
+}
+
+// Badge helpers
+function stopBadge(s) {
+  if (s === '0') return `<span class="badge direct">直飛</span>`;
+  if (s === '1') return `<span class="badge stop1">轉機 1 次</span>`;
+  if (s === '2') return `<span class="badge stop2">轉機 2 次</span>`;
+  return `<span class="badge">轉機待補</span>`;
+}
+function bagBadge(b) {
+  if (b === '是') return `<span class="badge deal">含 1 件托運</span>`;
+  if (b === '否') return `<span class="badge nobag">不含托運</span>`;
+  return `<span class="badge warn">托運待確認</span>`;
+}
+function airlineBadge(a) {
+  if (a === '傳航') return `<span class="badge">傳統航空</span>`;
+  if (a === '廉航') return `<span class="badge warn">廉航</span>`;
+  return `<span class="badge">${a || '票種待補'}</span>`;
+}
+
+function art(i) {
+  const [sky, sun, sea, land] = [
+    ['#99dfe1', '#fff3ae', '#219eaa', '#105962'],
+    ['#ffce9e', '#fff2be', '#59959c', '#234f60'],
+    ['#b2cbea', '#ffe3ac', '#657fa7', '#283f68']
+  ][i];
+  return `<svg viewBox="0 0 360 140" aria-hidden="true"><rect width="360" height="140" fill="${sky}"/><circle cx="268" cy="54" r="34" fill="${sun}"/><path fill="white" opacity=".7" d="M68 58q12-21 27-9q20-31 42 0q15-5 25 9Z"/><path fill="${sea}" d="M0 98L74 70L105 84L166 50L244 96L360 68V140H0Z"/><path fill="${land}" d="M0 108Q68 78 126 106T260 98L360 76V140H0Z"/><path fill="${sky}" d="M0 116Q150 102 360 122V140H0Z"/><path stroke="white" stroke-width="2" d="M197 124h48m-32 6h55"/></svg>`;
+}
+
+function renderGrid(all) {
+  const top = all.slice(0, 12);
+  $('gridSummary').textContent = all.length ? `目前符合 ${all.length} 國（排行卡片顯示前 ${top.length} 國）` : '目前無符合行程';
+  $('grid').innerHTML = top.map((item, i) => {
+    const { x, avg, p, lack } = item;
+    const stay = tripDays(x);
+    const disc = !lack.length && avg ? Math.round((1 - p / avg) * 100) : null;
+    const discBadge = !lack.length
+      ? (disc > 0 ? `<span class="badge deal">較5年均價省 ${disc}%</span>` : `<span class="badge">5年資料完整</span>`)
+      : `<span class="badge warn">缺5年資料</span>`;
+    return `<article class="card" onclick="openCard(${i},false,true)">
+      ${art(i % 3)}
+      <b class="rank">#${i + 1} ${x[1]}</b>
+      <div class="pad">
+        <div class="badges">${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9])}<span class="badge">${stay} 天</span>${discBadge}</div>
+        <h3>${x[2]}</h3>
+        <div class="price">${money(p)}</div>
+        <div class="meta">${x[3]} → ${x[4]}${x[10] ? ` ｜ 去程約 ${x[10]} 小時` : ''}</div>
+        <div class="meta">${x[5]}</div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function toggleGridView() {
+  gridOpen = !gridOpen;
+  $('grid').hidden = !gridOpen;
+  $('toggleGrid').textContent = gridOpen ? '🙈 收合排行卡片' : '👀 展開排行卡片（簡報／比較用）';
+}
+
+// Compute top-4 cheapest months for city
+function bestMonthsFor(cityName) {
+  const mMap = new Map();
+  for (const t of splitCurrentAndHist(rows).current) {
+    if (t[2] !== cityName) continue;
+    const m = +t[3].slice(5, 7);
+    if (!mMap.has(m) || t[6] < mMap.get(m)[6]) mMap.set(m, t);
+  }
+  return [...mMap.entries()].sort((a, b) => a[1][6] - b[1][6]).slice(0, 4).map(([m, t]) => ({ m, p: t[6], stops: t[7] }));
+}
+
+// Direct vs stopover price comparison for the same city & month
+function directCompare(x) {
+  const depM = x[3].slice(0, 7);
+  const same = splitCurrentAndHist(rows).current.filter(t => t[2] === x[2] && t[3].slice(0, 7) === depM);
+  const directs = same.filter(t => t[7] === '0').sort((a, b) => a[6] - b[6]);
+  const stops = same.filter(t => t[7] === '1' || t[7] === '2').sort((a, b) => a[6] - b[6]);
+  if (!directs.length || !stops.length) return null;
+  const d = directs[0], s = stops[0];
+  const diff = d[6] - s[6];
+  const pct = Math.round((diff / s[6]) * 100);
+  const hrsDiff = d[10] && s[10] ? Math.round((+s[10] - +d[10]) * 10) / 10 : null;
+  return { d, s, diff, pct, hrsDiff };
+}
+
+function googleFlightsUrl(x) {
+  const fromCode = IATA[currentOrigin()[1]] || 'TPE';
+  const toCode = IATA[x[2]] || x[2];
+  const q = `Flights to ${toCode} from ${fromCode} on ${x[3]} through ${x[4]}`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&curr=TWD&hl=zh-TW`;
+}
+
+function openCard(i, won = false, fromGrid = false) {
+  const target = fromGrid ? allShown[i] : shown[i];
+  if (!target) return;
+  const { x, h, avg, p, lack, yrs } = target;
+  const stay = tripDays(x);
+  const bm = bestMonthsFor(x[2]);
+  const cmp = directCompare(x);
+  const g = [...h, x].sort((a, b) => a[0].localeCompare(b[0]));
+  const max = g.reduce((a, t) => Math.max(a, t[6]), 0);
+  const min = g.reduce((a, t) => Math.min(a, t[6]), max);
+  const diff = h[0] ? p - h[0][6] : 0;
+  const cmpTxt = diff === 0 ? '與過往最低價持平' : diff > 0 ? `比過往最低價多 ${money(diff)}` : `比過往最低價少 ${money(Math.abs(diff))}`;
+
+  $('detail').innerHTML = `
+    ${won ? `<div id="win" tabindex="-1"><img src="pika.jpeg" alt="皮卡丘">恭喜轉出 · ${x[1]} ${x[2]}！</div>` : ''}
+    <button type="button" class="close-btn" onclick="detail.close()">關閉</button>
+    <small style="color:var(--muted)">${originLabel()} 出發 · ${x[11] || ''}</small>
+    <h2>${x[1]} · ${x[2]}</h2>
+    <div class="badges" style="margin:6px 0 8px">
+      ${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9])}
+      <span class="badge">${stay} 天${stay <= 5 ? '（短程）' : stay >= 8 ? '（長程）' : ''}</span>
+      ${x[10] ? `<span class="badge">去程約 ${x[10]} 小時</span>` : ''}
+    </div>
+    <div style="font-size:13.5px;color:var(--muted)">${x[3]} → ${x[4]} ｜ ${x[5]}</div>
+    <div class="price" style="font-size:30px;margin:8px 0 4px">${money(p)} <small style="font-size:13px;color:var(--muted);font-weight:600">每人來回</small></div>
+
+    ${mood && IDEAS[mood]?.[x[2]] ? `<div class="box-soft"><b class="hd">${MOODS[mood]}</b>${IDEAS[mood][x[2]]}</div>` : ''}
+
+    ${cmp ? `<div class="box-soft compare"><b class="hd">✈️ 同月份直飛 vs 轉機比較</b>
+      直飛最低：<b>${money(cmp.d[6])}</b>${cmp.d[10] ? `（約 ${cmp.d[10]} hr）` : ''}<br>
+      轉機最低：<b>${money(cmp.s[6])}</b>${cmp.s[10] ? `（約 ${cmp.s[10]} hr）` : ''}<br>
+      → 直飛${cmp.diff >= 0 ? `多 <b>${money(cmp.diff)}（+${cmp.pct}%）</b>` : `反而省 ${money(Math.abs(cmp.diff))}`}${cmp.hrsDiff > 0 ? `，省下約 <b>${cmp.hrsDiff} 小時</b>飛行時間` : ''}。
+    </div>` : ''}
+
+    ${bm.length ? `<div class="box-soft"><b class="hd">📅 推薦飛行區間（目前資料最低價月份 Top ${bm.length}）</b>
+      <div class="month-chips">${bm.map((b, idx) => `<span class="month-chip ${idx === 0 ? 'cheap' : ''}">${b.m} 月：${money(b.p)}${b.stops === '0' ? ' 直飛' : b.stops ? ' 轉機' : ''}</span>`).join('')}</div>
+    </div>` : ''}
+
+    <a class="cta-link" href="${googleFlightsUrl(x)}" target="_blank" rel="noopener noreferrer">前往 Google Flights 查即時票價 ↗</a>
+
+    ${!lack.length ? `
+      <div class="box-soft">
+        <b class="hd">📈 ${yrs[0]}–${yrs[4]} 五年歷史走勢（均價 ${money(avg)} · ${h.length} 筆觀察）</b>
+        <svg viewBox="-5 -5 370 100" style="width:100%;display:block;margin:6px 0">
+          <polyline fill="none" stroke="#0c634d" stroke-width="3" points="${g.map((t, j) => [360 * j / (g.length - 1 || 1), 85 - 80 * (t[6] - min) / (max - min || 1)].join(',')).join(' ')}"/>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)"><span>${g[0][0]}</span><span>最新 ${latest}</span></div>
+        <table>
+          <tr><th>出發日 / 查詢日</th><th>提前天數</th><th>來回票價</th></tr>
+          ${h.slice(0, 3).map(t => `<tr><td>${t[3]}<br><small style="color:var(--muted)">${t[0]}</small></td><td>${Math.round((Date.parse(t[3]) - Date.parse(t[0])) / 86400000)} 天</td><td>${money(t[6])}</td></tr>`).join('')}
+        </table>
+        <p style="margin:8px 0 0;font-weight:700">最新價格${cmpTxt}</p>
+      </div>
+    ` : `<div class="box-soft" style="background:var(--amber);color:var(--amber-ink)">缺少 ${lack.join('、')} 年同條件資料，暫不進行五年折幅比較（上方已提供最低價月份參考）。</div>`}
+  `;
+  const dlg = $('detail');
+  dlg.showModal();
+  $('win')?.focus({ preventScroll: true });
+  dlg.scrollTop = 0;
+}
+
+// Gachapon eggs & Pikachu runner animation
+$('eggs').innerHTML = [[115,180],[160,185],[206,183],[250,181],[96,137],[139,142],[184,141],[229,137],[265,125],[124,100],[167,98],[211,92],[244,84],[147,68]]
+  .map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${i * 49})"><g class="ball"><use href="#egg" color="${['#ff83ae','#ffda53','#7f70eb','#36c5a9'][i % 4]}"/></g></g>`).join('');
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sprites = {};
+const spritesReady = Promise.all([[3,474,110],[4,468,90],[8,468,53],[7,468,68]].map(async ([n, x, y]) => {
+  const img = new Image();
+  img.src = `stride${n}.jpeg`;
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = 260; c.height = 182;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, x, y, 260, 182, 0, 0, 260, 182);
+  const px = ctx.getImageData(0, 0, 260, 182), d = px.data;
+  for (let j = 0; j < d.length; j += 4) d[j + 3] = Math.min(255, Math.max(0, (226 - d[j + 2]) * 6));
+  ctx.putImageData(px, 0, 0);
+  sprites[n] = c.toDataURL();
+})).catch(() => {});
+
+let prevSprite = 0;
+function pose(t) {
+  const set = (id, v) => $(id).setAttribute('transform', v);
+  const w = t * 12 * Math.PI, running = t > 0 && t < 1;
+  const step = (t * 6) % 1;
+  const cur = step < .24 ? 3 : step < .52 ? 4 : step < .79 ? 8 : 7;
+  const active = running && !!sprites[cur];
+  if (active && prevSprite !== cur) { $('stride').setAttribute('href', sprites[cur]); prevSprite = cur; }
+  $('still').style.display = active ? 'none' : 'inline';
+  $('runner').style.display = active ? 'inline' : 'none';
+  const lift = (1 - Math.cos(w)) / 2;
+  set('runner', `translate(${4 * Math.sin(w)} ${31 - 27 * lift})`);
+  set('shade', `translate(-40 342) scale(${1 - .26 * lift} 1) translate(40 -342)`);
+  set('knob', `rotate(${1080 * t * t * (3 - 2 * t)} 180 269)`);
+  document.querySelectorAll('.ball').forEach((b, i) => b.setAttribute('transform', `translate(0 ${-Math.abs(Math.sin(w + i)) * 14 * Math.sin(Math.PI * t)})`));
+}
+pose(0);
+
+function tray() {
+  $('tray').innerHTML = shown.map((_, i) => `
+    <button type="button" disabled onclick="reveal(this,${i})">
+      <svg viewBox="0 0 100 100" style="visibility:hidden">
+        <g stroke="#24183e" stroke-width="4">
+          <g class="base"><path d="M7 50a43 43 0 0 0 86 0Z" fill="#fffaec"/><path d="M18 68Q47 94 84 67Q51 109 18 68" fill="#ebdcff" stroke="none"/></g>
+          <g class="lid"><path d="M7 50a43 43 0 0 1 86 0Z" fill="${['#ff7997','#58e1d4','#ffcf45'][i % 3]}"/><path d="M22 35Q27 25 38 22" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/><rect x="5" y="46" width="90" height="9" rx="4" fill="white"/><circle cx="50" cy="50" r="15" fill="white"/></g>
+        </g>
+        <text x="50" y="57" font-size="21" font-weight="900" text-anchor="middle">?</text>
+        <text class="star" x="50" y="57" text-anchor="middle" font-size="34" fill="#ffbf25" stroke="#513057">★</text>
+      </svg>
+      <span>待出蛋</span>
+    </button>
+  `).join('') || '<span>放寬篩選即可開抽</span>';
+}
+
+async function draw() {
+  if (!shown.length || busy || document.querySelector('dialog[open]')) return;
+  busy = true;
+  // Re-sample fresh if true random mode is on
+  if ($('trueRandom').checked && allShown.length > 3) {
+    const pool = [...allShown];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    shown = pool.slice(0, 3);
+  }
+  tray();
+  order = shown.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  const controls = [...document.querySelectorAll('main input, main button, main select')].filter(x => !x.disabled);
+  controls.forEach(x => x.disabled = true);
+  $('spin').textContent = '皮卡丘跑跑中…';
+  $('stageTip').textContent = '扭蛋滾動中，準備接住！';
+  const quick = reduced(), port = $('out').getBoundingClientRect(), balls = [...$('tray').children];
+  if (!quick && $('stage').getBoundingClientRect().top < 0) $('stage').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  await spritesReady;
+  const run = new Promise(resolve => {
+    let st;
+    function frame(now) {
+      st ??= now;
+      const t = quick ? 1 : Math.min(1, (now - st) / 2100);
+      pose(t);
+      if (t < 1) requestAnimationFrame(frame); else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+  const drops = balls.map(async (btn, i) => {
+    const svg = btn.querySelector('svg'), r = svg.getBoundingClientRect();
+    const x = port.left + port.width / 2 - r.left - r.width / 2;
+    const y = port.top + port.height / 2 - r.top - r.height / 2;
+    svg.style.visibility = 'visible';
+    if (!quick) {
+      await svg.animate([
+        { opacity: 0, transform: `translate(${x}px,${y}px) scale(.3)` },
+        { opacity: 1, offset: .14, transform: `translate(${x * .8}px,${y * .9}px) scale(.55)` },
+        { transform: 'translateY(0) rotate(-330deg) scale(1.08,.92)', offset: .64 },
+        { transform: 'translateY(-14px) rotate(-350deg)', offset: .81 },
+        { transform: 'rotate(-360deg)' }
+      ], { duration: 680, delay: 1450 - (balls.length - 1 - i) * 290, fill: 'backwards' }).finished;
+    }
+    btn.lastElementChild.textContent = '點我打開';
+  });
+  await Promise.all([run, ...drops]);
+  controls.concat(balls).forEach(x => x.disabled = false);
+  busy = false;
+  $('spin').textContent = '再轉一輪 ↻';
+  $('stageTip').textContent = '點選任意扭蛋揭曉目的地，另外幾顆會保留給你開！';
+}
+
+async function reveal(btn, i) {
+  if (busy) return;
+  busy = true;
+  const saved = shown;
+  if (!btn.classList.contains('opened')) {
+    btn.classList.add('opened');
+    if (!reduced()) await new Promise(r => setTimeout(r, 360));
+  }
+  if (saved !== shown) { busy = false; return; }
+  btn.lastElementChild.textContent = shown[order[i]].x[2];
+  busy = false;
+  openCard(order[i], true, false);
+}
+
+// Origin change protection when custom CSV / real D-group is loaded
+function handleOriginChange(isCountry) {
+  if (datasetType === 'csv' || datasetType === 'dgroup') {
+    const ok = confirm('切換出發地會切換回「團隊 12 城示範模擬資料」，確定要離開目前的實測／匯入資料嗎？');
+    if (!ok) {
+      const [oc, ciName] = lastOriginKey.split('|');
+      $('origin').value = oc;
+      populateCities();
+      const hit = [...$('city').options].find(o => o.textContent === ciName);
+      if (hit) $('city').value = hit.value;
+      return;
+    }
+    if (isCountry) populateCities();
+    switchDataset('team12', true);
+    return;
+  }
+  if (isCountry) populateCities();
+  lastOriginKey = $('origin').value + '|' + currentOrigin()[1];
+  if (datasetType === 'global') { globalCache = null; rows = makeGlobalDemo(0); }
+  else rows = makeTeam12Demo();
+  loadRowsMeta();
+  render();
+}
+
+// CSV Import / Export (v11 12-col + v10 7-col auto-detect)
+function openDataModal() {
+  $('msg').textContent = '';
+  $('msg').className = '';
+  $('dataBox').showModal();
+}
+
+function inferFromText(text) {
+  let stops = '';
+  if (/直飛/.test(text)) stops = '0';
+  else if (/轉機\s*2\s*次/.test(text)) stops = '2';
+  else if (/轉機\s*1\s*次/.test(text)) stops = '1';
+  let airline = '';
+  if (/廉航/.test(text)) airline = '廉航';
+  else if (/傳航|傳統/.test(text)) airline = '傳航';
+  let bag = '待確認';
+  if (/含托運|含1件托運|含 1 件托運/.test(text)) bag = '是';
+  else if (/不含托運/.test(text)) bag = '否';
+  return { stops, airline, bag };
+}
+
+function downloadCSV(filename, content) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + content], { type: 'text/csv;charset=utf-8' }));
+  a.download = filename;
+  a.click();
+}
+
+function downloadTemplate() {
+  const sample = [
+    HEAD_V11,
+    '2026-12-21,日本,東京,2027-03-10,2027-03-14,JL802/JL809 經濟艙,11800,0,傳航,是,3.2,Google Flights 實測',
+    '2026-12-21,美國,洛杉磯,2027-03-10,2027-03-17,BR12/BR11 經濟艙,28842,0,傳航,是,11.8,Google Flights 實測',
+    '2026-12-21,美國,洛杉磯,2027-03-10,2027-03-17,UA872/UA2441 經濟艙,21167,2,傳航,是,17.5,Google Flights 實測'
+  ].join('\n');
+  downloadCSV('FlySmart_v11_標準模板.csv', sample);
+}
+
+function exportCurrentCSV() {
+  const lines = [HEAD_V11, ...splitCurrentAndHist(rows).current.map(r => r.slice(0, 12).join(','))];
+  downloadCSV(`FlySmart_v11_匯出_${latest}.csv`, lines.join('\n'));
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQ) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+$('file').onchange = async e => {
+  const msg = $('msg');
+  msg.className = '';
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const raw = (await f.text()).replace(/^\uFEFF/, '').trim();
+    if (!raw) throw '檔案是空的';
+    const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+    const first = parseCsvLine(allLines[0]).join(',');
+    const lines = allLines.slice(1);
+    let isV11 = false;
+    if (first === HEAD_V11) isV11 = true;
+    else if (first === HEAD_V10) isV11 = false;
+    else throw '表頭不符，請使用 v11（12欄）或 v10（7欄）標準表頭';
+    if (!lines.length) throw '表頭下方沒有資料列';
+
+    const seen = new Set();
+    const parsed = lines.map((l, idx) => {
+      const ln = idx + 2;
+      const t = parseCsvLine(l);
+      const expected = isV11 ? 12 : 7;
+      if (t.length !== expected) throw `第 ${ln} 列欄位數為 ${t.length}（應為 ${expected}，請確認文字內沒有逗號）`;
+      for (const i of [0, 3, 4]) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(t[i]) || addDays(t[i], 0) !== t[i]) {
+          throw `第 ${ln} 列日期格式錯誤（需 YYYY-MM-DD）：${t[i]}`;
+        }
+      }
+      if (t[0] > t[3]) throw `第 ${ln} 列查詢日晚於去程日`;
+      if (t[3] >= t[4]) throw `第 ${ln} 列回程日須晚於去程日`;
+      if (!/^\d{1,7}$/.test(t[6]) || +t[6] < 1) throw `第 ${ln} 列票價須為正整數：${t[6]}`;
+      for (const i of [1, 2, 5]) {
+        if (!t[i] || t[i].length > 140 || /[<>|&]/.test(t[i])) throw `第 ${ln} 列文字不合規：${t[i]}`;
+      }
+      const dupKey = t.slice(0, 7).join('|');
+      if (seen.has(dupKey)) throw `第 ${ln} 列與前面資料重複`;
+      seen.add(dupKey);
+
+      if (isV11) {
+        if (t[7] && !['0', '1', '2'].includes(t[7])) throw `第 ${ln} 列轉機次數請填 0、1、2 或留空：${t[7]}`;
+        if (t[9] && !['是', '否', '待確認'].includes(t[9])) throw `第 ${ln} 列含托運請填 是/否/待確認：${t[9]}`;
+        return [t[0], t[1], t[2], t[3], t[4], t[5], +t[6], t[7], t[8] || '待補', t[9] || '待確認', t[10], t[11] || 'CSV 匯入'];
+      }
+      const inf = inferFromText(t[5]);
+      return [t[0], t[1], t[2], t[3], t[4], t[5], +t[6], inf.stops, inf.airline, inf.bag, '', 'v10 相容匯入'];
+    });
+
+    datasetType = 'csv';
+    rows = parsed;
+    updateSrcButtons();
+    populateRegions();
+    loadRowsMeta();
+    resetFilters();
+    msg.className = 'ok';
+    msg.textContent = `匯入成功！共 ${parsed.length} 筆（${isV11 ? 'v11 12欄格式' : 'v10 7欄相容模式'}）`;
+    setTimeout(() => $('dataBox').close(), 450);
+  } catch (err) {
+    msg.className = 'err';
+    msg.textContent = '匯入失敗：' + (typeof err === 'string' ? err : '請檢查表頭與欄位格式。');
+  }
+  e.target.value = '';
+};
+
+// Events
+$('origin').onchange = () => handleOriginChange(true);
+$('city').onchange = () => handleOriginChange(false);
+['region', 'start', 'end', 'budget', 'days', 'stopsFilter', 'fareFilter'].forEach(id => {
+  $(id).addEventListener($(id).tagName === 'INPUT' ? 'input' : 'change', render);
+});
+
+// Boot
+initOriginSelects();
+switchDataset('team12');
+</script>
+</body>
+</html>
