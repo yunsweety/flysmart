@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlySmart｜今天飛哪裡？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#143645;font:15px/1.6 system-ui,sans-serif}main,header{width:min(1100px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0}strong{font:italic 900 24px Arial;color:#006a64}button,select{font:inherit;cursor:pointer;border:1px solid #d8e2e2;border-radius:12px;padding:9px 15px;color:inherit;background:white}button:hover,select:hover{border-color:teal}button.active,.go{background:#00665e;color:white}section{background:#113e49;color:white;border-radius:24px;padding:30px 4%;position:relative;overflow:hidden}section svg{position:absolute;right:0;top:0;width:46%;opacity:.84}h1{font-size:clamp(30px,4vw,46px);margin:0;letter-spacing:1px}section p{margin:3px 0 22px;color:#c4eae4}section>*{position:relative}nav{justify-content:start}select{color:#143645}h2{margin:0;font-size:22px}.bar{margin:28px 0 15px}small,footer{color:#54717a}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}article,dialog{background:white;border-radius:20px;overflow:hidden;box-shadow:0 5px 20px #1436450c;position:relative}article{cursor:pointer;transition:.2s}article:hover{transform:translateY(-4px)}article svg{display:block;width:100%}b.rank{position:absolute;top:13px;left:14px;background:#fff;border-radius:30px;padding:4px 13px}article div.pad{padding:18px 20px}em{color:#007266;font:800 26px system-ui}article p{margin:10px 0}article button{padding:5px 12px}footer{margin:22px 0 42px;font-size:14px}dialog{border:0;width:min(480px,94vw);color:inherit;padding:24px;overflow:auto}dialog::backdrop{background:#0a2637aa}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px solid #eee}td:last-child{text-align:right}#tag{color:#94520d;background:#fff0d3;padding:5px 10px;border-radius:8px;font-size:13px}#tabs button{font-size:14px;padding:8px 12px}summary{cursor:pointer} @media(max-width:760px){#grid{grid-template-columns:1fr}section svg{opacity:.25}select{padding:8px;font-size:14px}header{gap:6px}strong{font-size:20px}header button{font-size:13px;padding:6px}#tabs{gap:4px}#tabs button{padding:7px}section{padding:22px 16px}}
+body{background:#fffaeb;color:#332553}strong{color:#5941b3}section{background:radial-gradient(#ffffff33 1px,transparent 2px) 0 0/18px 18px,#5140a2;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:24px 5%;border:3px solid #332553}section p{color:white;margin:8px 0 16px}section svg{position:static;opacity:1;width:100%;max-height:365px;display:block}section h1{color:#ffdf68;line-height:1.25}input,select,button{border-radius:14px;color:#332553;border:2px solid #392860;font-weight:600;font-family:inherit}section input,section select{padding:10px;width:100%;font-size:15px;min-width:0;background:white;height:47px}label{font-size:13px;min-width:0}form{display:grid;grid-template-columns:1fr 1fr;gap:10px}#spin{width:100%;background:#ffda53;box-shadow:0 5px #30204e;font-size:20px;margin:18px 0 8px}#spin:active{transform:translateY(4px)}#spin:disabled{opacity:.65}#hint{color:#fff;font-size:13px}button.active{background:#5540ae}article,dialog{border:2px solid #382953;box-shadow:0 5px #392860}em{color:#6347b5}.play #knob{animation:turn .95s ease-in-out}.play .ball{animation:bounce .25s alternate 4}.play #out{animation:fall .52s .65s both}#out{opacity:0}@keyframes fall{from{opacity:1;transform:translateY(-22px)}to{opacity:1;transform:translateY(4px)}}@keyframes bounce{to{transform:translate(4px,-11px)}}@keyframes turn{to{transform:rotate(360deg)}}#machine{cursor:pointer}dialog h2{padding-right:54px}dialog{max-height:88vh}#detail svg{display:block;width:100%}#win{background:#ffdf68;border-radius:10px;padding:8px;text-align:center;margin-bottom:12px;font-weight:bold} @media(max-width:760px){section{grid-template-columns:1fr;padding:16px}#machine{grid-row:1;height:204px}section h1{text-align:center;font-size:28px}section p{text-align:center;font-size:13px}section input,section select{font-size:13px;padding:4px}form{gap:5px}#spin{margin-top:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+fieldset{border:none;padding:0;margin:14px 0 0;min-width:0}legend{margin-bottom:7px;font-weight:bold}#moods{gap:6px}#moods button{background:#403186;color:white;border:1px solid #a59de2;font-size:14px;padding:6px 11px;border-radius:25px}#moods button[aria-pressed=true]{color:#332553;background:#ffde6c;border-color:#ffde6c}#machine{max-height:405px}#win img{width:48px;height:48px;border-radius:100%;vertical-align:middle;margin-right:9px}#why{background:#f3eeff;border-radius:12px;padding:12px;margin:10px 0}section input{font-weight:500}@media(max-width:760px){#moods button{font-size:13px;padding:6px 9px}section input{font-size:14px}} #machine{width:100%;max-height:425px}#machine.play #knob,#machine.play #out,#machine.play .ball{animation:none} @media(max-width:760px){#machine{height:clamp(214px,64vw,300px)}} #stage{min-width:0;text-align:center}#machine{max-height:335px}#tray{display:flex;justify-content:space-evenly;align-items:center;background:#36236d;border:2px solid #7966cb;border-radius:55px;padding:7px 0;position:relative;isolation:isolate}
+#tray button{border:0;background:transparent;width:25%;max-width:98px;padding:0;position:relative;color:white;font-size:13px;line-height:1.4}
+#tray button:before{content:"";position:absolute;inset:6% 6% auto;aspect-ratio:1;border-radius:50%;background:#281956;border:2px dashed #7569b5;z-index:-1}
+#tray svg{width:100%;height:auto;overflow:visible;display:block}#tray .lid,#tray .base{transition:transform .36s cubic-bezier(.2,.8,.3,1)}#tray .opened .lid{transform:translate(-7px,-14px) rotate(-16deg);transform-origin:20px 50px}#tray .opened .base{transform:translateY(5px)}#tray button:enabled:hover svg{filter:drop-shadow(0 0 5px #ffdf68)}#tray button:disabled{opacity:1}#tray .star{opacity:0;transition:opacity .3s}#tray .opened .star{opacity:1}#tray .opened text:not(.star){opacity:0}#tray button span{display:block;padding-bottom:2px}#tray button:focus-visible{outline:3px solid gold}
+@media(max-width:760px){#stage{grid-row:1}#machine{height:clamp(170px,54vw,246px)}#tray button{max-width:76px}#tray{margin-bottom:14px}section{display:flex;flex-direction:column-reverse}#stage,section>div{width:100%}}
+#detail{position:fixed;inset:0;margin:auto;max-height:78vh;max-height:min(78dvh,calc(100dvh - 2 * max(24px,env(safe-area-inset-top),env(safe-area-inset-bottom))));overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto}#win:focus{outline:none}html:has(dialog[open]){overflow:hidden}@media(max-width:640px){#detail{padding:15px;max-height:72vh;max-height:72dvh}#win{font-size:15px}#win img{width:40px;height:40px}#detail button{padding:6px 10px}} .criteria{margin:0 0 14px}.criteria h2{font-size:15px}.criteria .row button{font-size:13px;background:none;color:white;border:0;text-decoration:underline;padding:2px}.criteria #tabs{gap:6px;margin-top:6px}.criteria #tabs button{font-size:clamp(12px,3.4vw,14px);padding:7px clamp(5px,1.6vw,12px);border:1px solid #b9afe5;color:white;background:#403186}.criteria #tabs button.active{background:#ffde6c;color:#332553;border-color:#ffde6c}.world{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.world select{color:#332553;background:white;display:block;font-size:16px;padding:6px}#scope{font-size:13px;color:#ffe898;margin:8px 0 12px}#stage{align-self:center;width:100%}</style>
+<header><strong>✈ FlySmart</strong><nav><span id="tag">五年模擬 · 非即時</span><button onclick="dataBox.showModal()">票價資料</button></nav></header>
+<main><section><div><h1>下一站，轉出來！</h1><p>從世界各地出發，轉出下一個目的地</p>
+<div class="criteria"><div class="row"><h2 id="count">選擇入選方式</h2><button type="button" onclick="resetAll()">重設條件</button></div><nav id="tabs" aria-labelledby="count"></nav></div>
+<div class="world"><label>出發國家／地區<select id="origin"></select></label><label>出發城市<select id="city"></select></label><label style="grid-column:1/-1">想去哪裡？<select id="region"><option value="">全球・不限地區</option></select></label></div><div id="scope"></div><form onsubmit="return false"><label>最早出發<input type=date id="start"></label><label>最晚回程<input type=date id="end"></label><label>每人來回預算（元）<input type="number" min="1" step="1" inputmode="numeric" placeholder="不限，例如 8000" id="budget"></label><label>旅遊天數（含去回程）<input type="number" min="2" step="1" inputmode="numeric" placeholder="不限，例如 7" id="days"></label></form><fieldset><legend>現在的你，適合飛哪個國家？</legend><nav id="moods"></nav></fieldset>
+<button id="spin" onclick="draw()">轉動旅行扭蛋機 ↻</button><div id="hint" aria-live="polite"></div></div>
+<div id="stage"><svg id="machine" onclick="draw()" viewBox="-163 0 510 365" aria-label="旅行扭蛋機與皮卡丘"><defs><g id="egg" stroke="#332553" stroke-width="3"><circle r="23" fill="currentColor"/><path d="M-23 0A23 23 0 0 0 23 0Z" fill="#fff7df"/><path d="M-13 -8l5 -5" stroke="white" stroke-width="5" stroke-linecap="round"/></g></defs>
+<ellipse cx="181" cy="347" rx="148" ry="12" fill="#332553" opacity=".5"/>
+<g stroke="#332553" stroke-width="5" stroke-linejoin="round"><rect x="68" y="32" width="224" height="205" rx="80" fill="#aaeff0"/><path d="M88 126Q83 72 132 60" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<rect x="99" y="15" width="162" height="36" rx="18" fill="#ff8278"/><path d="M128 28H221" stroke="#ffbeb0" stroke-linecap="round"/>
+<g id="eggs"></g><path d="M76 210H284L305 340H55Z" fill="#ff8278"/><rect x="53" y="204" width="254" height="26" rx="13" fill="#ffda53"/><rect x="44" y="327" width="270" height="20" rx="10" fill="#ffda53"/>
+<circle cx="180" cy="269" r="34" fill="#fff3e4"/><rect id="knob" x="152" y="260" width="56" height="18" rx="9" fill="#8061ef" />
+<rect x="224" y="257" width="58" height="62" rx="19" fill="#392860"/><g id="out"><use href="#egg" x="253" y="291" color="#ffdc44"/></g>
+</g>
+<defs><clipPath id="portrait"><circle cx="-50" cy="248" r="91"/></clipPath>
+<filter id="removeGrey" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -5 0 4.28" result="key"/><feComposite in="SourceGraphic" in2="key" operator="in"/></filter></defs>
+<ellipse id="shade" cx="-40" cy="342" rx="70" ry="8" fill="#312269"/>
+<g id="still"><circle cx="-50" cy="248" r="95" fill="#ffdb60" stroke="#39264f" stroke-width="4"/><circle cx="-50" cy="248" r="91" fill="white"/><image href="pika.jpeg" x="-141" y="157" width="182" height="182" clip-path="url(#portrait)"/></g>
+<g id="runner" display="none"><image id="stride" x="-156" y="162" width="214" height="150"/></g><g fill="#ffdf68" font-size="37"><text x="17" y="96">✦</text><text x="302" y="146">✧</text><text x="309" y="228">✦</text></g><text x="180" y="222" text-anchor="middle" font-weight="900" fill="#332553">F L Y　S M A R T</text></svg><div id="tray"></div></div></section>
+<div id="grid"></div>
+<footer id="note"></footer></main>
+<dialog id="detail"></dialog><dialog id="dataBox"><button style="float:right" onclick="dataBox.close()">關閉</button><h2>票價資料</h2><p>下載範例後，用自己的報價取代示範列。每個檔案限單一出發城市，匯入前請先選對出發地。切換出發地會恢復模擬資料。每人來回含稅新台幣，含一件托運行李。每列代表一筆觀察，欄位內請勿使用逗號。</p><button onclick="download()">下載 CSV 範例</button><p>歷史比較需包含最新出發年之前五個年度的同月份、同城市、同天數行程。保留表頭，日期用 YYYY-MM-DD。最近查詢日需包含所有要比較的行程。航班欄請填去回班號及票種。</p><input type=file accept=".csv" id="file"><p id="msg"></p><small>只在本頁處理，不上傳。重新整理後恢復示範資料。</small><p><button onclick="location.reload()">恢復示範資料</button></p></dialog>
+<script>
+const $=id=>document.getElementById(id),money=n=>'NT$'+Math.round(n).toLocaleString('en-US'),date=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10),head='查詢日,國家,城市,去程,回程,航班票種,票價'
+let demo=[],mode=0,rows,latest,shown
+const moods=['隨緣，去哪都好','想看海放空','想一路吃到飽','想逛街買好買滿','想來點文化之旅','想去樂園玩一天']
+const ideas=[
+{},
+{峴港:'去美溪海灘散步，留一個下午聽海。',洛杉磯:'去聖塔莫尼卡海邊看夕陽。',新加坡:'搭車到聖淘沙，躺在沙灘上放空。'},
+{大阪:'從道頓堀的章魚燒吃到大阪燒。',曼谷:'從街邊船麵吃到芒果糯米飯。',吉隆坡:'去阿羅街找一盤沙嗲配烤雞翅。',首爾:'逛廣藏市場，試試綠豆煎餅。',峴港:'從廣南麵一路吃到海鮮大餐。'},
+{東京:'從原宿逛到澀谷，找一雙喜歡的球鞋。',首爾:'去聖水洞逛選物店和快閃店。',曼谷:'在暹羅商圈逛街，再找間咖啡廳休息。',新加坡:'從烏節路的百貨開始逛。'},
+{馬尼拉:'沿著王城區的石牆走一段老城散步路線。',東京:'從淺草寺逛到仲見世商店街。',曼谷:'搭船過昭披耶河，探訪鄭王廟。',首爾:'從景福宮漫步到北村韓屋村。'},
+{大阪:'留一整天給日本環球影城。',東京:'去東京迪士尼海洋玩一天。',洛杉磯:'到好萊塢環球影城體驗電影場景。',新加坡:'到聖淘沙的新加坡環球影城玩一天。'}]
+let cache;let mood=0
+function choose(i){mood=i;render()}
+const cities=[["TW", "桃園", "亞洲", 25, 121.2], ["JP", "東京", "亞洲", 35.65, 139.73], ["KR", "首爾", "亞洲", 37.55, 126.97], ["CN", "北京", "亞洲", 31.23, 121.47], ["HK", "香港", "亞洲", 22.28, 114.15], ["MO", "澳門", "亞洲", 22.18, 113.53], ["TH", "曼谷", "亞洲", 13.75, 100.52], ["VN", "峴港", "亞洲", 16, 108], ["PH", "馬尼拉", "亞洲", 14.58, 120.97], ["MY", "吉隆坡", "亞洲", 3.17, 101.7], ["SG", "新加坡", "亞洲", 1.28, 103.85], ["ID", "雅加達", "亞洲", -6, 107], ["KH", "金邊", "亞洲", 11.55, 104.92], ["LA", "永珍", "亞洲", 17.97, 102.6], ["MM", "仰光", "亞洲", 16.78, 96.17], ["BN", "斯里巴卡旺", "亞洲", 4.93, 114.92], ["TL", "帝力", "亞洲", -8.55, 125.58], ["MN", "烏蘭巴托", "亞洲", 47.92, 106.88], ["IN", "新德里", "亞洲", 29, 77], ["NP", "加德滿都", "亞洲", 27.72, 85.32], ["BT", "帕羅", "亞洲", 27.47, 89.65], ["BD", "達卡", "亞洲", 23.72, 90.42], ["LK", "可倫坡", "亞洲", 6.93, 79.85], ["MV", "馬列", "亞洲", 4.17, 73.5], ["PK", "伊斯蘭馬巴德", "亞洲", 24.87, 67.05], ["KZ", "阿拉木圖", "亞洲", 43, 77], ["KG", "比斯凱克", "亞洲", 42.9, 74.6], ["UZ", "塔什干", "亞洲", 39.67, 66.8], ["TJ", "杜尚別", "亞洲", 38.58, 68.8], ["TM", "阿什哈巴德", "亞洲", 37.95, 58.38], ["AE", "杜拜", "亞洲", 25.3, 55.3], ["QA", "杜哈", "亞洲", 25.28, 51.53], ["BH", "麥納瑪", "亞洲", 26.38, 50.58], ["KW", "科威特市", "亞洲", 29.33, 47.98], ["OM", "馬斯喀特", "亞洲", 23.6, 58.58], ["SA", "利雅德", "亞洲", 24.63, 46.72], ["JO", "安曼", "亞洲", 31.95, 35.93], ["LB", "貝魯特", "亞洲", 33.88, 35.5], ["IL", "特拉維夫", "亞洲", 31.77, 35.22], ["TR", "伊斯坦堡", "亞洲", 41.02, 28.97], ["GE", "提比里斯", "亞洲", 41.72, 44.82], ["AM", "葉里溫", "亞洲", 40.18, 44.5], ["AZ", "巴庫", "亞洲", 40.38, 49.85], ["IQ", "巴格達", "亞洲", 33.35, 44.42], ["IR", "德黑蘭", "亞洲", 35.67, 51.43], ["AF", "喀布爾", "亞洲", 34.52, 69.2], ["SY", "大馬士革", "亞洲", 33.5, 36.3], ["YE", "沙那", "亞洲", 12.75, 45.2], ["KP", "平壤", "亞洲", 39.02, 125.75], ["PS", "拉馬拉", "亞洲", 31.5, 34.47], ["GB", "倫敦", "歐洲", 51.5, -0.12], ["FR", "巴黎", "歐洲", 48.87, 2.33], ["DE", "柏林", "歐洲", 52.5, 13.37], ["IT", "羅馬", "歐洲", 41.9, 12.48], ["ES", "馬德里", "歐洲", 40.4, -3.68], ["PT", "里斯本", "歐洲", 38.72, -9.13], ["NL", "阿姆斯特丹", "歐洲", 52.37, 4.9], ["BE", "布魯塞爾", "歐洲", 50.83, 4.33], ["CH", "蘇黎世", "歐洲", 47, 8], ["AT", "維也納", "歐洲", 48.22, 16.33], ["CZ", "布拉格", "歐洲", 50.08, 14.43], ["HU", "布達佩斯", "歐洲", 47.5, 19.08], ["PL", "華沙", "歐洲", 52.25, 21.0], ["DK", "哥本哈根", "歐洲", 55.67, 12.58], ["NO", "奧斯陸", "歐洲", 59.92, 10.75], ["SE", "斯德哥爾摩", "歐洲", 59.33, 18.05], ["FI", "赫爾辛基", "歐洲", 60.17, 24.97], ["IS", "雷克雅維克", "歐洲", 64.15, -21.85], ["IE", "都柏林", "歐洲", 53.33, -6.25], ["GR", "雅典", "歐洲", 37.97, 23.72], ["HR", "札格雷布", "歐洲", 45.8, 15.97], ["SI", "盧比安納", "歐洲", 46.05, 14.52], ["SK", "布拉提斯拉瓦", "歐洲", 48.15, 17.12], ["RO", "布加勒斯特", "歐洲", 44.43, 26.1], ["BG", "索菲亞", "歐洲", 42.68, 23.32], ["RS", "貝爾格勒", "歐洲", 44.83, 20.5], ["ME", "波德戈里察", "歐洲", 42.43, 19.27], ["BA", "塞拉耶佛", "歐洲", 43.87, 18.42], ["AL", "地拉那", "歐洲", 41.33, 19.83], ["MK", "史高比耶", "歐洲", 41.98, 21.43], ["MT", "瓦勒他", "歐洲", 35.9, 14.52], ["CY", "拉納卡", "歐洲", 35.17, 33.37], ["LV", "里加", "歐洲", 56.95, 24.1], ["LT", "維爾紐斯", "歐洲", 54.68, 25.32], ["EE", "塔林", "歐洲", 59.42, 24.75], ["LU", "盧森堡", "歐洲", 49.6, 6.15], ["MD", "基希涅夫", "歐洲", 47.0, 28.83], ["UA", "基輔", "歐洲", 44.95, 34.1], ["BY", "明斯克", "歐洲", 53.9, 27.57], ["RU", "莫斯科", "歐洲", 56, 38], ["AD", "安道爾城", "歐洲", 42.5, 1.52], ["LI", "瓦杜茲", "歐洲", 47.15, 9.52], ["SM", "聖馬利諾", "歐洲", 43.92, 12.47], ["MC", "摩納哥", "歐洲", 43.7, 7.38], ["VA", "梵蒂岡", "歐洲", 41.9, 12.45], ["FO", "托爾斯港", "歐洲", 62.02, -6.77], ["GI", "直布羅陀", "歐洲", 36.13, -5.35], ["US", "紐約", "北美洲", 41, -74], ["CA", "多倫多", "北美洲", 43, -79], ["MX", "墨西哥城", "北美洲", 19.4, -99.15], ["GL", "努克", "北美洲", 64.18, -51.73], ["GT", "瓜地馬拉市", "北美洲", 14.63, -90.52], ["CR", "聖荷西", "北美洲", 9.93, -84.08], ["PA", "巴拿馬城", "北美洲", 8.97, -79.53], ["CU", "哈瓦那", "北美洲", 23.13, -82.37], ["DO", "聖多明哥", "北美洲", 18.47, -69.9], ["JM", "京斯頓", "北美洲", 17.97, -76.78], ["BS", "拿索", "北美洲", 25.08, -77.35], ["BZ", "貝里斯市", "北美洲", 17.5, -88.2], ["HN", "德古西加巴", "北美洲", 14.1, -87.22], ["NI", "馬拿瓜", "北美洲", 12.15, -86.28], ["SV", "聖薩爾瓦多", "北美洲", 13.7, -89.2], ["HT", "太子港", "北美洲", 18.53, -72.33], ["BB", "布里奇敦", "北美洲", 13.1, -59.62], ["TT", "西班牙港", "北美洲", 10.65, -61.52], ["GD", "聖喬治", "北美洲", 12.05, -61.75], ["AG", "聖約翰", "北美洲", 17.05, -61.8], ["DM", "羅索", "北美洲", 15.3, -61.4], ["KN", "巴士底", "北美洲", 17.3, -62.72], ["LC", "卡斯翠", "北美洲", 14.02, -61.0], ["VC", "金斯敦", "北美洲", 13.15, -61.23], ["PR", "聖胡安", "北美洲", 18.47, -66.1], ["AW", "奧拉涅斯塔德", "北美洲", 12.5, -69.97], ["BM", "漢密爾頓", "北美洲", 32.28, -64.77], ["BR", "聖保羅", "南美洲", -23, -46], ["AR", "布宜諾斯艾利斯", "南美洲", -34.6, -58.45], ["CL", "聖地牙哥", "南美洲", -33.45, -70.67], ["PE", "利馬", "南美洲", -12.05, -77.05], ["CO", "波哥大", "南美洲", 4.6, -74.08], ["EC", "基多", "南美洲", -2.17, -79.83], ["BO", "拉巴斯", "南美洲", -16.5, -68.15], ["PY", "亞松森", "南美洲", -25.27, -57.67], ["UY", "蒙特維多", "南美洲", -34.9, -56.2], ["VE", "卡拉卡斯", "南美洲", 10.5, -66.93], ["GY", "喬治敦", "南美洲", 6.8, -58.17], ["SR", "巴拉馬利波", "南美洲", 5.83, -55.17], ["GF", "開雲", "南美洲", 4.93, -52.33], ["AU", "雪梨", "大洋洲", -34, 151], ["NZ", "奧克蘭", "大洋洲", -37, 175], ["FJ", "楠迪", "大洋洲", -18.13, 178.42], ["PW", "科羅", "大洋洲", 7.33, 134.48], ["GU", "關島", "大洋洲", 13.47, 144.75], ["MP", "塞班島", "大洋洲", 15.2, 145.75], ["PF", "大溪地", "大洋洲", -17.53, -149.57], ["NC", "努美阿", "大洋洲", -22.27, 166.45], ["WS", "阿皮亞", "大洋洲", -13.83, -171.73], ["TO", "努瓜婁發", "大洋洲", -21.13, -175.2], ["VU", "維拉港", "大洋洲", -17.67, 168.42], ["SB", "荷尼阿拉", "大洋洲", -9.53, 160.2], ["PG", "莫士比港", "大洋洲", -9.5, 147.17], ["FM", "帕利基爾", "大洋洲", 7.42, 151.78], ["MH", "馬久羅", "大洋洲", 7.15, 171.2], ["KI", "塔拉瓦", "大洋洲", 1.42, 173.0], ["TV", "富納富提", "大洋洲", -8.52, 179.22], ["NR", "亞倫", "大洋洲", -0.52, 166.92], ["CK", "拉洛東加", "大洋洲", -21.23, -159.77], ["AS", "帕果帕果", "大洋洲", -14.27, -170.7], ["NU", "阿洛菲", "大洋洲", -19.02, -169.92], ["EG", "開羅", "非洲", 30.05, 31.25], ["MA", "卡薩布蘭卡", "非洲", 33.65, -7.58], ["ZA", "約翰尼斯堡", "非洲", -26, 28], ["KE", "奈洛比", "非洲", -1.28, 36.82], ["TZ", "三蘭港", "非洲", -6.8, 39.28], ["ET", "阿迪斯阿貝巴", "非洲", 9.03, 38.7], ["UG", "恩德培", "非洲", 0.32, 32.42], ["RW", "吉佳利", "非洲", -1.95, 30.07], ["TN", "突尼斯", "非洲", 36.8, 10.18], ["DZ", "阿爾及爾", "非洲", 36.78, 3.05], ["MU", "路易港", "非洲", -20.17, 57.5], ["SC", "維多利亞", "非洲", -4.67, 55.47], ["MG", "安塔那那利佛", "非洲", -18.92, 47.52], ["NA", "溫荷克", "非洲", -22.57, 17.1], ["BW", "嘉柏隆里", "非洲", -24.65, 25.92], ["ZM", "路沙卡", "非洲", -15.42, 28.28], ["ZW", "哈拉雷", "非洲", -17.83, 31.05], ["MZ", "馬布托", "非洲", -25.97, 32.58], ["MW", "里朗威", "非洲", -15.78, 35.0], ["AO", "羅安達", "非洲", -8.8, 13.23], ["GH", "阿克拉", "非洲", 5.55, -0.22], ["NG", "拉哥斯", "非洲", 6.45, 3.4], ["SN", "達卡市", "非洲", 14.67, -17.43], ["CI", "阿比讓", "非洲", 5.32, -4.03], ["CM", "杜阿拉", "非洲", 4.05, 9.7], ["GA", "自由市", "非洲", 0.38, 9.45], ["CD", "金夏沙", "非洲", -4.3, 15.3], ["CG", "布拉薩市", "非洲", -4.27, 15.28], ["GQ", "馬拉博", "非洲", 3.75, 8.78], ["BJ", "科托努", "非洲", 6.48, 2.62], ["TG", "洛梅", "非洲", 6.13, 1.22], ["BF", "瓦加杜古", "非洲", 12.37, -1.52], ["ML", "巴馬科", "非洲", 12.65, -8.0], ["NE", "尼阿美", "非洲", 13.52, 2.12], ["TD", "恩賈梅納", "非洲", 12.12, 15.05], ["CF", "班基", "非洲", 4.37, 18.58], ["GN", "科納克里", "非洲", 9.52, -13.72], ["GW", "比索", "非洲", 11.85, -15.58], ["SL", "自由城", "非洲", 8.5, -13.25], ["LR", "蒙羅維亞", "非洲", 6.3, -10.78], ["GM", "班竹", "非洲", 13.47, -16.65], ["MR", "諾克少", "非洲", 18.1, -15.95], ["CV", "培亞", "非洲", 14.92, -23.52], ["ST", "聖多美", "非洲", 0.33, 6.73], ["BI", "布松布拉", "非洲", -3.38, 29.37], ["DJ", "吉布地", "非洲", 11.6, 43.15], ["ER", "阿斯馬拉", "非洲", 15.33, 38.88], ["SO", "摩加迪休", "非洲", 2.07, 45.37], ["SD", "喀土穆", "非洲", 15.6, 32.53], ["SS", "朱巴", "非洲", 4.85, 31.62], ["LY", "的黎波里", "非洲", 32.9, 13.18], ["LS", "馬賽魯", "非洲", -29.47, 27.5], ["SZ", "墨巴本", "非洲", -26.3, 31.1], ["KM", "莫洛尼", "非洲", -11.68, 43.27], ["RE", "聖丹尼", "非洲", -20.87, 55.47], ["TW", "台北", "亞洲", 25.0, 121.5], ["TW", "高雄", "亞洲", 23.0, 120.0], ["TW", "台中", "亞洲", 24.0, 120.0], ["JP", "大阪", "亞洲", 35.0, 135.0], ["JP", "福岡", "亞洲", 34.0, 130.0], ["JP", "札幌", "亞洲", 43.0, 141.0], ["JP", "沖繩", "亞洲", 26.0, 128.0], ["KR", "釜山", "亞洲", 35.0, 129.0], ["VN", "河內", "亞洲", 21.0, 106.0], ["VN", "胡志明市", "亞洲", 11.0, 107.0], ["TH", "普吉島", "亞洲", 8.0, 98.0], ["TH", "清邁", "亞洲", 19.0, 99.0], ["ID", "峇里島", "亞洲", -8.0, 115.0], ["CN", "上海", "亞洲", 31.0, 121.0], ["CN", "廣州", "亞洲", 23.0, 113.0], ["US", "洛杉磯", "北美洲", 34.0, -118.0], ["US", "芝加哥", "北美洲", 42.0, -88.0], ["US", "舊金山", "北美洲", 38.0, -122.0], ["US", "西雅圖", "北美洲", 48.0, -122.0], ["US", "檀香山", "北美洲", 21.0, -158.0], ["CA", "溫哥華", "北美洲", 49.0, -123.0], ["AU", "墨爾本", "大洋洲", -38.0, 145.0], ["DE", "法蘭克福", "歐洲", 50.0, 8.0], ["IT", "米蘭", "歐洲", 45.0, 9.0], ["ES", "巴塞隆納", "歐洲", 41.0, 2.0], ["ZA", "開普敦", "非洲", -34.0, 18.0], ["PE", "庫斯科", "南美洲", -13.0, -72.0]]
+const names=new Intl.DisplayNames(['zh-TW'],{type:'region'})
+const country=c=>({TW:'台灣',KR:'韓國',HK:'香港',MO:'澳門',CN:'中國',KP:'北韓'}[c]||names.of(c))
+const codes=[...new Set(cities.map(t=>t[0]))]
+for(let c of codes)$('origin').add(new Option(country(c)+' · '+c,c))
+for(let r of new Set(cities.map(t=>t[2])))$('region').add(new Option(r,r))
+function setCity(){let options=cities.map((t,i)=>[t,i]).filter(([t])=>t[0]===$('origin').value);$('city').replaceChildren(...options.map(([t,i])=>new Option(t[1],i)))}
+setCity()
+const from=()=>cities[+$('city').value]
+const route=()=>country(from()[0])+'・'+from()[1]
+function changeBase(){demo=makeDemo(0);rows=demo;latest='2026-12-20';$('tag').textContent='五年模擬 · 非即時';render()}
+$('origin').onchange=()=>{setCity();changeBase()};$('city').onchange=changeBase;$('region').onchange=()=>render()
+;['','峇里島 普吉島 馬列 沖繩 釜山 雪梨 開普敦 巴塞隆納 檀香山 里約熱內盧 台北 馬尼拉 羅馬 洛杉磯','台北 高雄 台中 香港 巴黎 羅馬 巴塞隆納 伊斯坦堡 墨西哥城 利馬 雪梨 開羅 摩洛哥 峇里島 新加坡','台北 香港 巴黎 倫敦 米蘭 紐約 杜拜 雪梨 洛杉磯 柏林','台北 巴黎 羅馬 布拉格 倫敦 開羅 雅典 庫斯科 利馬 墨西哥城 里斯本 維也納 柏林 伊斯坦堡 河內','巴黎 香港 洛杉磯 上海 首爾'].forEach((items,m)=>{for(let b of items.split(' '))if(m&&!ideas[m][b])ideas[m][b]=['','安排一趟海岸小旅行。','逛當地市場，找一道沒吃過的料理。','留半天逛街，探索當地品牌。','從老城區或博物館開始認識這座城市。','安排一天到周邊主題樂園玩。'][m]})
+function makeDemo(duration){let demo=[]
+const [o,,,lat,lon]=from(),rad=Math.PI/180
+cities.forEach(([c,b,r,x,y],i)=>{
+if(c===o)return
+let a=country(c),km=12742*Math.asin(Math.min(1,Math.hypot(Math.sin((x-lat)*rad/2),Math.sqrt(Math.cos(x*rad)*Math.cos(lat*rad))*Math.sin((y-lon)*rad/2)))),p=2100+km*(1.45+i%7*.055)
+for(let j=0;j<52;j++){
+let d=date('2027-01-01',7*j+i%7),n=duration?duration-1:3+(i+j)%3
+for(let k=0;k<=5;k++){
+let dep=(2027-k)+d.slice(4),q=k?date(dep,-35-j%4*10):'2026-12-20'
+demo.push([q,a,b,dep,date(dep,n),'示範 '+(101+i),Math.round(p*(1+.035*(j%7)+(k?.08+.06*(i%5)+.21*Math.sin(k*2+i+j):0))/10)*10])
+}}});return demo}
+demo=makeDemo(0)
+$('eggs').innerHTML=[[115,180],[160,185],[206,183],[250,181],[96,137],[139,142],[184,141],[229,137],[265,125],[124,100],[167,98],[211,92],[244,84],[147,68]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*49})"><g class="ball" style="animation-delay:${i%3*.04}s"><use href="#egg" color="${['#ff83ae','#ffda53','#7f70eb','#36c5a9'][i%4]}"/></g></g>`).join('')
+let busy=false
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+const sprites={}
+const ready=Promise.all([[3,474,110],[4,468,90],[8,468,53],[7,468,68]].map(async ([n,x,y])=>{
+ const img=new Image();img.src='stride'+n+'.jpeg';await img.decode()
+ const c=document.createElement('canvas');c.width=260;c.height=182
+ const ctx=c.getContext('2d');ctx.drawImage(img,x,y,260,182,0,0,260,182)
+ const pixels=ctx.getImageData(0,0,260,182),d=pixels.data
+ for(let j=0;j<d.length;j+=4)d[j+3]=Math.min(255,Math.max(0,(226-d[j+2])*6))
+ ctx.putImageData(pixels,0,0);sprites[n]=c.toDataURL()
+})).catch(()=>{})
+let prev=0
+function pose(t){
+ const set=(id,v)=>$(id).setAttribute('transform',v)
+ const w=t*12*Math.PI, running=t>0&&t<1
+ const step=(t*6)%1
+ const current=step<.24?3:step<.52?4:step<.79?8:7
+ const active=running&&!!sprites[current]
+ if(active&&prev!==current){$('stride').setAttribute('href',sprites[current]);prev=current}
+ $('still').style.display=active?'none':'inline'
+ $('runner').style.display=active?'inline':'none'
+ const lift=(1-Math.cos(w))/2
+ set('runner',`translate(${4*Math.sin(w)} ${31-27*lift})`)
+ set('shade',`translate(-40 342) scale(${1-.26*lift} 1) translate(40 -342)`)
+ set('knob',`rotate(${1080*t*t*(3-2*t)} 180 269)`)
+ document.querySelectorAll('.ball').forEach((b,i)=>b.setAttribute('transform','translate(0 '+(-Math.abs(Math.sin(w+i))*14*Math.sin(Math.PI*t))+')'))
+}
+let order=[]
+function tray(){
+ $('tray').innerHTML=shown.map((_,i)=>`<button disabled onclick="reveal(this,${i})"><svg viewBox="0 0 100 100" style="visibility:hidden"><g stroke="#24183e" stroke-width="4"><g class="base"><path d="M7 50a43 43 0 0 0 86 0Z" fill="#fffaec"/><path d="M18 68Q47 94 84 67Q51 109 18 68" fill="#ebdcff" stroke="none"/></g><g class="lid"><path d="M7 50a43 43 0 0 1 86 0Z" fill="${['#ff7997','#58e1d4','#ffcf45'][i]}"/><path d="M22 35Q27 25 38 22" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/><rect x="5" y="46" width="90" height="9" rx="4" fill="white"/><circle cx="50" cy="50" r="15" fill="white"/></g></g><text x="50" y="57" font-size="21" font-weight="900" text-anchor="middle">?</text><text class="star" x="50" y="57" text-anchor="middle" font-size="34" fill="#ffbf25" stroke="#513057">★</text></svg><span>待出蛋</span></button>`).join('')||'試試其他條件'
+}
+async function draw(){
+ if(!shown.length||busy||document.querySelector('dialog[open]'))return
+ busy=true;tray();order=shown.map((_,i)=>i)
+ for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ const controls=[...document.querySelectorAll('input,button')].filter(x=>!x.disabled)
+ controls.forEach(x=>x.disabled=true)
+ $('spin').textContent='皮卡丘跑跑中…'
+ const quick=reduced(),port=$('out').getBoundingClientRect(),balls=[...$('tray').children]
+ if(!quick&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'center',behavior:'smooth'})
+ await ready;const run=new Promise(resolve=>{let start;function frame(now){start??=now;let t=quick?1:Math.min(1,(now-start)/2400);pose(t);if(t<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)})
+ const drops=balls.map(async (btn,i)=>{
+ const svg=btn.querySelector('svg'),r=svg.getBoundingClientRect(),x=port.left+port.width/2-r.left-r.width/2,y=port.top+port.height/2-r.top-r.height/2
+ svg.style.visibility='visible'
+ if(!quick)await svg.animate([{opacity:0,transform:`translate(${x}px,${y}px) scale(.3)`},{opacity:1,offset:.14,transform:`translate(${x*.82}px,${y*.95}px) scale(.55)`},{transform:'translateY(0) rotate(-330deg) scale(1.08,.92)',offset:.64},{transform:'translateY(-16px) rotate(-350deg)',offset:.81},{transform:'rotate(-360deg)'}],{duration:720,delay:1680-(balls.length-1-i)*315,fill:'backwards'}).finished
+ btn.lastElementChild.textContent='點我打開'
+ })
+ await Promise.all([run,...drops]);controls.concat(balls).forEach(x=>x.disabled=false);busy=false
+ $('spin').textContent='重新轉一輪 ↻';$('hint').textContent='點選扭蛋揭曉目的地，其他扭蛋會留著等你開！'
+}
+async function reveal(btn,i){
+ if(busy)return
+ busy=true
+ const saved=shown
+ if(!btn.classList.contains('opened')){
+ btn.classList.add('opened')
+ if(!reduced())await new Promise(r=>setTimeout(r,400))
+ }
+ if(saved!==shown){busy=false;return}
+ btn.lastElementChild.textContent=shown[order[i]].x[1]
+ busy=false;openCard(order[i],true)
+}
+pose(0)
+function init(r){rows=r;latest=r.reduce((m,t)=>t[0]>m?t[0]:m,'');resetAll()}
+function resetAll(){$('region').value='';mood=0;$('budget').value=$('days').value='';let now=rows.filter(t=>t[0]===latest);$('start').value=now.map(t=>t[3]).sort()[0];$('end').value=now.map(t=>t[4]).sort().pop();if(rows===demo)$('end').value='2027-12-31';mode=0;render()}
+function art(i){
+let [sky,sun,sea,land]=[['#99dfe1','#fff3ae','#219eaa','#105962'],['#ffce9e','#fff2be','#59959c','#234f60'],['#b2cbea','#ffe3ac','#657fa7','#283f68']][i]
+return `<svg viewBox="0 0 360 164" aria-hidden="true"><rect width="360" height="164" fill="${sky}"/><circle cx="263" cy="65" r="39" fill="${sun}"/><path fill="white" opacity=".7" d="M72 65q12-23 27-10q20-35 42 0q15-6 25 10Z"/><path fill="${sea}" d="M0 116L74 84L105 98L166 60L244 112L360 81V164H0Z"/><path fill="${land}" d="M0 128Q68 95 126 125T260 117L360 92V164H0Z"/><path fill="${sky}" d="M0 137Q150 122 360 143V164H0Z"/><path stroke="white" stroke-width="2" d="M197 144h48m-32 6h55m-63 6h21"/>${i===0?'<path fill="'+land+'" d="M65 137Q90 94 79 64Q90 33 131 58Q102 56 89 69Q120 65 117 94Q96 74 87 75Q94 104 78 137ZM82 68Q51 42 30 75Q60 64 75 73Q44 72 47 109Q64 82 82 75Z"/>':i===1?'<path fill="'+land+'" d="M25 132V87H8L57 68L106 87H89V132H78V90H36V132ZM43 69L57 44L71 69Z"/>':'<path fill="'+land+'" d="M30 122V89H51V105H70V74H98V120H116L131 64H124V55H133L136 20L139 55H148V64H141L157 130Z"/>'}</svg>`}
+function render(){
+$('tabs').innerHTML=['票價最低','折幅最大','最接近歷史低價'].map((x,i)=>`<button class="${i===mode?'active':''}" onclick="mode=${i};render()">${x}</button>`).join('')
+$('moods').innerHTML=moods.map((m,i)=>`<button aria-pressed="${mood===i}" onclick="choose(${i})">${m}</button>`).join('')
+let invalid=!$('budget').validity.valid||!$('days').validity.valid
+let days=+$('days').value
+if(rows===demo&&days&&!invalid&&days<=365&&(cache?.days!==days||cache.city!==from()))cache={days,city:from(),data:makeDemo(days)}
+let source=rows===demo&&days&&!invalid?(days>365?[]:cache.data):rows
+let start=$('start').value,end=$('end').value,groups=new Map,list=[],missing=0
+let key=t=>JSON.stringify([t[1],t[2],t[3].slice(5,7),Date.parse(t[4])-Date.parse(t[3])])
+for(let t of source)if(t[0]<latest){let k=key(t);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)}
+let zone=$('region').value,eligible=new Set(cities.filter(t=>t[2]===zone).map(t=>country(t[0])))
+$('scope').textContent=route()+' 出發 · '+(rows===demo?'模擬行程，未核實實際航班':'CSV 報價，切換出發地會回到模擬模式')
+for(let x of source){
+if(zone&&!eligible.has(x[1])||x[1]===country(from()[0]))continue
+if(invalid||mood&&!Object.hasOwn(ideas[mood],x[2])||x[0]!==latest||!start||!end||x[3]<start||x[4]>end||$('budget').value&&x[6]>+$('budget').value||+$('days').value&&(Date.parse(x[4])-Date.parse(x[3]))/86400000+1!==+$('days').value)continue
+let yrs=Array.from({length:5},(_,i)=>String(+x[3].slice(0,4)-5+i)),h=(groups.get(key(x))||[]).filter(t=>yrs.includes(t[3].slice(0,4))).sort((a,b)=>a[6]-b[6]),lack=yrs.filter(y=>!h.some(t=>t[3].startsWith(y))),p=x[6],avg=h.reduce((a,t)=>a+t[6],0)/h.length,low=h[0]?.[6]
+if(lack.length){missing++;if(mode)continue}
+list.push({x,h,p,avg,low,lack,yrs,v:[p,p/avg,p/low][mode]})}
+let unique=new Set;let all=list.sort((a,b)=>a.v-b.v||a.p-b.p).filter(a=>!unique.has(a.x[1])&&unique.add(a.x[1]))
+shown=all.slice(0,3)
+$('spin').disabled=!shown.length
+$('hint').textContent=invalid?'預算請填正整數，來回旅程至少 2 天。':!start||!end||start>=end?'請確認起訖日，回程日須晚於出發日。':shown.length?'符合 '+all.length+' 國 · 本輪掉落 '+shown.length+' 顆不同國家的扭蛋':'沒有符合的行程，試試放寬日期、預算或選「隨緣」。'
+
+$('count').textContent='選擇入選方式'
+$('spin').textContent='轉動旅行扭蛋機 ↻'
+tray()
+$('note').textContent=latest+' 報價 · 符合 '+all.length+' 國｜五年資料不全的行程共 '+missing+' 筆，僅參與票價最低排行。每人來回新台幣。模擬價格以城市概略位置估算，不代表有直飛、可售航班或可入境，部分目的地需陸路接駁。依所選指標每國取一筆。'+['按票價由低至高。','按相對過往均價的折幅排序。','按最新價除以過往最低價排序，創新低優先。'][mode]}
+function openCard(i,won=false){let {x,h,avg,p,lack,yrs}=shown[i],g=[...h,x].sort((a,b)=>a[0].localeCompare(b[0])),max=g.reduce((a,t)=>Math.max(a,t[6]),0),min=g.reduce((a,t)=>Math.min(a,t[6]),max)
+$('detail').innerHTML=`${won?'<div id="win" tabindex="-1" autofocus><img src="pika.jpeg" alt="皮卡丘">旅行扭蛋 · 第 '+(i+1)+' 名</div>':""}<button style="float:right" onclick="detail.close()">關閉</button><small>${route()} 出發</small><h2>${x[1]} · ${x[2]}</h2><small>${x[3]} → ${x[4]} ｜ ${x[5]} · ${1+(Date.parse(x[4])-Date.parse(x[3]))/86400000} 天</small>${mood?`<div id="why"><b>${moods[mood]}</b><br>${ideas[mood][x[2]]}</div>`:""}<p>${$('tag').textContent} · 最新 ${money(p)}</p>${!lack.length?`<small>${yrs[0]}–${yrs[4]} 年均價 ${money(avg)} ｜ ${h.length} 次觀察</small><svg viewBox="-5 -5 370 100"><polyline fill="none" stroke="#008574" stroke-width="3" points="${g.map((t,j)=>[360*j/h.length,85-80*(t[6]-min)/(max-min||1)].join(',')).join(' ')}"/></svg><div class="row"><small>${g[0][0]}</small><small>各次報價 → ${latest}</small></div><h3>五年最低前三名</h3><table><tr><th>出發日／查詢日</th><th>提前天數</th><th>來回票價</th></tr>${h.slice(0,3).map(t=>'<tr><td>'+t[3]+'<br><small>'+t[0]+'</small>'+'</td><td>'+(Date.parse(t[3])-Date.parse(t[0]))/86400000+'</td><td>'+money(t[6])+'</td></tr>').join('')}</table><p>最新比過往最低價${p>=min&&p>=h[0][6]?'多':'少'} ${money(Math.abs(p-h[0][6]))}</p>`:'缺少 '+lack.join('、')+' 年資料，暫不比較。<br>'}<small>比較過去五個出發年度同城市、同月份、同天數的觀察值，不限航班。折線依查詢順序等距排列。</small>`
+const dlg=$('detail')
+dlg.showModal()
+$('win')?.focus({preventScroll:true})
+dlg.scrollTop=0
+requestAnimationFrame(()=>{dlg.scrollTop=0})}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+head+'\n'+demo.slice(0,936).map(x=>x.join(',')).join('\n')]));a.download='FlySmart.csv';a.click()}
+$('file').onchange=async e=>{try{let [first,...lines]=(await e.target.files[0].text()).trim().split(/\r?\n/),seen=new Set;if(first!==head||!lines.length)throw Error()
+let r=lines.map(l=>{let t=l.split(','),key=t.slice(0,6).join('|');if(t.length!==7||seen.has(key)||![0,3,4].every(i=>/^\d{4}-\d\d-\d\d$/.test(t[i])&&date(t[i],0)===t[i])||t[0]>t[3]||t[3]>=t[4]||![1,2,5].every(i=>/^[^<>|&]{1,70}$/.test(t[i]))||!/^\d{1,7}$/.test(t[6])||+t[6]<1)throw Error();seen.add(key);t[6]=+t[6];return t})
+$('tag').textContent='CSV 匯入 · 非即時';init(r);$('msg').textContent='匯入成功';$('dataBox').close()}catch{$('msg').textContent='請檢查表頭、日期、正整數票價或重複報價。'}e.target.value=''}
+document.querySelectorAll('form input').forEach(s=>s.oninput=render);init(demo)
+</script></html>
