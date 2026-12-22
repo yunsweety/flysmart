@@ -590,7 +590,12 @@
           <label class="fld">最早出發<input type="date" id="start"></label>
           <label class="fld">最晚回程<input type="date" id="end"></label>
           <label class="fld">每人來回預算上限 (NT$)<input type="number" min="1" step="1" inputmode="numeric" placeholder="不限，例如 25000" id="budget"></label>
-          <label class="fld">旅遊天數（含去回程）<input type="number" min="2" max="365" step="1" inputmode="numeric" placeholder="不限（短5／長8）" id="days"></label>
+          <label class="fld">旅遊天數（控制變數基準）
+            <select id="days">
+              <option value="">不限（全部實測行程）</option>
+              <option value="8">長程深度遊（8 天基準：歐洲／美加／澳紐）</option>
+            </select>
+          </label>
           <label class="fld">轉機次數限制
             <select id="stopsFilter">
               <option value="any">不限轉機</option>
@@ -607,12 +612,6 @@
           </label>
         </div>
 
-        <div class="quick-row">
-          <span>天數快選：</span>
-          <button type="button" class="chip sm" id="day-all" onclick="setDays('')">不限</button>
-          <button type="button" class="chip sm" id="day-5" onclick="setDays('5')">短程 5 天</button>
-          <button type="button" class="chip sm" id="day-8" onclick="setDays('8')">長程 8 天</button>
-        </div>
         <div class="scope-note" id="scope"></div>
       </div>
 
@@ -1007,6 +1006,29 @@ function populateCities() {
 const currentOrigin = () => CITIES[0];
 const originLabel = () => '台灣・桃園 (TPE)';
 
+function populateDaysSelect() {
+  const cur = splitCurrentAndHist(rows).current;
+  const avail = [...new Set(cur.map(tripDays))].sort((a, b) => a - b);
+  const opts = ['<option value="">不限（全部實測行程）</option>'];
+  if (avail.includes(5)) {
+    opts.push('<option value="5">短程小旅行（5 天基準：日韓／東南亞）</option>');
+  } else {
+    opts.push('<option value="5" disabled>短程 5 天（待 A／B 組匯入後解鎖）</option>');
+  }
+  if (avail.includes(8)) {
+    opts.push('<option value="8">長程深度遊（8 天基準：歐洲／美加／澳紐）</option>');
+  }
+  for (const d of avail) {
+    if (d !== 5 && d !== 8) opts.push(`<option value="${d}">${d} 天行程（實測）</option>`);
+  }
+  const prev = $('days').value;
+  $('days').innerHTML = opts.join('');
+  if (avail.includes(+prev)) $('days').value = prev;
+  else $('days').value = '';
+  // Sync 3-question quiz day options too
+  $('qDays').innerHTML = opts.join('');
+}
+
 function populateRegions() {
   const sel = $('region');
   const prev = sel.value;
@@ -1014,6 +1036,7 @@ function populateRegions() {
   sel.innerHTML = `<option value="">全部區域（不限）</option>` + activeGroups.map(g => `<option value="${g}">${g}</option>`).join('');
   if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
   else sel.value = '';
+  populateDaysSelect();
 }
 
 // Seasonal multiplier for realistic team-12 simulation
@@ -1226,18 +1249,10 @@ function render() {
   renderTabs();
   $('moods').innerHTML = MOODS.map((m, i) => `<button type="button" class="chip" aria-pressed="${mood === i}" onclick="mood=${i};render()">${m}</button>`).join('');
   const dVal = $('days').value;
-  $('day-all').setAttribute('aria-pressed', String(dVal === ''));
-  $('day-5').setAttribute('aria-pressed', String(dVal === '5'));
-  $('day-8').setAttribute('aria-pressed', String(dVal === '8'));
 
-  const invalid = !$('budget').validity.valid || !$('days').validity.valid;
+  const invalid = !$('budget').validity.valid;
   const reqDays = +dVal;
-  let source = rows;
-  if (datasetType === 'global' && reqDays && !invalid && reqDays <= 365) {
-    const ck = `${reqDays}|${originLabel()}`;
-    if (globalCache?.key !== ck) globalCache = { key: ck, data: makeGlobalDemo(reqDays) };
-    source = globalCache.data;
-  }
+  const source = rows;
 
   const start = $('start').value;
   const end = $('end').value;
@@ -1318,15 +1333,17 @@ function render() {
   $('spin').disabled = !shown.length;
   $('spin').textContent = '轉動旅行扭蛋機 ↻';
   if (invalid) {
-    $('hint').innerHTML = '<span>預算請填正整數，旅遊天數需介於 2–365 天。</span>';
+    $('hint').innerHTML = '<span>預算請填正整數（例如 30000）。</span>';
   } else if (!start || !end || start >= end) {
     $('hint').innerHTML = '<span>請確認起訖日期，回程日必須晚於出發日。</span>';
   } else if (!shown.length) {
     let reason = '沒有符合目前條件的航班';
     if (reqDays && !availDays.includes(reqDays)) {
-      reason = `目前資料只有 <b>${availDays.join('、')} 天</b>行程，沒有 ${reqDays} 天`;
+      reason = reqDays === 5
+        ? '短程 5 天（東北亞 A 組／東南亞 B 組）資料待組員匯入後解鎖，目前內建為 8 天長程實測'
+        : `目前資料只有 <b>${availDays.join('、')} 天</b>行程，沒有 ${reqDays} 天`;
     } else if (stopsF === '0' && latestAll.every(x => x[7] !== '0')) {
-      reason = '目前資料中<b>沒有直飛航班</b>（例如 D 組目前皆為轉機），請放寬轉機條件';
+      reason = '目前篩選範圍中<b>沒有直飛航班</b>，請放寬轉機條件';
     } else if (fareF === 'bag' && latestAll.every(x => x[9] !== '是')) {
       reason = '目前資料尚無標註「含 1 件托運」的航班';
     }
@@ -1477,7 +1494,7 @@ function openCard(i, won = false, fromGrid = false) {
       <div class="month-chips">${bm.map((b, idx) => `<span class="month-chip ${idx === 0 ? 'cheap' : ''}">${b.m} 月：${money(b.p)}${b.stops === '0' ? ' 直飛' : b.stops ? ' 轉機' : ''}</span>`).join('')}</div>
     </div>` : ''}
 
-    <a class="cta-link" href="${googleFlightsUrl(x)}" target="_blank" rel="noopener noreferrer">前往 Google Flights 查即時票價 ↗</a>
+    <a class="cta-link" href="${googleFlightsUrl(x)}" target="_blank" rel="noopener noreferrer">前往 Google Flights 查即時票價／自由改天數 ↗</a>
 
     ${!lack.length ? `
       <div class="box-soft">
