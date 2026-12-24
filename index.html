@@ -511,7 +511,7 @@
   </div>
   <nav class="hdr-nav">
     <span id="tag" class="hdr-badge real">Google Flights 實測 · 零模擬假價</span>
-    <button type="button" class="btn-sm" onclick="openTrendModal()">📊 近 5 年官方趨勢</button>
+    <button type="button" class="btn-sm" onclick="openTrendModal()">📊 外部歷史趨勢 (B+D)</button>
     <button type="button" class="btn-sm" onclick="openDataModal()">📂 匯入全組 CSV</button>
   </nav>
 </header>
@@ -525,7 +525,7 @@
       <!-- Dataset switcher right in hero (100% real data only) -->
       <div class="src-bar" role="group" aria-label="真實資料切換">
         <button type="button" id="src-dgroup" class="active" onclick="switchDataset('dgroup')">✈️ 2027 B+D 實測庫 (86筆·7國9城)</button>
-        <button type="button" id="src-trend" onclick="openTrendModal()">📊 美加澳近 5 年官方趨勢</button>
+        <button type="button" id="src-trend" onclick="openTrendModal()">📊 外部歷史趨勢 (B+D)</button>
         <button type="button" id="src-csv" onclick="openDataModal()">⬆️ 匯入全組 CSV</button>
       </div>
 
@@ -688,13 +688,27 @@
 <!-- Result Detail Dialog -->
 <dialog id="detail"></dialog>
 
-<!-- Official 5-Year Government Trend Modal -->
+<!-- Official & External Trend Modal (Group B KAYAK/Luluplore + Group D US/CA/AU 5-Year Gov Data) -->
 <dialog id="trendBox">
   <button type="button" class="close-btn" onclick="trendBox.close()">關閉</button>
-  <h2>📊 美、加、澳近 5 年政府官方淡旺季趨勢</h2>
-  <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">以下皆為 2021–2026 官方公開資料庫真實清洗結果（疫後常態 2023–2026 月均值），用來佐證各月份淡旺季，不混入任何模擬假票價。</p>
+  <h2>📊 B＋D 組外部歷史趨勢佐證（零模擬假價）</h2>
+  <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">整合 <b>B 組東南亞（KAYAK 航線統計＋Luluplore 定位參考）</b>與 <b>D 組美加澳（2021–2026 政府官方月統計）</b>，用來佐證各航點淡旺季與合理票價區間。</p>
+
+  <div class="box-soft" style="margin-bottom:10px;background:#eef9f4;border:1.5px solid #8bd4b8">
+    <b class="hd" style="color:#0c634d">🌴 東南亞（B 組・KAYAK 台灣站歷史價格區間趨勢）</b>
+    <table style="margin-top:4px">
+      <thead><tr><th>航線</th><th>最省 / 最貴月</th><th>一般來回區間</th><th>建議提前預訂</th></tr></thead>
+      <tbody>
+        <tr><td><b>曼谷 BKK</b></td><td>8 月省 / 2・12 月貴</td><td>NT$6,900–11,100</td><td>前 3–5 週 (省 15–17%)</td></tr>
+        <tr><td><b>新加坡 SIN</b></td><td>4 月省 / 2・12 月貴</td><td>NT$9,289–13,673</td><td>前 14 週 (省 15%)</td></tr>
+        <tr><td><b>吉隆坡 KUL</b></td><td>4 月省 / 2・12 月貴</td><td>NT$9,300–14,600</td><td>前 26 週 (省 32–35%)</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:12px;color:#1d5444;margin-top:6px">• <b>Luluplore 機票查票雷達</b>：提供歷史價格百分位單筆對照（無批量下載），故本組以 KAYAK 量化區間為主、Luluplore 作產品互補定位參考。</div>
+  </div>
+
   <div class="box-soft" style="margin-bottom:10px">
-    <b class="hd">關鍵結論（可直接用於購票決策）</b>
+    <b class="hd">🌎 北美及大洋洲（D 組・美加澳近 5 年政府官方月統計）</b>
     • <b>美國（FRED 機票 CPI，70 個月）</b>：5 月指數最高（292.4）、12–1 月偏低；2026 年站上近五年高檔。<br>
     • <b>加拿大（StatCan 民航月報，69 個月）</b>：7–8 月暑假最旺（8 月載客率 <b>88.8%</b>），12 月平均每客營收最高（<b>CAD 387.5</b>），11 月與 2 月最淡。<br>
     • <b>澳洲（BITRE 台北↔雪梨直達航線，90 個月）</b>：1 月（<b>15,464 人</b>）與 12 月（13,500 人）最旺，<b>5 月最淡（9,323 人，少約 40%）</b>。
@@ -703,7 +717,7 @@
     <thead><tr><th>月份</th><th>美 CPI (未季調)</th><th>加載客率</th><th>加每客營收</th><th>台北↔雪梨人次</th></tr></thead>
     <tbody id="trendRows"></tbody>
   </table>
-  <p style="font-size:11.5px;color:var(--muted);margin-top:10px">資料來源：US FRED (CUUR0000SETG01)｜Statistics Canada (Table 23-10-0079-01)｜Australia BITRE International City Pairs (Sydney–Taipei)。</p>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:10px">資料來源：KAYAK (tw.kayak.com)｜Luluplore｜US FRED (CUUR0000SETG01)｜Statistics Canada (Table 23-10-0079-01)｜Australia BITRE City Pairs (Sydney–Taipei)。</p>
 </dialog>
 
 <!-- Data Import / Export Dialog -->
@@ -1503,9 +1517,9 @@ const OFFICIAL_5Y_INSIGHT = {
   '加拿大': '加拿大統計局 StatCan 近 5 年民航月報（2021–2026，69 個月）：7–8 月暑假最旺（8 月載客率達 88.8%），12 月平均每客營收最高（CAD 387.5），11 月與 2 月為最大淡季。',
   '澳洲': '澳洲交通部 BITRE 台北↔雪梨直達航線月統計（2019–2026，90 個月）：南半球夏季 1 月最旺（月均 15,464 人次）、12 月次之；5 月最淡（9,323 人次，少約 40%），完全印證 5 月實測低價。',
   '紐西蘭': '大洋洲航線受南半球季節與班表影響顯著：紐航直飛僅飛特定星期，週三代表日多需轉機；平季（5 月）轉機含托運最低 NT$22,600，遠低於春節旺季。',
-  '泰國': '東南亞（B 組）短程 5 天 2027 實測：淡／平季長榮直飛含托運 NT$9,703 即為最低價；暑／秋假則出現泰越捷不含托運廉航（NT$7,618 起），須與傳航含托運分開比較。',
-  '新加坡': '東南亞（B 組）短程 5 天 2027 實測：5 個季節皆同時存在酷航不含托運廉航（NT$7,756–15,631）與傳航含托運直飛（NT$10,409–16,775），兩者差價約 NT$458–3,200，淡平季傳航性價比高。',
-  '馬來西亞': '東南亞（B 組）短程 5 天 2027 實測：春節直飛傳航高達 NT$31,892（比國泰含托運轉機 NT$14,096 貴 +126%！），淡／平季直飛傳航則降至 NT$10,138–10,242。'
+  '泰國': 'KAYAK 趨勢（台北↔曼谷）：8 月最便宜（約 NT$7,380）、2/12 月最貴，一般區間 NT$6,900–11,100，建議提前 3–5 週訂（省 15–17%）；與 B 組 2027 實測（淡平季長榮直飛 NT$9,703、春節飆升）高度吻合。',
+  '新加坡': 'KAYAK 趨勢（台北↔新加坡）：4 月最便宜、2/12 月最貴，一般區間 NT$9,289–13,673，建議提前 14 週訂（省 15%）；B 組實測顯示傳航均價僅比酷航裸票貴 NT$1,898，加購行李後傳航性價比高。',
+  '馬來西亞': 'KAYAK 趨勢（台北↔吉隆坡）：4 月最便宜、2/12 月最貴，一般區間 NT$9,300–14,600，建議提前 26 週訂（可省 32–35%！）；B 組實測春節直飛飆至 NT$31,892，遠高於淡平季 NT$10,138。'
 };
 
 function openCard(i, won = false, fromGrid = false) {
