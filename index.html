@@ -524,7 +524,7 @@
 
       <!-- Dataset switcher right in hero (100% real data only) -->
       <div class="src-bar" role="group" aria-label="真實資料切換">
-        <button type="button" id="src-dgroup" class="active" onclick="switchDataset('dgroup')">✈️ 2027 實測庫 (58筆·4國6城)</button>
+        <button type="button" id="src-dgroup" class="active" onclick="switchDataset('dgroup')">✈️ 2027 B+D 實測庫 (86筆·7國9城)</button>
         <button type="button" id="src-trend" onclick="openTrendModal()">📊 美加澳近 5 年官方趨勢</button>
         <button type="button" id="src-csv" onclick="openDataModal()">⬆️ 匯入全組 CSV</button>
       </div>
@@ -605,8 +605,9 @@
           </label>
           <label class="fld">航司與托運行李基準
             <select id="fareFilter">
-              <option value="any">全部票種</option>
-              <option value="bag">只看含 1 件托運</option>
+              <option value="any">全部票種（含托運＋不含托運廉航）</option>
+              <option value="bag">只看含 1 件托運（傳航基準）</option>
+              <option value="nobag">只看不含托運廉航（裸票價）</option>
               <option value="fsc">只看傳統航空</option>
             </select>
           </label>
@@ -709,10 +710,10 @@
 <dialog id="dataBox">
   <button type="button" class="close-btn" onclick="dataBox.close()">關閉</button>
   <h2>真實票價資料管理與匯入</h2>
-  <p style="font-size:13.5px;margin:4px 0 10px">本網站<b>不含任何模擬假票價</b>。預設載入 D 組 2027 實測（4 國 6 城 58 筆）；收到 A／B／C 組實測 CSV 後，可直接從下方匯入合併檢視（支援 12 欄與舊 7 欄，所有資料僅在本機瀏覽器處理）。</p>
+  <p style="font-size:13.5px;margin:4px 0 10px">本網站<b>不含任何模擬假票價</b>。預設載入 B＋D 組 2027 合併實測（7 國 9 城 86 筆不重複資料：東南亞 5 天 28 筆＋美加澳紐 8 天 58 筆）；收到 A／C 組後可直接匯入合併檢視。</p>
 
   <div class="data-actions">
-    <button type="button" class="primary" onclick="switchDataset('dgroup');dataBox.close()">切回內建 D 組實測 (58筆)</button>
+    <button type="button" class="primary" onclick="switchDataset('dgroup');dataBox.close()">切回內建 B+D 實測 (86筆)</button>
     <button type="button" onclick="downloadTemplate('v11')">下載標準模板 (12欄)</button>
     <button type="button" onclick="exportCurrentCSV()">匯出目前實測 CSV</button>
   </div>
@@ -824,6 +825,34 @@ const countryName = c => ({ TW: '台灣', KR: '韓國', HK: '香港', MO: '澳�
 // Real Group D 2027 tested rows (30 complete rows: 15 connecting FSC + 15 nonstop FSC, all w/ 1 checked bag)
 // [0:queryDate, 1:country, 2:city, 3:dep, 4:ret, 5:flightLabel, 6:price, 7:stops, 8:airlineType, 9:hasBag, 10:hrs, 11:source]
 const D_PRESET = [
+  ["2026-12-23","泰國","曼谷","2027-02-04","2027-02-08","去 CX469/CX705 / 回 CX702/CX488 國泰航空 經濟艙",15696,"1","傳航","是","13.2","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-02-04","2027-02-08","去 TG633 / 回 TG632 泰國航空 經濟艙",23206,"0","傳航","是","3.9","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-03-10","2027-03-14","去 BR201 / 回 BR206 長榮航空 經濟艙",9703,"0","傳航","是","4.1","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-05-12","2027-05-16","去 BR211 / 回 BR206 長榮航空 經濟艙",9703,"0","傳航","是","3.8","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-07-14","2027-07-18","泰越捷航空 經濟艙（去程列表候選）",7618,"0","廉航","否","3.8","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-07-14","2027-07-18","中華航空 經濟艙（去程列表候選）",10474,"0","傳航","是","3.8","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-10-13","2027-10-17","泰越捷航空 經濟艙（去程列表候選）",9969,"0","廉航","否","3.8","Google Flights 實測"],
+  ["2026-12-23","泰國","曼谷","2027-10-13","2027-10-17","長榮航空 經濟艙（去程列表候選）",10528,"0","傳航","是","3.8","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-02-04","2027-02-08","酷航 經濟艙（去程列表候選）",15631,"0","廉航","否","4.7","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-02-04","2027-02-08","中華航空 經濟艙（去程列表候選）",16775,"0","傳航","是","4.8","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-03-10","2027-03-14","酷航／新加坡航空 經濟艙（去程列表候選）",8434,"0","廉航","否","4.6","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-03-10","2027-03-14","星宇航空 經濟艙（去程列表候選）",10472,"0","傳航","是","5","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-05-12","2027-05-16","酷航 經濟艙（去程列表候選）",10370,"0","廉航","否","4.5","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-05-12","2027-05-16","星宇航空 經濟艙（去程列表候選）",10828,"0","傳航","是","4.7","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-07-14","2027-07-18","酷航 經濟艙（去程列表候選）",7756,"0","廉航","否","4.5","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-07-14","2027-07-18","中華航空 經濟艙（去程列表候選）",10409,"0","傳航","是","4.5","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-10-13","2027-10-17","酷航／新加坡航空 經濟艙（去程列表候選）",8378,"0","廉航","否","4.4","Google Flights 實測"],
+  ["2026-12-23","新加坡","新加坡","2027-10-13","2027-10-17","新加坡航空／長榮 經濟艙（去程列表候選）",11578,"0","傳航","是","4.6","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-02-04","2027-02-08","國泰航空 經濟艙（去程列表候選）",14096,"1","傳航","是","23.2","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-02-04","2027-02-08","中華航空 經濟艙（去程列表候選）",31892,"0","傳航","是","5","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-03-10","2027-03-14","酷航 經濟艙（去程列表候選）",8225,"1","廉航","否","14.4","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-03-10","2027-03-14","長榮航空 經濟艙（去程列表候選）",10138,"0","傳航","是","4.8","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-05-12","2027-05-16","宿霧太平洋航空 經濟艙（已選去回程）",9681,"1","廉航","否","20.9","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-05-12","2027-05-16","星宇航空 經濟艙（去程列表候選）",10242,"0","傳航","是","4.9","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-07-14","2027-07-18","酷航 經濟艙（去程列表候選）",8383,"1","廉航","否","14.1","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-07-14","2027-07-18","馬來西亞航空／華航 經濟艙（去程列表候選）",13086,"0","傳航","是","4.8","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-10-13","2027-10-17","越南航空 經濟艙（去程列表候選）",9961,"1","傳航","是","10.7","Google Flights 實測"],
+  ["2026-12-23","馬來西亞","吉隆坡","2027-10-13","2027-10-17","馬來西亞航空／華航 經濟艙（去程列表候選）",10454,"0","傳航","是","4.8","Google Flights 實測"],
   ["2026-12-21","美國","洛杉磯","2027-02-04","2027-02-11","UA872/UA1264/UA4796 聯合航空 經濟艙",28651,"2","傳航","是","","Google Flights 實測"],
   ["2026-12-21","美國","洛杉磯","2027-03-10","2027-03-17","UA872/UA2441/UA2302 聯合航空 經濟艙",21167,"2","傳航","是","","Google Flights 實測"],
   ["2026-12-21","美國","洛杉磯","2027-05-12","2027-05-19","KE2026/KE11 大韓航空 經濟艙",25468,"1","傳航","是","","Google Flights 實測"],
@@ -1288,6 +1317,7 @@ function render() {
     if (stopsF === '0' && x[7] !== '0') continue;
     if (stopsF === '1' && x[7] !== '0' && x[7] !== '1') continue;
     if (fareF === 'bag' && x[9] !== '是') continue;
+    if (fareF === 'nobag' && x[9] !== '否') continue;
     if (fareF === 'fsc' && x[8] !== '傳航') continue;
 
     const yrs = Array.from({ length: 5 }, (_, i) => String(+x[3].slice(0, 4) - 5 + i));
@@ -1324,9 +1354,11 @@ function render() {
     shown = bestByCountry.slice(0, 3);
   }
 
+  const bagYesCnt = latestAll.filter(x => x[9] === '是').length;
+  const bagNoCnt = latestAll.filter(x => x[9] === '否').length;
   const scopeDesc = datasetType === 'csv'
-    ? `${originLabel()} 出發 · 已匯入全組真實 CSV 共 ${latestAll.length} 筆實測（支援 12 欄或舊 7 欄）`
-    : `${originLabel()} 出發 · 100% Google Flights 真實實測（4 國 6 城共 ${latestAll.length} 筆；全數傳航含托運，支援 4 國隨機抽扭蛋）`;
+    ? `${originLabel()} 出發 · 已匯入全組真實 CSV 共 ${latestAll.length} 筆（含托運 ${bagYesCnt} 筆／不含托運廉航 ${bagNoCnt} 筆）`
+    : `${originLabel()} 出發 · B+D 組 2027 實測共 ${latestAll.length} 筆（東南亞 5 天＋美加澳紐 8 天；含托運 ${bagYesCnt} 筆／不含托運廉航 ${bagNoCnt} 筆）`;
   $('scope').textContent = scopeDesc;
 
   // Spin & smart hints
@@ -1367,8 +1399,8 @@ function stopBadge(s) {
   return `<span class="badge">轉機待補</span>`;
 }
 function bagBadge(b) {
-  if (b === '是') return `<span class="badge deal">含 1 件托運</span>`;
-  if (b === '否') return `<span class="badge nobag">不含托運</span>`;
+  if (b === '是') return `<span class="badge deal">🧳 含 1 件托運</span>`;
+  if (b === '否') return `<span class="badge nobag">⚠️ 不含托運（廉航裸價）</span>`;
   return `<span class="badge warn">托運待確認</span>`;
 }
 function airlineBadge(a) {
@@ -1416,29 +1448,46 @@ function toggleGridView() {
   $('toggleGrid').textContent = gridOpen ? '🙈 收合排行卡片' : '👀 展開排行卡片（簡報／比較用）';
 }
 
-// Compute top-4 cheapest months for city
+// Compute top-4 cheapest months for city (clearly tagging no-baggage LCC prices!)
 function bestMonthsFor(cityName) {
+  const fareF = $('fareFilter').value;
   const mMap = new Map();
   for (const t of splitCurrentAndHist(rows).current) {
     if (t[2] !== cityName) continue;
+    if (fareF === 'bag' && t[9] !== '是') continue;
+    if (fareF === 'nobag' && t[9] !== '否') continue;
+    if (fareF === 'fsc' && t[8] !== '傳航') continue;
     const m = +t[3].slice(5, 7);
     if (!mMap.has(m) || t[6] < mMap.get(m)[6]) mMap.set(m, t);
   }
-  return [...mMap.entries()].sort((a, b) => a[1][6] - b[1][6]).slice(0, 4).map(([m, t]) => ({ m, p: t[6], stops: t[7] }));
+  return [...mMap.entries()].sort((a, b) => a[1][6] - b[1][6]).slice(0, 4).map(([m, t]) => ({ m, p: t[6], stops: t[7], bag: t[9] }));
 }
 
-// Direct vs stopover price comparison for the same city & month
+// Direct vs stopover price comparison for the same city & month (strictly same checked-bag basis!)
 function directCompare(x) {
   const depM = x[3].slice(0, 7);
-  const same = splitCurrentAndHist(rows).current.filter(t => t[2] === x[2] && t[3].slice(0, 7) === depM);
-  const directs = same.filter(t => t[7] === '0').sort((a, b) => a[6] - b[6]);
-  const stops = same.filter(t => t[7] === '1' || t[7] === '2').sort((a, b) => a[6] - b[6]);
+  const sameBag = splitCurrentAndHist(rows).current.filter(t => t[2] === x[2] && t[3].slice(0, 7) === depM && t[9] === '是');
+  const directs = sameBag.filter(t => t[7] === '0').sort((a, b) => a[6] - b[6]);
+  const stops = sameBag.filter(t => t[7] === '1' || t[7] === '2').sort((a, b) => a[6] - b[6]);
   if (!directs.length || !stops.length) return null;
   const d = directs[0], s = stops[0];
   const diff = d[6] - s[6];
   const pct = Math.round((diff / s[6]) * 100);
   const hrsDiff = d[10] && s[10] ? Math.round((+s[10] - +d[10]) * 10) / 10 : null;
   return { d, s, diff, pct, hrsDiff };
+}
+
+// Checked-bag FSC vs no-baggage LCC comparison for the same city & month
+function bagCompare(x) {
+  const depM = x[3].slice(0, 7);
+  const same = splitCurrentAndHist(rows).current.filter(t => t[2] === x[2] && t[3].slice(0, 7) === depM);
+  const withBag = same.filter(t => t[9] === '是').sort((a, b) => a[6] - b[6]);
+  const noBag = same.filter(t => t[9] === '否').sort((a, b) => a[6] - b[6]);
+  if (!withBag.length || !noBag.length) return null;
+  const f = withBag[0], l = noBag[0];
+  const diff = f[6] - l[6];
+  const pct = Math.round((diff / l[6]) * 100);
+  return { f, l, diff, pct };
 }
 
 function googleFlightsUrl(x) {
@@ -1453,7 +1502,10 @@ const OFFICIAL_5Y_INSIGHT = {
   '美國': '美國聯準會 FRED 近 5 年機票 CPI（2021–2026，70 個月）：未季調顯示 5 月（292.4）與 4/10 月較高，2026 整體處近五年高檔；因美西四雄直飛競爭激烈，舊金山直飛溢價僅 +2.5%。',
   '加拿大': '加拿大統計局 StatCan 近 5 年民航月報（2021–2026，69 個月）：7–8 月暑假最旺（8 月載客率達 88.8%），12 月平均每客營收最高（CAD 387.5），11 月與 2 月為最大淡季。',
   '澳洲': '澳洲交通部 BITRE 台北↔雪梨直達航線月統計（2019–2026，90 個月）：南半球夏季 1 月最旺（月均 15,464 人次）、12 月次之；5 月最淡（9,323 人次，少約 40%），完全印證 5 月實測低價。',
-  '紐西蘭': '大洋洲航線受南半球季節與班表影響顯著：紐航直飛僅飛特定星期，週三代表日多需轉機；平季（5 月）轉機含托運最低 NT$22,600，遠低於春節旺季。'
+  '紐西蘭': '大洋洲航線受南半球季節與班表影響顯著：紐航直飛僅飛特定星期，週三代表日多需轉機；平季（5 月）轉機含托運最低 NT$22,600，遠低於春節旺季。',
+  '泰國': '東南亞（B 組）短程 5 天 2027 實測：淡／平季長榮直飛含托運 NT$9,703 即為最低價；暑／秋假則出現泰越捷不含托運廉航（NT$7,618 起），須與傳航含托運分開比較。',
+  '新加坡': '東南亞（B 組）短程 5 天 2027 實測：5 個季節皆同時存在酷航不含托運廉航（NT$7,756–15,631）與傳航含托運直飛（NT$10,409–16,775），兩者差價約 NT$458–3,200，淡平季傳航性價比高。',
+  '馬來西亞': '東南亞（B 組）短程 5 天 2027 實測：春節直飛傳航高達 NT$31,892（比國泰含托運轉機 NT$14,096 貴 +126%！），淡／平季直飛傳航則降至 NT$10,138–10,242。'
 };
 
 function openCard(i, won = false, fromGrid = false) {
@@ -1463,6 +1515,7 @@ function openCard(i, won = false, fromGrid = false) {
   const stay = tripDays(x);
   const bm = bestMonthsFor(x[2]);
   const cmp = directCompare(x);
+  const bCmp = bagCompare(x);
   const g = [...h, x].sort((a, b) => a[0].localeCompare(b[0]));
   const max = g.reduce((a, t) => Math.max(a, t[6]), 0);
   const min = g.reduce((a, t) => Math.min(a, t[6]), max);
@@ -1484,14 +1537,22 @@ function openCard(i, won = false, fromGrid = false) {
 
     ${mood && IDEAS[mood]?.[x[2]] ? `<div class="box-soft"><b class="hd">${MOODS[mood]}</b>${IDEAS[mood][x[2]]}</div>` : ''}
 
-    ${cmp ? `<div class="box-soft compare"><b class="hd">✈️ 同月份直飛 vs 轉機比較</b>
+    ${x[9] === '否' ? `<div class="box-soft" style="background:var(--rose);border:1.5px solid #e69aa8;color:var(--rose-ink)"><b class="hd" style="color:var(--rose-ink)">⚠️ 不含托運廉航裸票價提醒</b>此報價不含托運行李（若需加購 1 件來回托運通常需另加約 NT$2,000–3,500），請勿直接與含托運傳航混算最低價。</div>` : ''}
+
+    ${cmp ? `<div class="box-soft compare"><b class="hd">✈️ 同月份直飛 vs 轉機比較（同為含托運基準）</b>
       直飛最低：<b>${money(cmp.d[6])}</b>${cmp.d[10] ? `（約 ${cmp.d[10]} hr）` : ''}<br>
       轉機最低：<b>${money(cmp.s[6])}</b>${cmp.s[10] ? `（約 ${cmp.s[10]} hr）` : ''}<br>
       → 直飛${cmp.diff >= 0 ? `多 <b>${money(cmp.diff)}（+${cmp.pct}%）</b>` : `反而省 ${money(Math.abs(cmp.diff))}`}${cmp.hrsDiff > 0 ? `，省下約 <b>${cmp.hrsDiff} 小時</b>飛行時間` : ''}。
     </div>` : ''}
 
+    ${bCmp ? `<div class="box-soft" style="background:#fff5f7;border:1.5px solid #efb3bf;color:#6e1d2f"><b class="hd" style="color:#8b1e36">🧳 同月份「含托運傳航」vs「不含托運廉航」比較</b>
+      含托運傳航最低：<b>${money(bCmp.f[6])}</b>（${bCmp.f[7] === '0' ? '直飛' : '轉機'}${bCmp.f[10] ? `・約 ${bCmp.f[10]} hr` : ''}）<br>
+      不含托運廉航裸價：<b>${money(bCmp.l[6])}</b>（${bCmp.l[7] === '0' ? '直飛' : '轉機'}${bCmp.l[10] ? `・約 ${bCmp.l[10]} hr` : ''}）<br>
+      → 帳面價差 <b>${money(bCmp.diff)}（+${bCmp.pct}%）</b>；若廉航加購來回托運行李後，常與傳航接近甚至更貴。
+    </div>` : ''}
+
     ${bm.length ? `<div class="box-soft"><b class="hd">📅 推薦飛行區間（目前資料最低價月份 Top ${bm.length}）</b>
-      <div class="month-chips">${bm.map((b, idx) => `<span class="month-chip ${idx === 0 ? 'cheap' : ''}">${b.m} 月：${money(b.p)}${b.stops === '0' ? ' 直飛' : b.stops ? ' 轉機' : ''}</span>`).join('')}</div>
+      <div class="month-chips">${bm.map((b, idx) => `<span class="month-chip ${idx === 0 ? 'cheap' : ''}">${b.m} 月：${money(b.p)}${b.stops === '0' ? ' 直飛' : b.stops ? ' 轉機' : ''}${b.bag === '否' ? '・不含托運' : ''}</span>`).join('')}</div>
     </div>` : ''}
 
     <a class="cta-link" href="${googleFlightsUrl(x)}" target="_blank" rel="noopener noreferrer">前往 Google Flights 查即時票價／自由改天數 ↗</a>
