@@ -1,11 +1,11 @@
 {
-  "last_updated_taipei": "2026-12-24T12:28:07+08:00",
+  "last_updated_taipei": "2026-12-24T12:42:16+08:00",
   "observed_date": "2026-12-24",
-  "today_collected": 799,
-  "inserted": 799,
+  "today_collected": 798,
+  "inserted": 396,
   "updated_lower": 0,
-  "ignored": 0,
-  "total_history_rows": 799,
+  "ignored": 402,
+  "total_history_rows": 1195,
   "total_observed_days": 1,
   "destinations": [
     {
@@ -42,7 +42,7 @@
       "city": "吉隆坡",
       "slug": "kuala-lumpur",
       "status": "ok",
-      "count": 93
+      "count": 92
     },
     {
       "city": "洛杉磯",
