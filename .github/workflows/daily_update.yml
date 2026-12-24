@@ -1,0 +1,39 @@
+name: FlySmart 每日 09:00 星宇票價自動更新
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每天早上 09:00 = UTC 01:00
+    - cron: '0 1 * * *'
+  # 讓你也可以隨時在 GitHub Actions 頁面按「Run workflow」手動立即測試！
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-fares:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. 取得目前專案檔案
+        uses: actions/checkout@v4
+
+      - name: 2. 設定 Python 3.11（僅用內建標準庫，免裝套件）
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. 執行星宇 8 城增量抓取與 SQLite / CSV 更新
+        run: python scripts/update_starlux.py
+
+      - name: 4. 自動提交更新後的資料庫與 CSV 回 GitHub
+        run: |
+          git config user.name "FlySmart Daily Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/FlySmart.sqlite data/FlySmart_TPE.csv data/update_status.json
+          if git diff --cached --quiet; then
+            echo "今日資料無異動，略過 commit。"
+          else
+            DATE_TW=$(TZ='Asia/Taipei' date +'%Y-%m-%d %H:%M')
+            git commit -m "chore(data): 自動更新星宇每日公開票價 (${DATE_TW} TST)"
+            git push
+          fi
