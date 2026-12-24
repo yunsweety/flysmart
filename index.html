@@ -533,9 +533,10 @@
 
       <!-- Dataset switcher right in hero (100% real data only) -->
       <div class="src-bar" role="group" aria-label="真實資料切換">
-        <button type="button" id="src-dgroup" class="active" onclick="switchDataset('dgroup')">✈️ 2027 四組實測庫 (146筆·12國15城)</button>
-        <button type="button" id="src-trend" onclick="openTrendModal()">📊 四組外部趨勢 (A+B+C+D)</button>
-        <button type="button" id="src-csv" onclick="openDataModal()">⬆️ 匯入全組 CSV</button>
+        <button type="button" id="src-dgroup" class="active" onclick="switchDataset('dgroup')">✈️ 四組實測庫 (146筆·15城)</button>
+        <button type="button" id="src-starlux" onclick="switchDataset('starlux')">🌟 星宇每日追蹤庫 (8城自動更新)</button>
+        <button type="button" id="src-trend" onclick="openTrendModal()">📊 四組外部趨勢</button>
+        <button type="button" id="src-csv" onclick="openDataModal()">⬆️ 匯入 CSV</button>
       </div>
 
       <!-- Step 1: Pick mode -->
@@ -752,19 +753,16 @@
 
   <div class="data-actions">
     <button type="button" class="primary" onclick="switchDataset('dgroup');dataBox.close()">切回內建四組實測 (146筆)</button>
+    <button type="button" onclick="switchDataset('starlux');dataBox.close()">載入星宇每日追蹤庫</button>
     <button type="button" onclick="downloadTemplate('v11')">下載標準模板 (12欄)</button>
-    <button type="button" onclick="exportCurrentCSV()">匯出目前實測 CSV</button>
+    <button type="button" onclick="exportCurrentCSV()">匯出目前 CSV</button>
   </div>
 
   <div class="schema-note">
-    <b>v11 標準表頭（12 欄，欄位內請勿包含逗號）：</b><br>
-    <code>查詢日,國家,城市,去程,回程,航班票種,票價,轉機次數,航司類型,含托運,去程時數,資料來源</code><br><br>
-    • <code>轉機次數</code>：<code>0</code>（直飛）、<code>1</code>、<code>2</code>（留空則自動標示待確認）<br>
-    • <code>航司類型</code>：<code>傳航</code> / <code>廉航</code> / <code>混搭</code><br>
-    • <code>含托運</code>：<code>是</code> / <code>否</code> / <code>待確認</code><br>
-    • <code>去程時數</code>：數字小時，例如 <code>12.5</code>（可留空）<br>
-    • <code>日期</code>：<code>YYYY-MM-DD</code>；<code>票價</code>：每人來回含稅新台幣正整數<br>
-    • <b>五年折幅比較</b>需包含「出發年前 5 年度、同城市、同月份、同天數」觀察值；若暫缺，網站仍可正常使用「票價最低」模式。
+    <b>支援三種 CSV 格式自動辨識：</b><br>
+    1. <b>v11 標準表頭（12 欄）</b>：<code>查詢日,國家,城市,去程,回程,航班票種,票價,轉機次數,航司類型,含托運,去程時數,資料來源</code><br>
+    2. <b>星宇每日追蹤檔（<code>FlySmart_TPE.csv</code>）</b>：由 <code>scripts/update_starlux.py</code>（GitHub Actions 每日 09:00 自動更新）匯出，含提前購票天數、歷史均價／最低價、票價折扣率與波動率。<br>
+    3. <b>v10 舊版（7 欄）</b>：向下相容自動推斷。
   </div>
 
   <label class="fld" style="color:var(--ink)">選擇 CSV 檔案匯入：
@@ -805,7 +803,9 @@ const TEAM_CITY_META = {
   '雪梨':   ['AU', '雪梨',   '北美及大洋洲（D組）', -34.00, 151.00, 8, 29500, 17500, 9.2, 15.5],
   '舊金山': ['US', '舊金山', '北美及大洋洲（D組）', 38.00, -122.00, 8, 27500, 24500, 11.6, 15.3],
   '多倫多': ['CA', '多倫多', '北美及大洋洲（D組）', 43.00, -79.00,  8, 46500, 29500, 14.0, 20.5],
-  '奧克蘭': ['NZ', '奧克蘭', '北美及大洋洲（D組）', -37.00, 175.00, 8, 48000, 28500, 10.7, 16.5]
+  '奧克蘭': ['NZ', '奧克蘭', '北美及大洋洲（D組）', -37.00, 175.00, 8, 48000, 28500, 10.7, 16.5],
+  '峴港':   ['VN', '峴港',   '東南亞（B組）', 16.05, 108.20, 5, 9800,  7800,  2.8, 6.0],
+  '馬尼拉': ['PH', '馬尼拉', '東南亞（B組）', 14.58, 120.97, 5, 7600,  6200,  2.4, 5.5]
 };
 
 // Airport IATA lookup for Google Flights deep links
@@ -1137,22 +1137,30 @@ function populateDaysSelect() {
   const cur = splitCurrentAndHist(rows).current;
   const avail = [...new Set(cur.map(tripDays))].sort((a, b) => a - b);
   const opts = ['<option value="">不限（全部實測行程）</option>'];
-  if (avail.includes(5)) {
-    opts.push('<option value="5">短程小旅行（5 天基準：日韓／東南亞）</option>');
+  if (datasetType === 'starlux') {
+    opts.push('<option value="range:2-5">短程小旅行（2–5 天）</option>');
+    opts.push('<option value="range:6-9">中長程假期（6–9 天）</option>');
+    opts.push('<option value="range:10-31">深度長假（10 天以上）</option>');
+    for (const d of avail) {
+      if ([3, 4, 5, 6, 7, 8, 9, 10, 12, 14].includes(d)) opts.push(`<option value="${d}">精準 ${d} 天</option>`);
+    }
   } else {
-    opts.push('<option value="5" disabled>短程 5 天（待 A／B 組匯入後解鎖）</option>');
-  }
-  if (avail.includes(8)) {
-    opts.push('<option value="8">長程深度遊（8 天基準：歐洲／美加／澳紐）</option>');
-  }
-  for (const d of avail) {
-    if (d !== 5 && d !== 8) opts.push(`<option value="${d}">${d} 天行程（實測）</option>`);
+    if (avail.includes(5)) {
+      opts.push('<option value="5">短程小旅行（5 天基準：日韓／東南亞）</option>');
+    } else {
+      opts.push('<option value="5" disabled>短程 5 天（待 A／B 組匯入後解鎖）</option>');
+    }
+    if (avail.includes(8)) {
+      opts.push('<option value="8">長程深度遊（8 天基準：歐洲／美加／澳紐）</option>');
+    }
+    for (const d of avail) {
+      if (d !== 5 && d !== 8) opts.push(`<option value="${d}">${d} 天行程（實測）</option>`);
+    }
   }
   const prev = $('days').value;
   $('days').innerHTML = opts.join('');
-  if (avail.includes(+prev)) $('days').value = prev;
+  if ([...$('days').options].some(o => o.value === prev)) $('days').value = prev;
   else $('days').value = '';
-  // Sync 3-question quiz day options too
   $('qDays').innerHTML = opts.join('');
 }
 
@@ -1166,25 +1174,111 @@ function populateRegions() {
   populateDaysSelect();
 }
 
-// Switch dataset (real data only: built-in D-group 58 rows or imported team CSV)
-function switchDataset(type) {
+let starluxMetaInfo = null;
+
+function parseStarluxCsvText(rawText) {
+  const clean = rawText.replace(/^\uFEFF/, '').trim();
+  const lines = clean.split(/\r?\n/).filter(l => l.trim() !== '');
+  if (lines.length < 2) throw '星宇追蹤檔沒有資料列';
+  const hdr = parseCsvLine(lines[0]);
+  const idx = name => hdr.indexOf(name);
+  const iObs = idx('observed_date'), iCnt = idx('country'), iCity = idx('city');
+  const iDep = idx('dep_date'), iRet = idx('ret_date'), iPrice = idx('price_twd');
+  if (iObs < 0 || iCity < 0 || iDep < 0 || iRet < 0 || iPrice < 0) throw '非 FlySmart_TPE.csv 欄位格式';
+
+  const iSearch = idx('traveler_search_time'), iDest = idx('destination_iata');
+  const iLead = idx('lead_days'), iAir = idx('airline'), iUrl = idx('source_url');
+  const iHObs = idx('hist_obs_count'), iHDays = idx('hist_days_count');
+  const iHAvg = idx('hist_avg_price'), iHMin = idx('hist_min_price'), iHMax = idx('hist_max_price');
+  const iDisc = idx('discount_rate_pct'), iLatest = idx('is_latest_snapshot'), iVol = idx('volatility_cv_pct');
+
+  const out = [];
+  for (let i = 1; i < lines.length; i++) {
+    const t = parseCsvLine(lines[i]);
+    if (t.length < 12) continue;
+    const price = +t[iPrice];
+    if (!price || price < 1) continue;
+    const city = t[iCity];
+    const iata = iDest >= 0 ? t[iDest] : (IATA[city] || '');
+    const airline = (iAir >= 0 && t[iAir]) ? t[iAir] : '星宇航空 JX';
+    const meta = {
+      isStarlux: true,
+      searchTime: iSearch >= 0 ? t[iSearch] : '',
+      destIata: iata,
+      leadDays: iLead >= 0 ? +t[iLead] : Math.round((Date.parse(t[iDep]) - Date.parse(t[iObs])) / 86400000),
+      histObs: iHObs >= 0 ? +t[iHObs] : 1,
+      histDays: iHDays >= 0 ? +t[iHDays] : 1,
+      histAvg: iHAvg >= 0 ? +t[iHAvg] : price,
+      histMin: iHMin >= 0 ? +t[iHMin] : price,
+      histMax: iHMax >= 0 ? +t[iHMax] : price,
+      discPct: iDisc >= 0 ? +t[iDisc] : 0,
+      volCv: iVol >= 0 ? +t[iVol] : 0,
+      isLatest: iLatest >= 0 ? (+t[iLatest] === 1) : true,
+      sourceUrl: iUrl >= 0 ? t[iUrl] : ''
+    };
+    const estHrs = TEAM_CITY_META[city]?.[8] ? String(TEAM_CITY_META[city][8]) : '';
+    out.push([
+      t[iObs], t[iCnt], city, t[iDep], t[iRet],
+      `${airline} 公開來回起價(${iata})`,
+      price, '0', '傳航', '是', estHrs, '星宇官網每日自動排程', meta
+    ]);
+  }
+  return out;
+}
+
+// Switch dataset (built-in 146-row 4-group snapshot OR Starlux daily auto-updated SQLite->CSV)
+async function switchDataset(type) {
   if (type === 'dgroup') {
     datasetType = 'dgroup';
     rows = D_PRESET.map(r => [...r]);
+    mode = 0;
+    updateSrcButtons();
+    populateRegions();
+    loadRowsMeta();
+    resetFilters();
+    return;
   }
-  updateSrcButtons();
-  populateRegions();
-  loadRowsMeta();
-  resetFilters();
+  if (type === 'starlux') {
+    const btn = $('src-starlux');
+    if (btn) btn.textContent = '⏳ 載入星宇每日資料中…';
+    try {
+      const resp = await fetch('./data/FlySmart_TPE.csv?t=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const txt = await resp.text();
+      const parsed = parseStarluxCsvText(txt);
+      if (!parsed.length) throw new Error('資料為空');
+      try {
+        const mr = await fetch('./data/update_status.json?t=' + Date.now(), { cache: 'no-store' });
+        starluxMetaInfo = mr.ok ? await mr.json() : null;
+      } catch (_) { starluxMetaInfo = null; }
+      datasetType = 'starlux';
+      rows = parsed;
+      mode = 0;
+      if (btn) btn.textContent = `🌟 星宇每日追蹤庫 (${splitCurrentAndHist(rows).current.length}筆·8城)`;
+      updateSrcButtons();
+      populateRegions();
+      loadRowsMeta();
+      resetFilters();
+    } catch (err) {
+      if (btn) btn.textContent = '🌟 星宇每日追蹤庫 (8城自動更新)';
+      openDataModal();
+      $('msg').className = 'err';
+      $('msg').textContent = '本機直接開 HTML 時瀏覽器會阻擋自動讀取 data/FlySmart_TPE.csv（上傳 GitHub Pages 後即會自動載入！）；您也可以直接於下方選取 FlySmart_TPE.csv 手動匯入預覽。';
+    }
+  }
 }
 
 function updateSrcButtons() {
-  ['dgroup', 'csv'].forEach(k => {
+  ['dgroup', 'starlux', 'csv'].forEach(k => {
     const el = $('src-' + k);
     if (el) el.classList.toggle('active', datasetType === k);
   });
   const tag = $('tag');
-  if (datasetType === 'csv') {
+  if (datasetType === 'starlux') {
+    const days = rows[0]?.[12]?.histDays || starluxMetaInfo?.total_observed_days || 1;
+    tag.textContent = `星宇每日追蹤 · 已累積 ${days} 天（自動更新）`;
+    tag.className = 'hdr-badge real';
+  } else if (datasetType === 'csv') {
     tag.textContent = `自訂匯入 CSV (${splitCurrentAndHist(rows).current.length} 筆・非即時)`;
     tag.className = 'hdr-badge real';
   } else {
@@ -1215,8 +1309,13 @@ function openTrendModal() {
   $('trendBox').showModal();
 }
 
-// Split dataset into current-year quotes (allows multi-day team collection!) vs historical years
+// Split dataset into current quotes vs historical rows
 function splitCurrentAndHist(src) {
+  if (datasetType === 'starlux' || src.some(t => t[12]?.isStarlux)) {
+    const maxObs = src.reduce((m, t) => (t[0] > m ? t[0] : m), '');
+    const current = src.filter(t => t[12] ? t[12].isLatest : t[0] === maxObs);
+    return { mYear: +maxObs.slice(0, 4) || 2027, current, hist: src };
+  }
   const mYear = src.reduce((m, t) => Math.max(m, +t[3].slice(0, 4)), 0);
   const latestByTrip = new Map();
   const hist = [];
@@ -1285,11 +1384,17 @@ function regionOfCity(city) {
 }
 
 function renderTabs() {
-  const defs = [
-    ['票價最低', '省錢優先'],
-    ['直飛優先', '少轉機・不累首選'],
-    ['飛時最短', '省時間優先']
-  ];
+  const defs = datasetType === 'starlux'
+    ? [
+        ['票價最低', '省錢優先（Top 3）'],
+        ['折幅最大', '低於歷史均價 % 最多'],
+        ['最接近歷史低價', '最接近歷史最低點']
+      ]
+    : [
+        ['票價最低', '省錢優先'],
+        ['直飛優先', '少轉機・不累首選'],
+        ['飛時最短', '省時間優先']
+      ];
   $('tabs').innerHTML = defs.map(([label, sub], i) =>
     `<button type="button" class="${i === mode ? 'active' : ''}" onclick="setMode(${i})">${label}<small>${sub}</small></button>`
   ).join('');
@@ -1306,7 +1411,8 @@ function render() {
   const dVal = $('days').value;
 
   const invalid = !$('budget').validity.valid;
-  const reqDays = +dVal;
+  const reqDays = dVal && !dVal.startsWith('range:') ? +dVal : 0;
+  const dayRange = dVal && dVal.startsWith('range:') ? dVal.slice(6).split('-').map(Number) : null;
   const source = rows;
 
   const start = $('start').value;
@@ -1339,7 +1445,9 @@ function render() {
     if (mood && !Object.hasOwn(IDEAS[mood], x[2])) continue;
     if (!start || !end || x[3] < start || x[4] > end) continue;
     if (budget && x[6] > budget) continue;
-    if (reqDays && tripDays(x) !== reqDays) continue;
+    const stayD = tripDays(x);
+    if (reqDays && stayD !== reqDays) continue;
+    if (dayRange && (stayD < dayRange[0] || stayD > dayRange[1])) continue;
     if (stopsF === '0' && x[7] !== '0') continue;
     if (stopsF === '1' && x[7] !== '0' && x[7] !== '1') continue;
     if (fareF === 'bag' && x[9] !== '是') continue;
@@ -1354,7 +1462,14 @@ function render() {
     if (lack.length) missing5yCount++;
     const stopScore = x[7] === '0' ? 0 : x[7] === '1' ? 1 : x[7] === '2' ? 2 : 3;
     const hrScore = x[10] ? +x[10] : 99;
-    const metric = mode === 0 ? x[6] : mode === 1 ? stopScore * 1e6 + x[6] : hrScore * 1e6 + x[6];
+    let metric;
+    if (datasetType === 'starlux' && x[12]) {
+      const m = x[12];
+      const nearLowRatio = m.histMin > 0 ? (x[6] - m.histMin) / m.histMin : 99;
+      metric = mode === 0 ? x[6] : mode === 1 ? -m.discPct : nearLowRatio;
+    } else {
+      metric = mode === 0 ? x[6] : mode === 1 ? stopScore * 1e6 + x[6] : hrScore * 1e6 + x[6];
+    }
     matchedRows.push({ x, h, p: x[6], avg, low, lack, yrs, v: metric });
   }
 
@@ -1384,7 +1499,9 @@ function render() {
   const bagNoCnt = latestAll.filter(x => x[9] === '否').length;
   const bagPendCnt = latestAll.filter(x => x[9] !== '是' && x[9] !== '否').length;
   const missHrsCnt = latestAll.filter(x => !x[10]).length;
-  const scopeDesc = datasetType === 'csv'
+  const scopeDesc = datasetType === 'starlux'
+    ? `${originLabel()} 出發 · 星宇官網每日自動追蹤共 ${latestAll.length} 筆（8 城・2–31 天；已自動計算提前購票天數、歷史均價／最低價與折扣率，每日 09:00 自動更新）`
+    : datasetType === 'csv'
     ? `${originLabel()} 出發 · 匯入 CSV 共 ${latestAll.length} 筆（含托運 ${bagYesCnt}／不含托運 ${bagNoCnt}／待確認 ${bagPendCnt}；缺時數 ${missHrsCnt} 筆）`
     : `${originLabel()} 出發 · 四組 2027 實測快照共 ${latestAll.length} 筆（12 國 15 城；含托運 ${bagYesCnt}／不含托運 ${bagNoCnt}／待確認 ${bagPendCnt}；缺時數 ${missHrsCnt} 筆）`;
   $('scope').textContent = scopeDesc;
@@ -1417,7 +1534,9 @@ function render() {
   tray();
   renderGrid(bestByCountry);
 
-  $('note').innerHTML = `<b>資料摘要與限制揭露：</b>查詢快照區間 <b>2026-12-21 ～ ${latest}</b>（非即時可售票價，不含模擬公式）｜ 目前符合 <b>${bestByCountry.length} 國</b>（${matchedRows.length} 筆）｜ 全庫共 <b>${latestAll.length} 筆</b>（含托運 ${bagYesCnt}、不含托運 ${bagNoCnt}、托運待確認 ${bagPendCnt}、去程時數未記錄 ${missHrsCnt}）。<br>採「控制變數抽樣（短程 5 天／長程 8 天）」確保跨區公平比較；實際可售價格與託運細則請以 Google Flights 與航空公司官網結帳頁為準。`;
+  $('note').innerHTML = datasetType === 'starlux'
+    ? `<b>星宇每日自動追蹤資料庫（SQLite → CSV）：</b>最新抓取日 <b>${latest}</b>（台灣時間每日 09:00 由 GitHub Actions 自動增量更新，累積歷史 <b>${rows.length} 筆</b>／目前最新快照 <b>${latestAll.length} 筆</b>／8 城）｜ 目前符合 <b>${bestByCountry.length} 國</b>（${matchedRows.length} 筆）。<br>所有票價皆為星宇航空官網公開參考來回起價（經濟艙 TWD），已自動計算提前購票天數、歷史均價／最低價、票價折扣率與波動率；實際可售座位與票價請以星宇航空官網結帳頁為準。`
+    : `<b>資料摘要與限制揭露：</b>查詢快照區間 <b>2026-12-21 ～ ${latest}</b>（非即時可售票價，不含模擬公式）｜ 目前符合 <b>${bestByCountry.length} 國</b>（${matchedRows.length} 筆）｜ 全庫共 <b>${latestAll.length} 筆</b>（含托運 ${bagYesCnt}、不含托運 ${bagNoCnt}、托運待確認 ${bagPendCnt}、去程時數未記錄 ${missHrsCnt}）。<br>採「控制變數抽樣（短程 5 天／長程 8 天）」確保跨區公平比較；實際可售價格與託運細則請以 Google Flights 與航空公司官網結帳頁為準。`;
 }
 
 // Badge helpers
@@ -1455,18 +1574,18 @@ function renderGrid(all) {
   $('grid').innerHTML = top.map((item, i) => {
     const { x, avg, p, lack } = item;
     const stay = tripDays(x);
-    const disc = !lack.length && avg ? Math.round((1 - p / avg) * 100) : null;
-    const discBadge = !lack.length
-      ? (disc > 0 ? `<span class="badge deal">較5年均價省 ${disc}%</span>` : `<span class="badge">5年資料完整</span>`)
-      : `<span class="badge deal">2027 實測</span>`;
+    const sx = x[12]?.isStarlux ? x[12] : null;
+    const sxBadge = sx
+      ? `<span class="badge">提前 ${sx.leadDays} 天</span>${sx.discPct > 0 ? `<span class="badge deal">低於均價 ${sx.discPct}%</span>` : sx.discPct < 0 ? `<span class="badge warn">高於均價 ${Math.abs(sx.discPct)}%</span>` : '<span class="badge">符合均價</span>'}`
+      : `${x[10] ? '' : '<span class="badge missing">去程時數未記錄</span>'}`;
     return `<article class="card" onclick="openCard(${i},false,true)">
       ${art(i % 3)}
       <b class="rank">#${i + 1} ${x[1]}</b>
       <div class="pad">
-        <div class="badges">${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9], x[8])}<span class="badge">${stay} 天</span>${x[10] ? '' : '<span class="badge missing">去程時數未記錄</span>'}</div>
+        <div class="badges">${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9], x[8])}<span class="badge">${stay} 天</span>${sxBadge}</div>
         <h3>${x[2]}</h3>
         <div class="price">${money(p)}</div>
-        <div class="meta">${x[3]} → ${x[4]}${x[10] ? ` ｜ 去程約 ${x[10]} 小時` : ' ｜ 去程時數未記錄'}</div>
+        <div class="meta">${x[3]} → ${x[4]}${sx ? ` ｜ 歷史均價 ${money(sx.histAvg)}・低點 ${money(sx.histMin)}` : (x[10] ? ` ｜ 去程約 ${x[10]} 小時` : ' ｜ 去程時數未記錄')}</div>
         <div class="meta">${x[5]}</div>
       </div>
     </article>`;
@@ -1566,10 +1685,26 @@ function openCard(i, won = false, fromGrid = false) {
     <div class="badges" style="margin:6px 0 8px">
       ${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9], x[8])}
       <span class="badge">${stay} 天${stay <= 5 ? '（短程）' : stay >= 8 ? '（長程）' : ''}</span>
-      ${x[10] ? `<span class="badge">去程約 ${x[10]} 小時</span>` : `<span class="badge missing">去程時數未記錄</span>`}
+      ${x[12]?.isStarlux ? `<span class="badge">提前購票 ${x[12].leadDays} 天</span>` : (x[10] ? `<span class="badge">去程約 ${x[10]} 小時</span>` : `<span class="badge missing">去程時數未記錄</span>`)}
     </div>
     <div style="font-size:13.5px;color:var(--muted)">${x[3]} → ${x[4]} ｜ ${x[5]}</div>
     <div class="price" style="font-size:30px;margin:8px 0 4px">${money(p)} <small style="font-size:13px;color:var(--muted);font-weight:600">每人來回（${x[0]} 快照）</small></div>
+
+    ${x[12]?.isStarlux ? (() => {
+      const m = x[12];
+      const discColor = m.discPct > 0 ? '#0c634d' : m.discPct < 0 ? '#9c2038' : '#3b3552';
+      const discText = m.discPct > 0 ? `比歷史均價便宜 <b>${m.discPct}%</b> 🎉` : m.discPct < 0 ? `高於歷史均價 <b>${Math.abs(m.discPct)}%</b>` : '與歷史均價持平';
+      const nearLow = p <= m.histMin ? '🔥 已達目前追蹤區間最低價！' : `距歷史最低價差 ${money(p - m.histMin)}`;
+      return `<div class="box-soft" style="background:#eef9f4;border:1.5px solid #8bd4b8;color:#124c3c">
+        <b class="hd" style="color:#0c634d">🌟 星宇每日追蹤分析（同航線・同月份・相近天數區間）</b>
+        <div class="tbl-wrap"><table style="margin:4px 0 6px">
+          <thead><tr><th>提前購票</th><th>歷史均價</th><th>歷史最低價</th><th>折扣率</th><th>波動率 (CV)</th></tr></thead>
+          <tbody><tr><td><b>${m.leadDays} 天</b></td><td>${money(m.histAvg)}</td><td><b>${money(m.histMin)}</b></td><td style="color:${discColor};font-weight:800">${m.discPct > 0 ? '+' : ''}${m.discPct}%</td><td>${m.volCv}%</td></tr></tbody>
+        </table></div>
+        <div>• 判讀：${discText} ｜ ${nearLow}</div>
+        <div style="font-size:11.5px;color:#2e6b59;margin-top:4px">• 追蹤累積狀態：已累積 <b>${m.histDays} 天</b>（本區間 <b>${m.histObs} 筆</b>觀測）；每日 09:00 自動累加，天數越多歷史基準越準確。</div>
+      </div>`;
+    })() : ''}
 
     ${mood && IDEAS[mood]?.[x[2]] ? `<div class="box-soft"><b class="hd">${MOODS[mood]}</b>${IDEAS[mood][x[2]]}</div>` : ''}
 
@@ -1603,6 +1738,7 @@ function openCard(i, won = false, fromGrid = false) {
       <div class="month-chips">${bm.map((b, idx) => `<span class="month-chip ${idx === 0 ? 'cheap' : ''}">${b.m} 月：${money(b.p)}${b.stops === '0' ? ' 直飛' : b.stops ? ' 轉機' : ''}${b.bag === '否' ? '・不含托運' : ''}</span>`).join('')}</div>
     </div>` : ''}
 
+    ${x[12]?.sourceUrl ? `<a class="cta-link" style="background:#0c634d;margin-bottom:8px" href="${x[12].sourceUrl}" target="_blank" rel="noopener noreferrer">前往星宇航空官網查看即時班次 ↗</a>` : ''}
     <a class="cta-link" href="${googleFlightsUrl(x)}" target="_blank" rel="noopener noreferrer">前往 Google Flights 查即時票價／自由改天數 ↗</a>
 
     ${!lack.length ? `
@@ -1831,12 +1967,31 @@ $('file').onchange = async e => {
     const raw = (await f.text()).replace(/^\uFEFF/, '').trim();
     if (!raw) throw '檔案是空的';
     const allLines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
-    const first = parseCsvLine(allLines[0]).join(',');
+    const firstCols = parseCsvLine(allLines[0]);
+    const first = firstCols.join(',');
     const lines = allLines.slice(1);
+    if (firstCols.includes('observed_date') && firstCols.includes('price_twd')) {
+      const parsedSx = parseStarluxCsvText(raw);
+      if (!parsedSx.length) throw '星宇追蹤檔沒有有效票價列';
+      datasetType = 'starlux';
+      rows = parsedSx;
+      mode = 0;
+      const btn = $('src-starlux');
+      if (btn) btn.textContent = `🌟 星宇每日追蹤庫 (${splitCurrentAndHist(rows).current.length}筆·8城)`;
+      updateSrcButtons();
+      populateRegions();
+      loadRowsMeta();
+      resetFilters();
+      msg.className = 'ok';
+      msg.textContent = `星宇追蹤檔匯入成功！共 ${parsedSx.length} 筆（含歷史均價與折扣率）`;
+      setTimeout(() => $('dataBox').close(), 450);
+      e.target.value = '';
+      return;
+    }
     let isV11 = false;
     if (first === HEAD_V11) isV11 = true;
     else if (first === HEAD_V10) isV11 = false;
-    else throw '表頭不符，請使用 v11（12欄）或 v10（7欄）標準表頭';
+    else throw '表頭不符，請使用 v11（12欄）、v10（7欄）或星宇每日追蹤檔 FlySmart_TPE.csv';
     if (!lines.length) throw '表頭下方沒有資料列';
 
     const seen = new Set();
