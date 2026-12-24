@@ -476,8 +476,17 @@
     margin: 10px 0 8px;
   }
   .cta-link:hover { background: #624fc0; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
-  th, td { padding: 8px 4px; border-bottom: 1px solid #eee7fb; text-align: left; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl-wrap table { min-width: 470px; }
+  .cmp-bars { display: grid; gap: 5px; margin: 7px 0; }
+  .cmp-bar-row { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 7px; font-size: 12px; }
+  .bar-track { height: 10px; background: rgba(51,37,83,.12); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; background: var(--purple); }
+  .bar-fill.alt { background: #159472; }
+  .bar-fill.rose { background: #c83e5b; }
+  .badge.missing { background: #eceaf3; color: #5b5276; }
+  th, td { padding: 7px 5px; border-bottom: 1px solid #eee7fb; text-align: left; white-space: nowrap; }
   td:last-child, th:last-child { text-align: right; }
   .data-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
   .data-actions button.primary { background: var(--gold); }
@@ -507,10 +516,10 @@
 <header>
   <div class="brand">
     <strong>✈ FlySmart</strong>
-    <span>100% 真實數據版</span>
+    <span>2027 實測快照版</span>
   </div>
   <nav class="hdr-nav">
-    <span id="tag" class="hdr-badge real">Google Flights 實測 · 零模擬假價</span>
+    <span id="tag" class="hdr-badge real">實測快照 · 無模擬公式（非即時）</span>
     <button type="button" class="btn-sm" onclick="openTrendModal()">📊 四組外部趨勢 (A+B+C+D)</button>
     <button type="button" class="btn-sm" onclick="openDataModal()">📂 匯入全組 CSV</button>
   </nav>
@@ -691,8 +700,8 @@
 <!-- Official & External Trend Modal (Group B KAYAK/Luluplore + Group D US/CA/AU 5-Year Gov Data) -->
 <dialog id="trendBox">
   <button type="button" class="close-btn" onclick="trendBox.close()">關閉</button>
-  <h2>📊 四組（A＋B＋C＋D）外部歷史趨勢佐證（零模擬假價）</h2>
-  <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">完整整合 <b>A 東北亞（Flycheap Club 趨勢）</b>、<b>B 東南亞（KAYAK／Luluplore）</b>、<b>C 歐洲（Kaggle 30萬筆／Hugging Face）</b>與 <b>D 美加澳（2021–2026 政府官方月統計）</b>，用來交叉驗證四區淡旺季與合理票價區間。</p>
+  <h2>📊 四組（A＋B＋C＋D）外部歷史趨勢佐證（雙軌分析）</h2>
+  <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">整合外部歷史趨勢（A 東北亞 Flycheap Club、B 東南亞 KAYAK／Luluplore、C 歐洲 Kaggle／HF、D 美加澳政府月報），作為 2027 實測快照之淡旺季背景佐證，<b>不與單張台幣機票直接混算</b>。</p>
 
   <div class="box-soft" style="margin-bottom:10px;background:#fff5f2;border:1.5px solid #f2b4a2">
     <b class="hd" style="color:#8f2b14">🌸 東北亞（A 組・Flycheap Club 類歷史趨勢與廉航換季規律）</b>
@@ -704,14 +713,14 @@
 
   <div class="box-soft" style="margin-bottom:10px;background:#eef9f4;border:1.5px solid #8bd4b8">
     <b class="hd" style="color:#0c634d">🌴 東南亞（B 組・KAYAK 台灣站歷史價格區間趨勢＋Luluplore）</b>
-    <table style="margin-top:4px">
-      <thead><tr><th>航線</th><th>最省 / 最貴月</th><th>一般來回區間</th><th>建議提前預訂</th></tr></thead>
+    <div class="tbl-wrap"><table style="margin-top:4px">
+      <thead><tr><th>航線</th><th>最省 / 最貴月</th><th>一般來回區間 (TWD)</th><th>建議提前預訂</th></tr></thead>
       <tbody>
         <tr><td><b>曼谷 BKK</b></td><td>5 月省 (NT$8,138) / 2 月貴 (NT$13,629)</td><td>NT$7,856–11,251</td><td>前 3–5 週 (省 15–17%)</td></tr>
         <tr><td><b>新加坡 SIN</b></td><td>4 月省 / 2・12 月貴</td><td>NT$9,289–13,673</td><td>前 14 週 (省 15%)</td></tr>
         <tr><td><b>吉隆坡 KUL</b></td><td>4 月省 / 2・12 月貴</td><td>NT$9,300–14,600</td><td>前 26 週 (省 32–35%)</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div style="font-size:12px;color:#1d5444;margin-top:6px">• <b>Luluplore 機票價格雷達</b>（2025/05–2026/12 共 493 筆）：台北↔曼谷傳航中位數 NT$10,455，與 B 組實測高度吻合。</div>
   </div>
 
@@ -721,24 +730,25 @@
     • <b>Hugging Face（Expedia 資料）</b>：結合提前天數與剩餘機位數（<code>seatsRemaining</code>），驗證長程獨飛航線越晚買溢價越高（歐洲三城 2027 實測：倫敦淡季直飛只多 +5.7% 省 19 hr，巴黎春節直飛則貴 +61.9%）。
   </div>
 
-  <div class="box-soft" style="margin-bottom:10px">
-    <b class="hd">🌎 北美及大洋洲（D 組・美加澳近 5 年政府官方月統計）</b>
-    • <b>美國（FRED 機票 CPI，70 個月）</b>：5 月指數最高（292.4）、12–1 月偏低；2026 年站上近五年高檔。<br>
-    • <b>加拿大（StatCan 民航月報，69 個月）</b>：7–8 月暑假最旺（8 月載客率 <b>88.8%</b>），12 月平均每客營收最高（<b>CAD 387.5</b>），11 月與 2 月最淡。<br>
-    • <b>澳洲（BITRE 台北↔雪梨直達航線，90 個月）</b>：1 月（<b>15,464 人</b>）與 12 月（13,500 人）最旺，<b>5 月最淡（9,323 人，少約 40%）</b>。
+  <div class="box-soft" style="margin-bottom:8px">
+    <b class="hd">🌎 北美及大洋洲（D 組・美加澳政府月統計：2023–2026 疫後常態月均）</b>
+    • <b>美國（FRED 機票 CPI，2021/01–2026/11，70 個月，缺 2025/10）</b>：基期 1982–84=100；5 月指數最高（292.4）。<br>
+    • <b>加拿大（StatCan 民航月報，2021/01–2026/09，69 個月）</b>：8 月載客率最高（<b>88.8%</b>）、12 月平均每客營收最高（<b>CAD 387.5</b>）。<br>
+    • <b>澳洲（BITRE 台北↔雪梨直達航線，2019/01–2026/06，90 個月）</b>：1 月最旺（<b>15,464 人</b>）、<b>5 月最淡（9,323 人，少約 40%）</b>。
+    <div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#fff8e6;color:#7a4b00;font-size:12px">⚠️ <b>口徑提醒</b>：下表四欄單位與截止月份皆不同（指數／百分比／加幣／雙向人次），<b>僅供各國自身月份淡旺季對照，不可跨欄比大小或換算成台幣票價</b>。</div>
   </div>
-  <table>
-    <thead><tr><th>月份</th><th>美 CPI (未季調)</th><th>加載客率</th><th>加每客營收</th><th>台北↔雪梨人次</th></tr></thead>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>月份</th><th>美 CPI<br><small>(1982-84=100)</small></th><th>加載客率<br><small>(%)</small></th><th>加每客營收<br><small>(CAD/人)</small></th><th>台雪雙向<br><small>(總人次)</small></th></tr></thead>
     <tbody id="trendRows"></tbody>
-  </table>
-  <p style="font-size:11.5px;color:var(--muted);margin-top:10px">資料來源：KAYAK (tw.kayak.com)｜Luluplore｜US FRED (CUUR0000SETG01)｜Statistics Canada (Table 23-10-0079-01)｜Australia BITRE City Pairs (Sydney–Taipei)。</p>
+  </table></div>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:10px">資料期間與來源（月均計算區間 2023–2026）：US FRED CUUR0000SETG01（至 2026/11，缺 2025/10）｜StatCan Table 23-10-0079-01（至 2026/09）｜Australia BITRE City Pairs Sydney–Taipei（至 2026/06）｜KAYAK（曼谷 2026/12/23）｜Luluplore（2025/05–2026/12）。</p>
 </dialog>
 
 <!-- Data Import / Export Dialog -->
 <dialog id="dataBox">
   <button type="button" class="close-btn" onclick="dataBox.close()">關閉</button>
-  <h2>真實票價資料管理與匯入</h2>
-  <p style="font-size:13.5px;margin:4px 0 10px">本網站<b>不含任何模擬假票價</b>。預設載入 A＋B＋C＋D 四組 2027 合併實測（12 國 15 城 146 筆不重複資料：東北亞 30 ＋ 東南亞 28 ＋ 歐洲 30 ＋ 美加澳紐 58）；亦可隨時匯入更新後的自訂 CSV 檢視。</p>
+  <h2>實測票價資料管理與匯入</h2>
+  <p style="font-size:13.5px;margin:4px 0 10px">本網站<b>不使用亂數模擬公式</b>，預設載入 A＋B＋C＋D 四組於 <b>2026/12/21–12/24</b> 查詢之 2027 實測快照（12 國 15 城 146 筆不重複資料，非即時聯網價）；亦可匯入更新後的 12 欄或舊 7 欄 CSV。</p>
 
   <div class="data-actions">
     <button type="button" class="primary" onclick="switchDataset('dgroup');dataBox.close()">切回內建四組實測 (146筆)</button>
@@ -1093,7 +1103,7 @@ const IDEAS = [
 });
 
 // State
-let datasetType = 'team12'; // 'team12' | 'dgroup' | 'global' | 'csv'
+let datasetType = 'dgroup'; // built-in real dataset or imported CSV
 let rows = [];
 let latest = '';
 let maxDepYear = 0;
@@ -1156,78 +1166,6 @@ function populateRegions() {
   populateDaysSelect();
 }
 
-// Seasonal multiplier for realistic team-12 simulation
-function seasonalFactor(city, month) {
-  const south = city === '雪梨';
-  if (month === 2) return 1.24; // 春節
-  if (month === 7 || month === 8) return south ? 0.80 : 1.32; // 北半球暑假 / 南半球冬淡季
-  if (month === 3 || month === 5) return 0.94;
-  if (month === 10) return south ? 0.98 : 1.06;
-  return 1.0;
-}
-
-// Build Team 12-city demo dataset (5 representative months × 6 years × 2 options: direct FSC & stopover)
-function makeTeam12Demo() {
-  const [oCode, , , oLat, oLon] = currentOrigin();
-  const rad = Math.PI / 180;
-  const distFactor = (lat, lon) => {
-    if (oCode === 'TW') return 1;
-    const km = 12742 * Math.asin(Math.min(1, Math.hypot(Math.sin((lat - oLat) * rad / 2), Math.sqrt(Math.cos(lat * rad) * Math.cos(oLat * rad)) * Math.sin((lon - oLon) * rad / 2))));
-    return Math.max(0.45, Math.min(2.1, km / 5500));
-  };
-  const repDates = ['02-04', '03-10', '05-12', '07-14', '10-13'];
-  const out = [];
-  Object.entries(TEAM_CITY_META).forEach(([city, meta], ci) => {
-    const [cCode, , , lat, lon, stay, baseDir, baseStop, hDir, hStop] = meta;
-    if (cCode === oCode) return;
-    const a = countryName(cCode);
-    const scale = distFactor(lat, lon);
-    repDates.forEach((md, mi) => {
-      const m = +md.slice(0, 2);
-      const sf = seasonalFactor(city, m);
-      for (let k = 0; k <= 5; k++) {
-        const dep = `${2027 - k}-${md}`;
-        const ret = addDays(dep, stay - 1);
-        const q = k ? addDays(dep, -40 - mi * 5) : '2026-12-21';
-        const wave = k ? (1.06 + 0.14 * Math.sin(k * 1.9 + ci + mi)) : 1.0;
-        const pDir = Math.round(baseDir * scale * sf * wave / 10) * 10;
-        const pStop = Math.round(baseStop * scale * sf * wave / 10) * 10;
-        // Option 1: Direct FSC w/ 1 checked bag
-        out.push([q, a, city, dep, ret, `示範直飛 ${201 + ci} 經濟艙`, pDir, "0", "傳航", "是", String(hDir), "團隊示範模擬"]);
-        // Option 2: 1-stop (Sydney uses LCC w/ bag status demo)
-        const isLcc = (city === '雪梨' || city === '大阪' || city === '曼谷' || city === '吉隆坡');
-        out.push([q, a, city, dep, ret, `示範轉機 ${501 + ci} 經濟艙`, pStop, "1", isLcc ? "廉航" : "傳航", isLcc ? "待確認" : "是", String(hStop), "團隊示範模擬"]);
-      }
-    });
-  });
-  return out;
-}
-
-// Original global demo (170+ cities, simplified for speed)
-function makeGlobalDemo(customDays) {
-  const [oCode, , , oLat, oLon] = currentOrigin();
-  const rad = Math.PI / 180;
-  const out = [];
-  CITIES.forEach(([c, b, r, x, y], i) => {
-    if (c === oCode) return;
-    const a = countryName(c);
-    const km = 12742 * Math.asin(Math.min(1, Math.hypot(Math.sin((x - oLat) * rad / 2), Math.sqrt(Math.cos(x * rad) * Math.cos(oLat * rad)) * Math.sin((y - oLon) * rad / 2))));
-    const base = 2100 + km * (1.45 + (i % 7) * 0.055);
-    const stay = customDays || (km > 5000 ? 8 : 5);
-    const repDates = ['02-04', '03-10', '05-12', '07-14', '10-13', '12-09'];
-    repDates.forEach((md, j) => {
-      for (let k = 0; k <= 5; k++) {
-        const dep = `${2027 - k}-${md}`;
-        const q = k ? addDays(dep, -35 - j * 7) : '2026-12-21';
-        const price = Math.round(base * (1 + 0.04 * (j % 5) + (k ? 0.08 + 0.05 * (i % 5) + 0.18 * Math.sin(k * 2 + i + j) : 0)) / 10) * 10;
-        const stops = km > 4500 && j % 2 === 1 ? "1" : "0";
-        out.push([q, a, b, dep, addDays(dep, stay - 1), `示範 ${101 + i}`, price, stops, "傳航", "是", String(Math.round((km / 780 + 1.2 + (stops === "1" ? 3.5 : 0)) * 10) / 10), "全球模擬"]);
-      }
-    });
-  });
-  return out;
-}
-
 // Switch dataset (real data only: built-in D-group 58 rows or imported team CSV)
 function switchDataset(type) {
   if (type === 'dgroup') {
@@ -1247,10 +1185,10 @@ function updateSrcButtons() {
   });
   const tag = $('tag');
   if (datasetType === 'csv') {
-    tag.textContent = `自訂匯入真實 CSV (${splitCurrentAndHist(rows).current.length} 筆)`;
+    tag.textContent = `自訂匯入 CSV (${splitCurrentAndHist(rows).current.length} 筆・非即時)`;
     tag.className = 'hdr-badge real';
   } else {
-    tag.textContent = 'Google Flights 實測 · 零模擬假價';
+    tag.textContent = '實測快照 · 無模擬公式（非即時）';
     tag.className = 'hdr-badge real';
   }
 }
@@ -1444,9 +1382,11 @@ function render() {
 
   const bagYesCnt = latestAll.filter(x => x[9] === '是').length;
   const bagNoCnt = latestAll.filter(x => x[9] === '否').length;
+  const bagPendCnt = latestAll.filter(x => x[9] !== '是' && x[9] !== '否').length;
+  const missHrsCnt = latestAll.filter(x => !x[10]).length;
   const scopeDesc = datasetType === 'csv'
-    ? `${originLabel()} 出發 · 已匯入外部真實 CSV 共 ${latestAll.length} 筆（含托運 ${bagYesCnt} 筆／不含托運 ${bagNoCnt} 筆）`
-    : `${originLabel()} 出發 · A+B+C+D 四組 2027 全區實測共 ${latestAll.length} 筆（12 國 15 城：日韓東南亞 5 天＋歐美加澳紐 8 天；含托運 ${bagYesCnt} 筆／不含托運 ${bagNoCnt} 筆）`;
+    ? `${originLabel()} 出發 · 匯入 CSV 共 ${latestAll.length} 筆（含托運 ${bagYesCnt}／不含托運 ${bagNoCnt}／待確認 ${bagPendCnt}；缺時數 ${missHrsCnt} 筆）`
+    : `${originLabel()} 出發 · 四組 2027 實測快照共 ${latestAll.length} 筆（12 國 15 城；含托運 ${bagYesCnt}／不含托運 ${bagNoCnt}／待確認 ${bagPendCnt}；缺時數 ${missHrsCnt} 筆）`;
   $('scope').textContent = scopeDesc;
 
   // Spin & smart hints
@@ -1470,13 +1410,14 @@ function render() {
     $('hint').innerHTML = `<span>${reason}。</span><button type="button" class="fix-btn" onclick="resetFilters()">一鍵放寬條件</button>`;
   } else {
     const modeWord = $('trueRandom').checked && bestByCountry.length > 3 ? '隨機抽出' : '依排行取';
-    $('hint').innerHTML = `<span>符合 <b>${bestByCountry.length} 國</b>（共 ${matchedRows.length} 筆航班）· 本輪將${modeWord} <b>${shown.length} 顆</b>不同國家扭蛋</span>`;
+    const hrNote = mode === 2 && missHrsCnt > 0 ? '（未記錄時數列排於後方）' : '';
+    $('hint').innerHTML = `<span>符合 <b>${bestByCountry.length} 國</b>（共 ${matchedRows.length} 筆航班）· 本輪將${modeWord} <b>${shown.length} 顆</b>不同國家扭蛋${hrNote}</span>`;
   }
 
   tray();
   renderGrid(bestByCountry);
 
-  $('note').innerHTML = `<b>真實資料摘要：</b>最新實測查詢日 <b>${latest}</b> ｜ 符合 <b>${bestByCountry.length} 國</b>（共 <b>${matchedRows.length} 筆</b>實測航班）｜ <b>100% 零模擬假價</b>。<br>採「控制變數抽樣（短程 5 天／長程 8 天）」確保跨區公平比較；點開任一卡片可看「同月直飛 vs 轉機價差」「最低價月份 Top 4」「政府近 5 年官方趨勢」並一鍵前往 Google Flights 查即時票價。`;
+  $('note').innerHTML = `<b>資料摘要與限制揭露：</b>查詢快照區間 <b>2026-12-21 ～ ${latest}</b>（非即時可售票價，不含模擬公式）｜ 目前符合 <b>${bestByCountry.length} 國</b>（${matchedRows.length} 筆）｜ 全庫共 <b>${latestAll.length} 筆</b>（含托運 ${bagYesCnt}、不含托運 ${bagNoCnt}、托運待確認 ${bagPendCnt}、去程時數未記錄 ${missHrsCnt}）。<br>採「控制變數抽樣（短程 5 天／長程 8 天）」確保跨區公平比較；實際可售價格與託運細則請以 Google Flights 與航空公司官網結帳頁為準。`;
 }
 
 // Badge helpers
@@ -1486,9 +1427,11 @@ function stopBadge(s) {
   if (s === '2') return `<span class="badge stop2">轉機 2 次</span>`;
   return `<span class="badge">轉機待補</span>`;
 }
-function bagBadge(b) {
+function bagBadge(b, airlineType = '') {
   if (b === '是') return `<span class="badge deal">🧳 含 1 件托運</span>`;
-  if (b === '否') return `<span class="badge nobag">⚠️ 不含托運（廉航裸價）</span>`;
+  if (b === '否') return airlineType === '傳航'
+    ? `<span class="badge nobag">⚠️ 不含托運（基本經濟艙）</span>`
+    : `<span class="badge nobag">⚠️ 不含托運（廉航裸價）</span>`;
   return `<span class="badge warn">托運待確認</span>`;
 }
 function airlineBadge(a) {
@@ -1520,10 +1463,10 @@ function renderGrid(all) {
       ${art(i % 3)}
       <b class="rank">#${i + 1} ${x[1]}</b>
       <div class="pad">
-        <div class="badges">${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9])}<span class="badge">${stay} 天</span>${discBadge}</div>
+        <div class="badges">${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9], x[8])}<span class="badge">${stay} 天</span>${x[10] ? '' : '<span class="badge missing">去程時數未記錄</span>'}</div>
         <h3>${x[2]}</h3>
         <div class="price">${money(p)}</div>
-        <div class="meta">${x[3]} → ${x[4]}${x[10] ? ` ｜ 去程約 ${x[10]} 小時` : ''}</div>
+        <div class="meta">${x[3]} → ${x[4]}${x[10] ? ` ｜ 去程約 ${x[10]} 小時` : ' ｜ 去程時數未記錄'}</div>
         <div class="meta">${x[5]}</div>
       </div>
     </article>`;
@@ -1621,28 +1564,40 @@ function openCard(i, won = false, fromGrid = false) {
     <small style="color:var(--muted)">${originLabel()} 出發 · ${x[11] || ''}</small>
     <h2>${x[1]} · ${x[2]}</h2>
     <div class="badges" style="margin:6px 0 8px">
-      ${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9])}
+      ${stopBadge(x[7])}${airlineBadge(x[8])}${bagBadge(x[9], x[8])}
       <span class="badge">${stay} 天${stay <= 5 ? '（短程）' : stay >= 8 ? '（長程）' : ''}</span>
-      ${x[10] ? `<span class="badge">去程約 ${x[10]} 小時</span>` : ''}
+      ${x[10] ? `<span class="badge">去程約 ${x[10]} 小時</span>` : `<span class="badge missing">去程時數未記錄</span>`}
     </div>
     <div style="font-size:13.5px;color:var(--muted)">${x[3]} → ${x[4]} ｜ ${x[5]}</div>
-    <div class="price" style="font-size:30px;margin:8px 0 4px">${money(p)} <small style="font-size:13px;color:var(--muted);font-weight:600">每人來回</small></div>
+    <div class="price" style="font-size:30px;margin:8px 0 4px">${money(p)} <small style="font-size:13px;color:var(--muted);font-weight:600">每人來回（${x[0]} 快照）</small></div>
 
     ${mood && IDEAS[mood]?.[x[2]] ? `<div class="box-soft"><b class="hd">${MOODS[mood]}</b>${IDEAS[mood][x[2]]}</div>` : ''}
 
-    ${x[9] === '否' ? `<div class="box-soft" style="background:var(--rose);border:1.5px solid #e69aa8;color:var(--rose-ink)"><b class="hd" style="color:var(--rose-ink)">⚠️ 不含托運廉航裸票價提醒</b>此報價不含托運行李（若需加購 1 件來回托運通常需另加約 NT$2,000–3,500），請勿直接與含托運傳航混算最低價。</div>` : ''}
+    ${x[9] === '否' ? `<div class="box-soft" style="background:var(--rose);border:1.5px solid #e69aa8;color:var(--rose-ink)"><b class="hd" style="color:var(--rose-ink)">⚠️ ${x[8] === '傳航' ? '傳統航空基本經濟艙（不含托運）提醒' : '不含托運廉航裸票價提醒'}</b>此報價不含託運行李（若需加購 1 件來回托運通常需另計費用），請勿直接與含托運標準票種混算最低價。</div>` : ''}
 
-    ${cmp ? `<div class="box-soft compare"><b class="hd">✈️ 同月份直飛 vs 轉機比較（同為含托運基準）</b>
-      直飛最低：<b>${money(cmp.d[6])}</b>${cmp.d[10] ? `（約 ${cmp.d[10]} hr）` : ''}<br>
-      轉機最低：<b>${money(cmp.s[6])}</b>${cmp.s[10] ? `（約 ${cmp.s[10]} hr）` : ''}<br>
-      → 直飛${cmp.diff >= 0 ? `多 <b>${money(cmp.diff)}（+${cmp.pct}%）</b>` : `反而省 ${money(Math.abs(cmp.diff))}`}${cmp.hrsDiff > 0 ? `，省下約 <b>${cmp.hrsDiff} 小時</b>飛行時間` : ''}。
-    </div>` : ''}
+    ${cmp ? (() => {
+      const mMax = Math.max(cmp.d[6], cmp.s[6], 1);
+      const dW = Math.round(cmp.d[6] / mMax * 100), sW = Math.round(cmp.s[6] / mMax * 100);
+      return `<div class="box-soft compare"><b class="hd">✈️ 同月份直飛 vs 轉機比較（同為含托運基準）</b>
+        <div class="cmp-bars">
+          <div class="cmp-bar-row"><span>直飛最低</span><div class="bar-track"><div class="bar-fill" style="width:${dW}%"></div></div><b>${money(cmp.d[6])}${cmp.d[10] ? ` · ${cmp.d[10]}h` : ''}</b></div>
+          <div class="cmp-bar-row"><span>轉機最低</span><div class="bar-track"><div class="bar-fill alt" style="width:${sW}%"></div></div><b>${money(cmp.s[6])}${cmp.s[10] ? ` · ${cmp.s[10]}h` : ''}</b></div>
+        </div>
+        → 直飛${cmp.diff >= 0 ? `多 <b>${money(cmp.diff)}（+${cmp.pct}%）</b>` : `反而省 ${money(Math.abs(cmp.diff))}`}${cmp.hrsDiff > 0 ? `，省下約 <b>${cmp.hrsDiff} 小時</b>飛行時間` : ''}。
+      </div>`;
+    })() : ''}
 
-    ${bCmp ? `<div class="box-soft" style="background:#fff5f7;border:1.5px solid #efb3bf;color:#6e1d2f"><b class="hd" style="color:#8b1e36">🧳 同月份「含托運傳航」vs「不含托運廉航」比較</b>
-      含托運傳航最低：<b>${money(bCmp.f[6])}</b>（${bCmp.f[7] === '0' ? '直飛' : '轉機'}${bCmp.f[10] ? `・約 ${bCmp.f[10]} hr` : ''}）<br>
-      不含托運廉航裸價：<b>${money(bCmp.l[6])}</b>（${bCmp.l[7] === '0' ? '直飛' : '轉機'}${bCmp.l[10] ? `・約 ${bCmp.l[10]} hr` : ''}）<br>
-      → 帳面價差 <b>${money(bCmp.diff)}（+${bCmp.pct}%）</b>；若廉航加購來回托運行李後，常與傳航接近甚至更貴。
-    </div>` : ''}
+    ${bCmp ? (() => {
+      const bMax = Math.max(bCmp.f[6], bCmp.l[6], 1);
+      const fW = Math.round(bCmp.f[6] / bMax * 100), lW = Math.round(bCmp.l[6] / bMax * 100);
+      return `<div class="box-soft" style="background:#fff5f7;border:1.5px solid #efb3bf;color:#6e1d2f"><b class="hd" style="color:#8b1e36">🧳 同月份「含托運傳航」vs「不含托運票種」比較</b>
+        <div class="cmp-bars">
+          <div class="cmp-bar-row"><span>含托運傳航</span><div class="bar-track"><div class="bar-fill" style="width:${fW}%"></div></div><b>${money(bCmp.f[6])}</b></div>
+          <div class="cmp-bar-row"><span>不含托運</span><div class="bar-track"><div class="bar-fill rose" style="width:${lW}%"></div></div><b>${money(bCmp.l[6])}</b></div>
+        </div>
+        → 帳面價差 <b>${money(bCmp.diff)}（+${bCmp.pct}%）</b>；不含托運票種加購來回行李後，總價常接近或高於傳航。
+      </div>`;
+    })() : ''}
 
     ${bm.length ? `<div class="box-soft"><b class="hd">📅 推薦飛行區間（目前資料最低價月份 Top ${bm.length}）</b>
       <div class="month-chips">${bm.map((b, idx) => `<span class="month-chip ${idx === 0 ? 'cheap' : ''}">${b.m} 月：${money(b.p)}${b.stops === '0' ? ' 直飛' : b.stops ? ' 轉機' : ''}${b.bag === '否' ? '・不含托運' : ''}</span>`).join('')}</div>
@@ -1797,26 +1752,10 @@ async function reveal(btn, i) {
   openCard(order[i], true, false);
 }
 
-// Origin change protection when custom CSV / real D-group is loaded
+// Keep the active real dataset when the origin controls change.
 function handleOriginChange(isCountry) {
-  if (datasetType === 'csv' || datasetType === 'dgroup') {
-    const ok = confirm('切換出發地會切換回「團隊 12 城示範模擬資料」，確定要離開目前的實測／匯入資料嗎？');
-    if (!ok) {
-      const [oc, ciName] = lastOriginKey.split('|');
-      $('origin').value = oc;
-      populateCities();
-      const hit = [...$('city').options].find(o => o.textContent === ciName);
-      if (hit) $('city').value = hit.value;
-      return;
-    }
-    if (isCountry) populateCities();
-    switchDataset('team12', true);
-    return;
-  }
   if (isCountry) populateCities();
   lastOriginKey = $('origin').value + '|' + currentOrigin()[1];
-  if (datasetType === 'global') { globalCache = null; rows = makeGlobalDemo(0); }
-  else rows = makeTeam12Demo();
   loadRowsMeta();
   render();
 }
