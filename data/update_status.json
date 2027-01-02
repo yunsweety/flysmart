@@ -1,30 +1,30 @@
 {
-  "last_updated_taipei": "2027-01-01T09:55:49+08:00",
-  "observed_date": "2027-01-01",
-  "today_collected": 815,
-  "inserted": 815,
+  "last_updated_taipei": "2027-01-02T09:46:00+08:00",
+  "observed_date": "2027-01-02",
+  "today_collected": 812,
+  "inserted": 812,
   "updated_lower": 0,
   "ignored": 0,
-  "total_history_rows": 7557,
-  "total_observed_days": 9,
+  "total_history_rows": 8369,
+  "total_observed_days": 10,
   "destinations": [
     {
       "city": "東京",
       "slug": "tokyo",
       "status": "ok",
-      "count": 105
+      "count": 104
     },
     {
       "city": "大阪",
       "slug": "osaka",
       "status": "ok",
-      "count": 102
+      "count": 105
     },
     {
       "city": "曼谷",
       "slug": "bangkok",
       "status": "ok",
-      "count": 104
+      "count": 103
     },
     {
       "city": "新加坡",
@@ -36,25 +36,25 @@
       "city": "峴港",
       "slug": "da-nang",
       "status": "ok",
-      "count": 99
+      "count": 98
     },
     {
       "city": "吉隆坡",
       "slug": "kuala-lumpur",
       "status": "ok",
-      "count": 101
+      "count": 100
     },
     {
       "city": "洛杉磯",
       "slug": "los-angeles",
       "status": "ok",
-      "count": 101
+      "count": 100
     },
     {
       "city": "馬尼拉",
       "slug": "manila",
       "status": "ok",
-      "count": 102
+      "count": 101
     }
   ]
 }
